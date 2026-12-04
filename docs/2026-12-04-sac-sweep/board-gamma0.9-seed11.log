@@ -1,0 +1,174 @@
+PIL campaign: actor arm, 12 of 12 runs left, port /dev/cu.usbmodem101
+
+[1/12] driving_condition/urban seed 100
+      4.4%      60 s elapsed
+      8.8%     120 s elapsed
+     13.1%     180 s elapsed
+     17.5%     240 s elapsed
+     21.9%     300 s elapsed
+     26.3%     360 s elapsed
+     30.7%     420 s elapsed
+     35.1%     480 s elapsed
+     39.4%     540 s elapsed
+     43.8%     600 s elapsed
+     48.2%     660 s elapsed
+     52.6%     720 s elapsed
+     57.0%     780 s elapsed
+     61.4%     840 s elapsed
+     65.7%     900 s elapsed
+     70.1%     960 s elapsed
+     74.5%    1020 s elapsed
+     78.9%    1080 s elapsed
+     83.3%    1140 s elapsed
+     87.7%    1200 s elapsed
+     92.0%    1260 s elapsed
+     96.4%    1320 s elapsed
+    rmse 0.0214 m/s   equiv 168.73 Wh/km   ctrl_late 0   dropped 13   actor_steps 13685
+
+[2/12] driving_condition/highway seed 101
+      7.8%      60 s elapsed
+     15.7%     120 s elapsed
+     23.5%     180 s elapsed
+     31.4%     240 s elapsed
+     39.2%     300 s elapsed
+     47.1%     360 s elapsed
+     54.9%     420 s elapsed
+     62.7%     480 s elapsed
+     70.6%     540 s elapsed
+     78.4%     600 s elapsed
+     86.3%     660 s elapsed
+     94.1%     720 s elapsed
+    rmse 0.0040 m/s   equiv 154.10 Wh/km   ctrl_late 0   dropped 4   actor_steps 7645
+
+[3/12] driving_condition/aggressive_mixed seed 102
+     10.0%      60 s elapsed
+     20.0%     120 s elapsed
+     30.0%     180 s elapsed
+     40.0%     240 s elapsed
+     50.0%     300 s elapsed
+     60.0%     360 s elapsed
+     70.0%     420 s elapsed
+     80.0%     480 s elapsed
+     90.0%     540 s elapsed
+    100.0%     600 s elapsed
+    rmse 0.3449 m/s   equiv 191.80 Wh/km   ctrl_late 0   dropped 5   actor_steps 5995
+
+[4/12] road_grade/uphill seed 100
+     10.0%      60 s elapsed
+     20.0%     120 s elapsed
+     30.0%     180 s elapsed
+     40.0%     240 s elapsed
+     50.0%     300 s elapsed
+     60.0%     360 s elapsed
+     70.0%     420 s elapsed
+     80.0%     480 s elapsed
+     90.0%     540 s elapsed
+    100.0%     600 s elapsed
+    rmse 0.6693 m/s   equiv 303.76 Wh/km   ctrl_late 0   dropped 3   actor_steps 5995
+
+[5/12] road_grade/downhill seed 102
+     10.0%      60 s elapsed
+     20.0%     120 s elapsed
+     30.0%     180 s elapsed
+     40.0%     240 s elapsed
+PIL campaign: actor arm, 8 of 12 runs left, port /dev/cu.usbmodem101
+
+[5/12] road_grade/downhill seed 102
+     10.0%      60 s elapsed
+     20.0%     120 s elapsed
+     30.0%     180 s elapsed
+     40.0%     240 s elapsed
+     50.0%     300 s elapsed
+     60.0%     360 s elapsed
+     70.0%     420 s elapsed
+     80.0%     480 s elapsed
+     90.0%     540 s elapsed
+    100.0%     600 s elapsed
+    rmse 0.1643 m/s   equiv 92.57 Wh/km   ctrl_late 0   dropped 9   actor_steps 5995
+
+[6/12] battery_state/high seed 100
+     10.0%      60 s elapsed
+     20.0%     120 s elapsed
+     30.0%     180 s elapsed
+     40.0%     240 s elapsed
+     50.0%     300 s elapsed
+     60.0%     360 s elapsed
+     70.0%     420 s elapsed
+     80.0%     480 s elapsed
+     90.0%     540 s elapsed
+    100.0%     600 s elapsed
+    rmse 0.3393 m/s   equiv 191.77 Wh/km   ctrl_late 0   dropped 3   actor_steps 5995
+
+[7/12] battery_state/medium seed 101
+     10.0%      60 s elapsed
+     20.0%     120 s elapsed
+     30.0%     180 s elapsed
+     40.0%     240 s elapsed
+     50.0%     300 s elapsed
+     60.0%     360 s elapsed
+     70.0%     420 s elapsed
+     80.0%     480 s elapsed
+     90.0%     540 s elapsed
+    100.0%     600 s elapsed
+    rmse 0.3622 m/s   equiv 193.03 Wh/km   ctrl_late 0   dropped 7   actor_steps 5995
+
+[8/12] battery_state/low seed 102
+     10.0%      60 s elapsed
+     20.0%     120 s elapsed
+     30.0%     180 s elapsed
+     40.0%     240 s elapsed
+     50.0%     300 s elapsed
+     60.0%     360 s elapsed
+     70.0%     420 s elapsed
+     80.0%     480 s elapsed
+     90.0%     540 s elapsed
+    100.0%     600 s elapsed
+    rmse 0.3846 m/s   equiv 194.24 Wh/km   ctrl_late 0   dropped 13   actor_steps 5995
+
+[9/12] sensor_noise/elevated seed 101
+     10.0%      60 s elapsed
+     20.0%     120 s elapsed
+     30.0%     180 s elapsed
+     40.0%     240 s elapsed
+     50.0%     300 s elapsed
+     60.0%     360 s elapsed
+     70.0%     420 s elapsed
+     80.0%     480 s elapsed
+     90.0%     540 s elapsed
+    100.0%     600 s elapsed
+    rmse 0.3341 m/s   equiv 194.26 Wh/km   ctrl_late 0   dropped 8   actor_steps 5995
+
+[10/12] sensor_noise/severe seed 102
+     10.0%      60 s elapsed
+     20.0%     120 s elapsed
+     30.0%     180 s elapsed
+     40.0%     240 s elapsed
+     50.0%     300 s elapsed
+     60.0%     360 s elapsed
+     70.0%     420 s elapsed
+     80.0%     480 s elapsed
+     90.0%     540 s elapsed
+    100.0%     600 s elapsed
+    rmse 0.2743 m/s   equiv 220.48 Wh/km   ctrl_late 0   dropped 10   actor_steps 5995
+
+[11/12] driver_aggression/brisk seed 101
+     12.5%      60 s elapsed
+     25.0%     120 s elapsed
+     37.5%     180 s elapsed
+     50.0%     240 s elapsed
+     62.5%     300 s elapsed
+     75.0%     360 s elapsed
+     87.5%     420 s elapsed
+    100.0%     480 s elapsed
+    rmse 0.4909 m/s   equiv 199.75 Wh/km   ctrl_late 0   dropped 10   actor_steps 4795
+
+[12/12] driver_aggression/aggressive seed 102
+     15.0%      60 s elapsed
+     30.0%     120 s elapsed
+     45.0%     180 s elapsed
+     60.0%     240 s elapsed
+     75.0%     300 s elapsed
+     90.0%     360 s elapsed
+    rmse 0.6169 m/s   equiv 206.08 Wh/km   ctrl_late 0   dropped 2   actor_steps 3995
+
+wrote docs/2026-12-04-sac-sweep/pil-gamma0.9-seed11-s100.json  (12 runs)

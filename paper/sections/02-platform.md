@@ -39,7 +39,7 @@ In the first corrected campaign seed 0, 1 or 2 is paired with the three levels o
 
 Table @tab:platform-ledger counts every energy-comparison run on the target and the reason any run left the analysed set; the run-level list, with source file and seed, is in the repository (Data and Code Availability).
 
-Table: tab:platform-ledger | Ledger of energy-comparison runs on the target. Analysed runs include two offset-100 retakes that exceeded 16 dropped frames again and stand, as the rule allows one retake. The earlier campaigns predate the frame rule. | width=col
+Table: tab:platform-ledger | Ledger of energy-comparison runs on the target. Analysed runs include two offset-100 retakes that exceeded 16 dropped frames again and stand, as the rule allows one retake. The earlier campaigns predate the frame rule. One sweep-pick run was cut off by a host restart and taken again. | width=col
 | Campaign | Attempted | Delay excluded | Set aside, frames | Analysed |
 |---|---|---|---|---|
 | Earlier, faulty model | 36 | 4 | 0 | 32 |
@@ -48,6 +48,7 @@ Table: tab:platform-ledger | Ledger of energy-comparison runs on the target. Ana
 | Corrected, seed offset 100 | 31 | 0 | 7 | 24 |
 | Corrected, seed offset 200 | 29 | 0 | 5 | 24 |
 | Speed-estimator blocks | 13 | 0 | 1 | 12 |
+| Sweep pick, seed offset 100 | 13 | 0 | 0 | 12 |
 
 Anything written twice, in Python and in C, has a parity test; a policy network of the deployed shape matches its NumPy original to 2.12e-06. The host is kept idle during a campaign.
 
