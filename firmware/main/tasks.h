@@ -61,6 +61,15 @@
 #define KALMAN_QD_MPS2         0.02f
 #define KALMAN_DR_TAU_S        2.0f
 #define INFER_PERIOD_MS  100
+
+/* Set by -DINFER_DUMMY_LOAD=0: drop the ~830 us stand-in load from infer_task.
+   It stands in for a forecaster that is not deployed, so on the shipped stack
+   it only burns core 1. It stays on by default because the week 7 and A4
+   results were measured with it, and FAULT_INJECT=1 keeps it regardless:
+   that build's overrun is the same loop made longer. */
+#ifndef INFER_DUMMY_LOAD
+#define INFER_DUMMY_LOAD 1
+#endif
 #define EMS_PERIOD_MS    100
 #define DIAG_PERIOD_MS   500
 

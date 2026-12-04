@@ -35,6 +35,7 @@
 #   ./scripts/arduino_build.sh -DFALLBACK_ENABLED=0         ablation A4
 #   ./scripts/arduino_build.sh --flash                      build then flash
 #   ./scripts/arduino_build.sh --flash -DFAULT_INJECT=1     both
+#   ./scripts/arduino_build.sh -DINFER_DUMMY_LOAD=0 -DCPU_MHZ=80   low power
 #
 # Any -D argument is passed through to the compiler unchanged, so the switch
 # names are the same ones firmware/main/CMakeLists.txt documents.
@@ -103,6 +104,13 @@ extern "C" void evpil_app_main(void);
 
 void setup()
 {
+    /* -DCPU_MHZ=80|160 lowers the fixed clock. The core's prebuilt libraries
+     * have CONFIG_PM_ENABLE off, so esp_pm frequency scaling and automatic
+     * light sleep are not available on this build; a fixed lower clock is. */
+#ifdef CPU_MHZ
+    setCpuFrequencyMhz(CPU_MHZ);
+#endif
+    printf("EVPIL-BOARD cpu_mhz=%u\n", (unsigned) getCpuFrequencyMhz());
     evpil_app_main();
 }
 
