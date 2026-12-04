@@ -611,5 +611,20 @@
   "year": "2021",
   "doi": "10.1109/ICSE43902.2021.00087",
   "verified_url": "https://doi.org/10.1109/ICSE43902.2021.00087"
+ },
+ {
+  "key": "anthropic2026claude",
+  "authors": [
+   "Anthropic"
+  ],
+  "title": "Claude (large language model)",
+  "venue": "Anthropic PBC",
+  "volume": "",
+  "number": "",
+  "pages": "",
+  "month": "",
+  "year": "2026",
+  "doi": "",
+  "verified_url": "https://www.anthropic.com/claude"
  }
 ]

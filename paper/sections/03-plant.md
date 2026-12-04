@@ -6,7 +6,7 @@ Every controller in this study acts on a simulated vehicle, so a fault in that v
 
 The model was identified and validated on a public archive of 70 trips of a BMW i3 [@i3data], logged every 0.1 s. Eligibility tests were fixed before any fit: state of charge (SOC) present, no charging, and two heater-power channels present and in agreement. Thirty-three trips passed, all in winter, so the validated envelope has a mean ambient temperature from -3.3 to 10.2 °C. The 33 were split by trip into 19 for identification, 7 for validation and 7 sealed for a final test that has not been opened.
 
-The Vehicle Energy Dataset (VED) [@ved] served for a transfer check. The campaigns use three dynamometer schedules [@epacycles]: the Urban Dynamometer Driving Schedule (UDDS, 1369 s, 11.99 km), the Highway Fuel Economy Test (HWFET, 765 s, 16.51 km) and the aggressive US06 schedule (600 s, 12.89 km).
+The Vehicle Energy Dataset (VED) [@ved] served for a transfer check. The campaigns use three dynamometer schedules [@epacycles]: UDDS (1369 s, 11.99 km), HWFET (765 s, 16.51 km) and US06 (600 s, 12.89 km).
 
 ## Longitudinal Model
 
