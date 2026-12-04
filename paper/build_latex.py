@@ -378,7 +378,7 @@ def main():
         backtex.append(rf"\section*{{{h.title() if h.isupper() else h}}}")
         backtex.append(inline(t) + "\n")
 
-    bib = [r"\begin{thebibliography}{00}"]
+    bib = [r"\balance", r"\begin{thebibliography}{00}"]
     for k in order:
         bib.append(bibitem(refs[k]) + "\n")
     bib.append(r"\end{thebibliography}")
@@ -405,6 +405,12 @@ def main():
 \renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 \usepackage{bm}
+% Layout rules: a float never appears before the text that places it (flafter),
+% both columns end level on every full page (flushbottom), and the columns of
+% the last page are balanced (balance, switched on at the references).
+\usepackage{flafter}
+\usepackage{balance}
+\flushbottom
 \makeatletter
 \AtBeginDocument{\DeclareMathVersion{bold}
 \SetSymbolFont{operators}{bold}{T1}{times}{b}{n}

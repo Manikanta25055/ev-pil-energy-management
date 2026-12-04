@@ -18,9 +18,9 @@ Here $j = 1$ in the host loop, $j = 2$ on the target, and $\Delta t$ is 10 ms. P
 
 $$ \nu_{k} = z_{k} - \hat{v}^{-}_{k}, \quad S_{k} = P^{-}_{vv} + r^{2}, \quad \hat{v}_{k} = \hat{v}^{-}_{k} + \frac{P^{-}_{vv}}{S_{k}} \nu_{k}, \quad \hat{d}_{k} = \hat{d}^{-}_{k} + \frac{P^{-}_{vd}}{S_{k}} \nu_{k} $$ {#eq:estimation-update}
 
-Two firmware images differing only in this input ran on the target, on three cycles at the noise floor, a second US06 noise seed, and US06 at three and ten times the floor. The baseline acts on the raw reading. Table @tab:estimation-noise gives the result.
+Two firmware images differing only in this input ran on the target, on three cycles at the noise floor, a second US06 noise seed, and US06 at three and ten times the floor. The baseline acts on the raw reading. Table @tab:estimation-noise gives the result. Table @tab:estimation-noise is PIL-evaluated, with one run per cell.
 
-Table: tab:estimation-noise | Energy on the comparable scale and peak battery current for the baseline loop and the two-state estimator, PIL-evaluated, one run per cell. | width=col
+Table: tab:estimation-noise | Energy and peak battery current for the baseline loop and the two-state estimator. | width=col
 | Setting | Baseline, Wh/km | Two-state, Wh/km | Peak current, baseline / two-state, A |
 |---|---|---|---|
 | UDDS, floor | 168.10 | 168.05 | 118 / 111 |
@@ -32,9 +32,9 @@ Table: tab:estimation-noise | Energy on the comparable scale and peak battery cu
 
 The headline loss is taken against the second US06 floor run. Against it the baseline loop loses 9.44 Wh/km (4.9%) at ten times the noise and the two-state estimator 0.24 Wh/km; against the first floor run the losses are 9.63 and 0.19 Wh/km. The baseline's two floor runs differ by 0.19 Wh/km with only the noise seed changed, so the estimator's residual loss is about the size of run-to-run spread. The peak battery current falls from 341 A to 288 A, the worst control computation grows from 62 to 69 µs of a 10,000 µs period, and no step was late. At the noise floor the arms agree within 0.1% on the three cycles and within 0.22% on the second US06 seed, so no saving is claimed there.
 
-The estimator was then set against a cheaper filter. A first-order low-pass filter on the reading, with its smoothing constant of 0.1 chosen on the training cycles at ten times the floor, ran beside the baseline and the estimator in two further noise blocks, at the floor and at ten times it (PIL-evaluated). Table @tab:estimation-lowpass gives all three arms.
+The estimator was then set against a cheaper filter. A first-order low-pass filter on the reading, with its smoothing constant of 0.1 chosen on the training cycles at ten times the floor, ran beside the baseline and the estimator in two further noise blocks, at the floor and at ten times it (PIL-evaluated). Table @tab:estimation-lowpass gives all three arms. The blocks use floor seeds 100 and 200 and ten-times seeds 102 and 202; the loss is the ten-times energy minus the arm's own floor, under the rule-based manager.
 
-Table: tab:estimation-lowpass | Baseline loop, low-pass filter and two-state Kalman estimator on US06 in two noise blocks (floor seeds 100 and 200, ten-times seeds 102 and 202). Loss is ten-times energy minus the arm's own floor. PIL-evaluated, rule-based manager. | width=col
+Table: tab:estimation-lowpass | Baseline loop, low-pass filter and Kalman estimator on US06 in two noise blocks. | width=col
 | Arm | Block | Floor, Wh/km | 10x, Wh/km | Loss, Wh/km | Floor RMSE, m/s |
 |---|---|---|---|---|---|
 | Baseline | 100 | 191.15 | 200.80 | +9.65 | 0.035 |
@@ -60,9 +60,9 @@ The simulated cases combine five named faults with six acceleration-channel erro
 
 Replayed with settings unchanged on the 70 logged trips at their native 10 Hz, 30.4 h in all (host-simulated), the detector raised 0.99 alarm onsets per hour with standstill alarms set apart, meeting its registered limit numerically, but its flag was up for a trip-weighted 59% of recorded time, which no deployed detector could accept. The trips carry no health labels, so an alarm is false only if the channels were healthy. Interpolated to 100 Hz the logs gave 16.2 onsets per hour, a stress diagnostic rather than a validation at the target rate. The detector is not field-ready.
 
-On the target the host injected the faults and simulated the accelerometer, and the detector ran in C, matched to the Python version on 4,000 samples. Table @tab:estimation-faults gives the result for US06 (PIL-evaluated).
+On the target the host injected the faults and simulated the accelerometer, and the detector ran in C, matched to the Python version on 4,000 samples. Table @tab:estimation-faults gives the result for US06 (PIL-evaluated). Table @tab:estimation-faults covers the bias-aware detector with 24 runs per type over three noise draws.
 
-Table: tab:estimation-faults | Injected faults caught within 0.5 s on the target by fault type, bias-aware detector, 24 runs per type over three noise draws (PIL-evaluated). | width=col
+Table: tab:estimation-faults | Injected faults caught within 0.5 s on the target, by fault type. | width=col
 | Fault | Caught | Worst tracking error, m/s |
 |---|---|---|
 | Stuck | 24 of 24 | 0.62 |

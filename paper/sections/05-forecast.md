@@ -10,9 +10,9 @@ Three safeguards were fixed before any model was fitted. Battery power is voltag
 
 ## Accuracy Against Cost
 
-The ladder runs, in order of cost, from persistence to linear regression, gradient-boosted trees (XGBoost) [@chen2016], a one-layer long short-term memory network (LSTM) [@hochreiter1997] and a two-layer Transformer encoder [@vaswani2017]. Table @tab:forecast-ladder gives the result. Each neural model is scored at its best validation epoch, so its error is slightly optimistic.
+The ladder runs, in order of cost, from persistence to linear regression, gradient-boosted trees (XGBoost) [@chen2016], a one-layer long short-term memory network (LSTM) [@hochreiter1997] and a two-layer Transformer encoder [@vaswani2017]. Table @tab:forecast-ladder gives the result. Each neural model is scored at its best validation epoch, so its error is slightly optimistic. In Table @tab:forecast-ladder the error is host-simulated on validation trips, and latency is target-measured where stated and otherwise estimated from operation counts.
 
-Table: tab:forecast-ladder | Forecast error at 3 s on validation trips (host-simulated) and cost on the ESP32-S3. Latency is target-measured where stated and otherwise estimated from operation counts. | width=page
+Table: tab:forecast-ladder | Forecast error at 3 s and cost on the ESP32-S3 for each model. | width=page
 | Model | Error at 3 s (kW) | Gain over persistence (%) | Size (KB) | Latency (ms) | Share of 40 ms budget (%) |
 |---|---|---|---|---|---|
 | Persistence | 13.219 | 0 | 0 | 0 | 0 |

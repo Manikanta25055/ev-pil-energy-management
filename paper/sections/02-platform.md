@@ -8,10 +8,10 @@ The arrangement is processor-in-the-loop (PIL), not hardware-in-the-loop. The pr
 
 In each 10 ms period (Fig. @fig:platform-architecture) the target, as clock master, sends a step request. The host adds seeded sensor noise to the plant state and replies with a frame of 11 floating-point values. The target returns four: torque, regeneration blend, power limit and auxiliary derate. The host steps the model and logs the result.
 
-The firmware can block inside the slot until the reply arrives (synchronous mode) or act on the latest state already held and read replies for at most 1 ms (pipelined mode). The pipelined mode is the one reported here. The controller therefore acts on a measurement 10 ms old.
+The firmware can block inside the slot until the reply arrives (synchronous mode) or act on the latest state already held and read replies for at most 1 ms (pipelined mode). The pipelined mode is the one reported here. The controller therefore acts on a measurement 10 ms old. The forecaster shown on the target side was benchmarked there but is not part of the shipped image.
 
 ![fig:platform-architecture](paper/figures/fig-platform-architecture.png){width=page}
-Caption: Processor-in-the-loop arrangement. The host side is simulated; the target side is real. The forecaster was benchmarked on the target but is not part of the shipped image.
+Caption: Processor-in-the-loop arrangement, with the simulated host on the left and the real target on the right.
 
 ## Target Hardware and Firmware
 
@@ -37,9 +37,9 @@ Energy is reported on the comparable scale: cabin heating that a controller shed
 
 In the first corrected campaign seed 0, 1 or 2 is paired with the three levels of each factor, so within a factor the noise level is confounded with the seed, and since the plant and both controllers are deterministic, a repeat with the same seed replays the same noise. The later repeats add seed offsets of 100 and 200, giving three independent draws per condition.
 
-Table @tab:platform-ledger counts every energy-comparison run on the target and the reason any run left the analysed set; the run-level list, with source file and seed, is in the repository (Data and Code Availability).
+Table @tab:platform-ledger counts every energy-comparison run on the target and the reason any run left the analysed set; the run-level list, with source file and seed, is in the repository (Data and Code Availability). Analysed runs include two offset-100 retakes that exceeded 16 dropped frames again and stand, since the rule allows one retake; the earlier campaigns predate the frame rule, and one sweep-pick run was cut off by a host restart and taken again.
 
-Table: tab:platform-ledger | Ledger of energy-comparison runs on the target. Analysed runs include two offset-100 retakes that exceeded 16 dropped frames again and stand, as the rule allows one retake. The earlier campaigns predate the frame rule. One sweep-pick run was cut off by a host restart and taken again. | width=col
+Table: tab:platform-ledger | Energy-comparison runs on the target and the reason any run left the analysed set. | width=col
 | Campaign | Attempted | Delay excluded | Set aside, frames | Analysed |
 |---|---|---|---|---|
 | Earlier, faulty model | 36 | 4 | 0 | 32 |
@@ -56,9 +56,9 @@ Anything written twice, in Python and in C, has a parity test; a policy network 
 
 A criterion is written down before the experiment it governs. A result that misses it is reported as a miss. The five gate criteria were committed on 2026-08-30 with the design specification, before the commit that records the first gate measurement later that day. The criteria for the speed estimator and the first fault detector were committed on 2026-10-06, before any arm was run. Those for the bias-aware detector were committed on 2026-10-08 in the same commit as its code, so they did not precede the detector itself, whose step threshold was tuned on training data only. The 2026-10-14 measurement round was planned and committed before its runs.
 
-Table @tab:platform-gates holds every such criterion in the paper, with dates in 2026; six are missed. The comparison of the two energy managers had no outcome criterion; its acceptance rule, dated 2026-09-21, required only that the 36 runs be recorded, and no later record adds one, so the comparison is descriptive (Section @sec:ems). A ridge regression passed G4 before any proposed forecaster existed.
+Table @tab:platform-gates holds every such criterion in the paper, with dates in 2026; six are missed. The comparison of the two energy managers had no outcome criterion; its acceptance rule, dated 2026-09-21, required only that the 36 runs be recorded, and no later record adds one, so the comparison is descriptive (Section @sec:ems). A ridge regression passed G4 before any proposed forecaster existed. In Table @tab:platform-gates, H marks a host-simulated outcome, P a PIL-evaluated one and T a target-measured one.
 
-Table: tab:platform-gates | Every criterion fixed in advance, with the date of its record and its outcome. H host-simulated, P PIL-evaluated, T target-measured. | width=page
+Table: tab:platform-gates | Criteria fixed in advance, with the date of each record and its outcome. | width=page
 | Id | Criterion fixed in advance | Fixed | Outcome |
 |---|---|---|---|
 | G1 | 0.1 M multiply-accumulates in 20 ms or less | 08-30 | Pass: 3.30 ms (T) |
