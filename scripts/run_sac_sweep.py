@@ -110,8 +110,11 @@ def main() -> int:
         evals[name] = {
             "rule_eq_wh_per_km": r_rule.equivalent_wh_per_km,
             "actor_eq_wh_per_km": r_act.equivalent_wh_per_km,
-            "gap_pct": 100.0 * (r_act.equivalent_wh - r_rule.equivalent_wh)
-                       / r_rule.equivalent_wh,
+            # Wh/km on the comparable scale, as in the paper: a policy that
+            # falls behind the trace drives less distance, so total Wh would
+            # flatter it.
+            "gap_pct": 100.0 * (r_act.equivalent_wh_per_km
+                                / r_rule.equivalent_wh_per_km - 1.0),
             "actor_tracking_rmse_mps": r_act.tracking_rmse_mps,
             "rule_tracking_rmse_mps": r_rule.tracking_rmse_mps,
             "actor_aux_shed_wh": r_act.aux_shed_wh,

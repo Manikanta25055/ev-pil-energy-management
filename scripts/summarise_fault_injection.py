@@ -86,7 +86,7 @@ def main() -> int:
             "" if np.isnan(x) else str(int(x)) for x in mat[i]]))
     (D / "matrix.csv").write_text("\n".join(lines) + "\n")
 
-    fig, ax = plt.subplots(figsize=(7.0, 5.2), dpi=300)
+    fig, ax = plt.subplots(figsize=(7.0, 4.3), dpi=300)
     shown = np.where(np.isnan(mat), 0.5, mat)
     ax.imshow(shown, cmap=matplotlib.colors.ListedColormap(
         ["#f2f2f2", "#d0d0d0", "#2b6cb0"]), vmin=0, vmax=1, aspect="auto")
@@ -104,8 +104,6 @@ def main() -> int:
     ax.set_yticklabels([f"{fid} {BY_ID[fid].name}" for fid in ids], fontsize=7)
     ax.axvline(2.5, color="black", lw=0.8)
     ax.axvline(6.5, color="black", lw=0.8)
-    ax.set_title("Which check catches which injected plant fault "
-                 "(host-simulated)", fontsize=8)
     fig.tight_layout()
     fig.savefig("paper/figures/fig-fault-matrix.png")
     print(json.dumps({k: summary[k] for k in (

@@ -108,47 +108,6 @@
   "verified_url": "https://proceedings.neurips.cc/paper/7181-attention-is-all"
  },
  {
-  "key": "cho2014",
-  "authors": [
-   "K. Cho",
-   "B. van Merrienboer",
-   "C. Gulcehre",
-   "D. Bahdanau",
-   "F. Bougares",
-   "H. Schwenk",
-   "Y. Bengio"
-  ],
-  "title": "Learning phrase representations using RNN encoder-decoder for statistical machine translation",
-  "venue": "Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)",
-  "volume": "",
-  "number": "",
-  "pages": "1724-1734",
-  "month": "",
-  "year": "2014",
-  "doi": "10.3115/v1/D14-1179",
-  "verified_url": "https://doi.org/10.3115/v1/D14-1179"
- },
- {
-  "key": "kusupati2018",
-  "authors": [
-   "A. Kusupati",
-   "M. Singh",
-   "K. Bhatia",
-   "A. Kumar",
-   "P. Jain",
-   "M. Varma"
-  ],
-  "title": "FastGRNN: A fast, accurate, stable and tiny kilobyte sized gated recurrent neural network",
-  "venue": "Advances in Neural Information Processing Systems 31",
-  "volume": "31",
-  "number": "",
-  "pages": "",
-  "month": "",
-  "year": "2018",
-  "doi": "",
-  "verified_url": "https://proceedings.neurips.cc/paper_files/paper/2018/file/ab013ca67cf2d50796b0c11d1b8bc95d-Paper.pdf"
- },
- {
   "key": "raissi2019",
   "authors": [
    "M. Raissi",
@@ -634,5 +593,23 @@
   "year": "2025",
   "doi": "10.1145/3691338",
   "verified_url": "https://doi.org/10.1145/3691338"
+ },
+ {
+  "key": "petrovic2021",
+  "authors": [
+   "G. Petrović",
+   "M. Ivanković",
+   "G. Fraser",
+   "R. Just"
+  ],
+  "title": "Does mutation testing improve testing practices?",
+  "venue": "Proc. IEEE/ACM 43rd Int. Conf. Software Engineering (ICSE)",
+  "volume": "",
+  "number": "",
+  "pages": "910-921",
+  "month": "May",
+  "year": "2021",
+  "doi": "10.1109/ICSE43902.2021.00087",
+  "verified_url": "https://doi.org/10.1109/ICSE43902.2021.00087"
  }
 ]

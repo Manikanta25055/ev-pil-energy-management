@@ -27,6 +27,12 @@ ORDER = ("base", "long", "lr1e-4", "gamma0.9", "ent0.01", "wide", "comfort2")
 def main() -> int:
     runs = [json.loads(Path(f).read_text())
             for f in sorted(glob.glob(str(D / "*-seed*.json")))]
+    # Early runs stored the gap on total Wh; recompute every gap on Wh/km of
+    # the comparable scale, the paper's measure, from the stored values.
+    for r in runs:
+        for e in r["evals"].values():
+            e["gap_pct"] = 100.0 * (e["actor_eq_wh_per_km"]
+                                    / e["rule_eq_wh_per_km"] - 1.0)
     by_cfg: dict[str, list] = {}
     for r in runs:
         by_cfg.setdefault(r["config"], []).append(r)
@@ -62,6 +68,11 @@ def main() -> int:
         "n_cycle_scores": len(all_gaps),
         "n_cycle_scores_below_rules": len(beat),
         "median_gap_pct": float(np.median(all_gaps)),
+        "gap_measure": "100*(learned/rules - 1) on comparable Wh/km",
+        "within_tracking": [(r["config"], r["seed"], c, r["evals"][c]["gap_pct"],
+                             r["evals"][c]["actor_tracking_rmse_mps"])
+                            for r in runs for c in CYCLES
+                            if r["evals"][c]["gap_pct"] < 0],
         "selected_for_board": {"config": best["config"], "seed": best["seed"],
                                "actor": best["actor"],
                                "evals": best["evals"]},

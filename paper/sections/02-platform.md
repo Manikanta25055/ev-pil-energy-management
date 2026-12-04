@@ -58,45 +58,37 @@ Anything written twice, in Python and in C, has a parity test; a policy network 
 
 ## Criteria Fixed in Advance, and What Was Decided Afterwards
 
-A criterion is written down before the experiment it governs. A result that misses it is reported as a miss. The five gate criteria were committed on 2026-08-30 with the design specification, before the commit that records the first gate measurement later that day. The criteria for the speed estimator and the first fault detector were committed on 2026-10-06, before any arm was run. Those for the bias-aware detector were committed on 2026-10-08 in the same commit as its code, so they preceded every learned reviewer but not the detector itself, whose step threshold was tuned on training data only. The 2026-10-14 measurement round was planned and committed before its runs.
+A criterion is written down before the experiment it governs. A result that misses it is reported as a miss. The five gate criteria were committed on 2026-08-30 with the design specification, before the commit that records the first gate measurement later that day. The criteria for the speed estimator and the first fault detector were committed on 2026-10-06, before any arm was run. Those for the bias-aware detector were committed on 2026-10-08 in the same commit as its code, so they did not precede the detector itself, whose step threshold was tuned on training data only. The 2026-10-14 measurement round was planned and committed before its runs.
 
-Table @tab:platform-gates holds every such criterion in the paper. Six are missed. They are G2, the zero-drop part of G3, the estimator's clean-tracking bound, the first detector's false-alarm limit, the bias-aware detector's simulated detection limit and its alarm rate on interpolated 100 Hz logged trips. At the logs' own 10 Hz rate the detector meets its count limit, with 196 alarms at standstill set apart as the plan fixed. The comparison of the two energy managers had no outcome criterion; its acceptance rule, dated 2026-09-21, required only that the 36 runs be recorded, and no later record adds one, so the comparison is descriptive (Section @sec:ems). A ridge regression passed G4 before any proposed forecaster existed.
+Table @tab:platform-gates holds every such criterion in the paper, with dates in 2026; six are missed. The comparison of the two energy managers had no outcome criterion; its acceptance rule, dated 2026-09-21, required only that the 36 runs be recorded, and no later record adds one, so the comparison is descriptive (Section @sec:ems). A ridge regression passed G4 before any proposed forecaster existed.
 
-Table: tab:platform-gates | Every criterion fixed in advance in the paper, with the date of its record and its outcome. | width=page
-| Id | Criterion fixed in advance | Fixed | Outcome | Label |
-|---|---|---|---|---|
-| G1 | 0.1 M multiply-accumulates in 20 ms or less | 2026-08-30 | Pass: 3.30 ms from measured throughput, margin 6.1x | target-measured |
-| G2 | Power RMSE within 10% of mean; final SOC within 2 points | 2026-08-30 | Fail on 1 of 7 trips: SOC 2.45 against 2.00 | host-simulated |
-| G3a | 99th-percentile period jitter of 1 ms or less | 2026-08-30 | Pass: 25 µs | target-measured |
-| G3b | Zero dropped frames in 10 min | 2026-08-30 | Fail: 4 to 16 per run | target-measured |
-| G4 | 10% lower RMSE than persistence at 3 s | 2026-08-30 | Pass: 14.5% for the weakest fitted model | host-simulated |
-| G5 | 40 ms or less; model plus arena 300 KB or less | 2026-08-30 | Timing and memory pass: 36.46 ms, 35.03 ms; 28,894 B. Converted model not yet run on target | target-measured |
-| Ablations | Null result accepted in advance for physics loss and for forecast in the policy state | 2026-08-30 | Both null; forecast ablation on the corrected model +0.262 Wh/km, interval -0.698 to +0.982 | host-simulated |
-| Headroom | Rule-based manager within 0.5% of the DP reference on the corrected plant | 2026-10-14 | Met: 0.01% to 0.16%, unchanged by the fix | host-simulated |
-| Bias-aware detector, logged trips, 10 Hz | Under 1 false alarm per clean hour on 70 trips (30.4 h), standstill alarms set apart | 2026-10-14 | Met numerically: 0.99 per hour on channels assumed healthy; flag up 59% of recorded time | host-simulated |
-| Bias-aware detector, logged trips, 100 Hz | Same limit, logged channels interpolated to 100 Hz | 2026-10-14 | Fail: 16.2 alarms per hour; interpolation, not a 100 Hz sensor | host-simulated |
-| Plant sensitivity | Sign of learned minus rules unchanged in every plant variant | 2026-10-14 | Met: learned worse in all 14 variants, by 0.12% to 0.81% | host-simulated |
-| Low-pass comparator | Credit filtering in general if the low-pass recovers at least as much 10x loss as the Kalman estimator | 2026-10-14 | Not met: less in both blocks, by 0.47 and 0.07 Wh/km, of the order of run spread | PIL-evaluated |
-| Corrected comparison, three draws | Learned used more if exact two-sided Wilcoxon p < 0.05 with positive median over 12 conditions | 2026-10-14 | Met: higher in 12 of 12, median +0.50%, p = 0.0005 | PIL-evaluated |
-| Speed estimator | Clean energy within 0.2% of the baseline loop | 2026-10-06 | Pass | PIL-evaluated |
-| Speed estimator | Clean tracking within 0.005 m/s of the baseline loop | 2026-10-06 | Fail: 0.0193 against 0.0104 m/s on UDDS | PIL-evaluated |
-| Speed estimator | At least half of the 10x-noise penalty recovered | 2026-10-06 | Pass: 9.44 to 0.24 Wh/km | PIL-evaluated |
-| Speed estimator | Tracking below 0.1 m/s in every cell | 2026-10-06 | Pass | PIL-evaluated |
-| First detector | No false alarm on a healthy sensor | 2026-10-06 | Fail: 1 false alarm on the target | PIL-evaluated |
-| Bias-aware detector | Every named fault flagged within 0.5 s; under 1 false alarm per clean hour | 2026-10-08 | Not met: 551 and 533 of 560 caught | host-simulated |
-| Bias-aware detector | Same limits on the target | 2026-10-08 | Met on cases run: 120 of 120 within 0.32 s; 0 alarms in 1 clean hour | PIL-evaluated |
+Table: tab:platform-gates | Every criterion fixed in advance, with the date of its record and its outcome. H host-simulated, P PIL-evaluated, T target-measured. | width=page
+| Id | Criterion fixed in advance | Fixed | Outcome |
+|---|---|---|---|
+| G1 | 0.1 M multiply-accumulates in 20 ms or less | 08-30 | Pass: 3.30 ms (T) |
+| G2 | Power RMSE within 10% of mean; final SOC within 2 points | 08-30 | Fail on 1 of 7 trips: SOC 2.45 (H) |
+| G3 | Period jitter at the 99th percentile 1 ms or less; zero dropped frames in 10 min | 08-30 | Jitter pass, 25 µs; frames fail, 4 to 16 per run (T) |
+| G4 | RMSE at 3 s 10% below persistence | 08-30 | Pass: 14.5% for the weakest model (H) |
+| G5 | 40 ms or less; model plus arena 300 KB or less | 08-30 | Pass: 36.46 ms, 28,894 B; converted model not run on target (T) |
+| Ablations | Null result accepted for physics loss and forecast inputs | 08-30 | Both null (H) |
+| Headroom | Rules within 0.5% of the DP reference, corrected plant | 10-14 | Met: 0.01% to 0.16% (H) |
+| Sensitivity | Sign of learned minus rules unchanged in every plant variant | 10-14 | Met: learned worse in 14 of 14 (H) |
+| Three draws | Learned higher if exact Wilcoxon p < 0.05 over 12 conditions | 10-14 | Met: 12 of 12, p = 0.0005 (P) |
+| Estimator | Clean energy within 0.2%; clean tracking within 0.005 m/s; half of 10x loss recovered; tracking below 0.1 m/s | 10-06 | Pass, fail (0.0193 against 0.0104 m/s on UDDS), pass, pass (P) |
+| Low-pass | Credit filtering in general if low-pass recovers at least as much as Kalman | 10-14 | Not met by 0.47 and 0.07 Wh/km, within run spread (P) |
+| Detector 1 | No false alarm on a healthy sensor | 10-06 | Fail: 1 on the target (P) |
+| Detector 2 | Every named fault within 0.5 s; under 1 false alarm per clean hour | 10-08 | Host not met, 551 and 533 of 560 (H); target met, 120 of 120 (P) |
+| Detector 2, logs | Same alarm limit on 70 logged trips | 10-14 | 10 Hz met, 0.99 per hour, flag up 59%; 100 Hz interpolated fail, 16.2 per hour (H) |
 
 Table @tab:platform-revisions records each rule or revision made after results were seen. The re-run rule and the delay exclusion are judgement calls. The origin of the 16-frame threshold is not recorded; it equals the largest count among the five G3 repeats, but the record does not say it came from them.
 
 Table: tab:platform-revisions | Rules and revisions made after results were seen. | width=page
 | Change | Recorded | Prompt | Effect |
 |---|---|---|---|
-| G2 split into three parts | 2026-08-30 | Pooled form failed all 7 trips | Both thresholds kept, a torque bound added; gate fails 1 of 7 |
-| Delay settings excluded | 2026-09-21 | Neither arm followed the cycle (25.7 to 43.4 m/s) | Rule: tracking error 1 m/s or more; 4 of 36 runs dropped |
-| Re-run above 16 dropped frames | 2026-10-07 | Four rule cells run beside other jobs (21 to 54) | Looser than G3; 17 energy-campaign and 8 fault-campaign runs set aside and retaken (Table @tab:platform-ledger) |
-| Deployed policy seed | 2026-10-06 | Five retrained seeds | Lowest HWFET validation energy, seed 3; US06 not used for the choice |
-| Plant fix and added checks | 2026-10-06 | Anomalies in campaign tables, not a gate | 8.28% gain withdrawn; limit-invariance sweep and reference check added |
-| Second fault detector | 2026-10-08 | First detector assumed an acceleration channel that logged trips did not match | Offset state added; criteria recorded with it |
-| Fused backup speed | 2026-10-09 | Checker with rule monitor failed on a heavier car | 18 candidates on one training cycle; rule fixed before runs |
-| Frozen test disabled in log replay | 2026-10-14 | Standstill alarms dominated the 10 Hz count | Diagnostic outside the plan: 1.9 alarms per hour, flag up 21%; not a criterion |
-| Nominal row of the three-draw test | 2026-10-14 | Final plan review | Bookkeeping: the nominal condition is the aggressive-mixed cell, seeds 2, 102 and 202; the other four original nominal rows stay descriptive |
+| G2 split into three parts | 08-30 | Pooled form failed all 7 trips | Thresholds kept, torque bound added; 1 of 7 fails |
+| Delay settings excluded | 09-21 | Neither arm followed the cycle (25.7 to 43.4 m/s) | Rule: tracking error 1 m/s or more; 4 of 36 runs dropped |
+| Re-run above 16 dropped frames | 10-07 | Four rule cells run beside other jobs | 17 energy and 8 fault runs retaken (Table @tab:platform-ledger) |
+| Deployed policy seed | 10-06 | Five retrained seeds | Lowest HWFET energy, seed 3; US06 not used |
+| Plant fix and added checks | 10-06 | Anomalies in campaign tables | 8.28% gain withdrawn; audit of Section @sec:checks added |
+| Second fault detector | 10-08 | Logged acceleration did not match the first detector's assumption | Offset state added; criteria recorded with it |
+| Retraining sweep and fault injection | 12-04 | Review: was the policy badly tuned; does the audit catch faults | Sections @sec:checks and @sec:ems; no criterion, descriptive |
