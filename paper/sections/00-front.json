@@ -1,9 +1,9 @@
 {
  "title": "An 8% Learned Energy Saving That Was a Plant-Model Artefact: Processor-in-the-Loop Evaluation of Rule-Based and Learned Electric-Vehicle Energy Management on a Microcontroller",
- "running_head": "M. Gonugondla et al.: An 8% Learned Energy Saving That Was a Plant-Model Artefact",
+ "running_head": "G.V. Manikanta et al.: An 8% Learned Energy Saving That Was a Plant-Model Artefact",
  "authors": [
   {
-   "name": "Manikanta Gonugondla",
+   "name": "Gonugondla Veera Manikanta",
    "mark": "1",
    "membership": ""
   },
@@ -14,7 +14,7 @@
   }
  ],
  "affiliations": [
-  "1[Affiliation to be confirmed by the authors before submission]"
+  "1Manipal Institute of Technology, Manipal Academy of Higher Education, Manipal, India"
  ],
  "notes": [
   "Corresponding author: Swathi Tangi"
@@ -31,5 +31,17 @@
    "Anthropic's Claude, a large language model, was used to write and debug analysis scripts and firmware build scripts, to draft and edit the text of every section, and to audit reported numbers against the run records. The authors specified the experiments, checked each result against the records and take responsibility for the content."
   ]
  ],
- "bios": []
+ "bios": [
+  {
+   "name": "Gonugondla Veera Manikanta",
+   "photo": "paper/figures/Author1.pdf",
+   "text_tex": "is pursuing the B.Tech. degree in electrical and electronics engineering at the Manipal Institute of Technology, Manipal Academy of Higher Education, Manipal, India, and is concurrently pursuing the B.S. degree in electronic systems at the Indian Institute of Technology (IIT) Madras through its online B.S. programme. His research interests are in artificial intelligence, machine learning, and embedded systems, in particular privacy-preserving edge-AI platforms, neural-processing-unit deployment of vision models, and real-time single-board-computer systems. He has worked on FPGA-based digital design, RISC-V processor implementations, Raspberry Pi and ESP32-class embedded builds, and the integration of deep-learning inference with hardware-accelerated pipelines. His broader interests include practical, self-hosted alternatives to cloud-dependent consumer electronics, with an emphasis on measurable system-level behaviour under concurrent load."
+  },
+  {
+   "name": "Swathi Tangi",
+   "photo": "paper/figures/Author2.pdf",
+   "text_tex": "obtained her B.Tech. in electrical and electronics engineering, followed by her M.Tech. and Ph.D. from the National Institute of Technology Karnataka, Surathkal, India. She is currently serving as a faculty member in the School of Electrical Engineering at Manipal Institute of Technology, Manipal Academy of Higher Education, Manipal. She has guided several student projects and has also mentored multiple global internship projects under IAESTE and AIESEC. Additionally, she serves as a Doctoral Advisory Committee member for Ph.D. research scholars. Her research interests include smart grids, distributed generation, electric vehicles, power systems, power system protection, embedded systems, and cybersecurity."
+  }
+ ],
+ "corresp_email": "swathi.tangi@manipal.edu"
 }

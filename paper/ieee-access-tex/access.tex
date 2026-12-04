@@ -15,10 +15,14 @@
 
 \usepackage{bm}
 % Layout rules: a float never appears before the text that places it (flafter),
-% both columns end level on every full page (flushbottom), and the columns of
-% the last page are balanced (balance, switched on at the references).
+% both columns end level on every full page of the body (flushbottom), and
+% from the references on the text flows continuously (raggedbottom there).
 \usepackage{flafter}
-\usepackage{balance}
+\usepackage{etoolbox}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue}
+\tolerance=9999
+\emergencystretch=4em
 \flushbottom
 \makeatletter
 \AtBeginDocument{\DeclareMathVersion{bold}
@@ -32,21 +36,32 @@
 \renewcommand\boldmath{\@nomath\boldmath\mathversion{bold}}}
 \makeatother
 
+% Suppress the template's "VOLUME X, YYYY" footer line; IEEE sets it at production.
+\makeatletter
+\AtBeginDocument{%
+  \def\@oddfoot{\raisebox{8pt}{%
+    \hbox to 0pc{\hbox to \textwidth{\mbox{}\hfill{\footerpagefont\thepage}}}}}%
+  \def\@evenfoot{\raisebox{8pt}{%
+    \hbox to 0pc{\hbox to \textwidth{{\footerpagefont\thepage}\mbox{}\hfill}}\hspace*{1.8pc}}}%
+}
+\makeatother
+
 %Your document starts from here ___________________________________________________
 \begin{document}
-\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
-\doi{10.1109/ACCESS.2024.0429000}
+% Publication history and DOI are assigned by IEEE Access at production.
+\history{}
+\doi{}
 
 \title{An 8\% Learned Energy Saving That Was a Plant-Model Artefact: Processor-in-the-Loop Evaluation of Rule-Based and Learned Electric-Vehicle Energy Management on a Microcontroller}
-\author{\uppercase{Manikanta Gonugondla}\authorrefmark{1} AND \uppercase{Swathi Tangi}\authorrefmark{1}}
-\address[1]{[Affiliation to be confirmed by the authors before submission]}
-\tfootnote{Funding information to be added by the authors.}
+\author{\uppercase{Gonugondla Veera Manikanta}\authorrefmark{1} AND \uppercase{Swathi Tangi}\authorrefmark{1}}
+\address[1]{Manipal Institute of Technology, Manipal Academy of Higher Education, Manipal, India}
+
 
 \markboth
-{M. Gonugondla \headeretal: An 8\% Learned Energy Saving That Was a Plant-Model Artefact}
-{M. Gonugondla \headeretal: An 8\% Learned Energy Saving That Was a Plant-Model Artefact}
+{G.V. Manikanta \headeretal: An 8\% Learned Energy Saving That Was a Plant-Model Artefact}
+{G.V. Manikanta \headeretal: An 8\% Learned Energy Saving That Was a Plant-Model Artefact}
 
-\corresp{Corresponding author: Swathi Tangi (e-mail: to be added).}
+\corresp{Corresponding author: Swathi Tangi (e-mail: swathi.tangi@manipal.edu).}
 
 \begin{abstract}
 A learned electric-vehicle energy manager is trained and scored against a simulated vehicle, so a physical inconsistency in that model can be read as a gain. This paper reports one such case, the audit that exposed it and a test of that audit. A rule-based energy manager and a Soft Actor-Critic (SAC) policy ran as a 10 Hz supervisory task on an ESP32-S3 microcontroller, above a 100 Hz speed loop, in a processor-in-the-loop (PIL) arrangement against a vehicle model identified from logged trips. In a first campaign the policy appeared to cut model-computed energy by 8.28\%, and a repeat reproduced it. The model capped billed battery power at the policy's ceiling but computed acceleration from the uncapped torque. It surfaced when the policy finished 7\% below a feasible dynamic-programming reference, and a controller-free sweep drove US06 on 8.05 Wh/km at a 5 kW ceiling. After correction and retraining, SAC used more energy than the rules in all 12 distinct conditions over three paired noise draws (median +0.50\%, exact Wilcoxon p = 0.0005), and a sweep of 23 retrained policies over seeds and hyperparameters narrowed the gap without reversing it. The 8.28\% result is withdrawn. The checks form a four-part physical-consistency audit. With 17 faults planted one at a time, its conservation tests and controller-free sweeps caught all 17, while the safeguards in place before the original fault missed 4. Filtering the speed reading recovered the energy lost at ten times the sensor-noise floor. Wh/km figures belong to this model.
@@ -743,87 +758,91 @@ The vehicle-model code, firmware sources, run records and analysis scripts are i
 \section*{Use Of Ai Tools}
 Anthropic's Claude, a large language model, was used to write and debug analysis scripts and firmware build scripts, to draft and edit the text of every section, and to audit reported numbers against the run records. The authors specified the experiments, checked each result against the records and take responsibility for the content.
 
-\balance
+\raggedbottom
 \begin{thebibliography}{00}
-\bibitem{skalse2022} J. Skalse, N. H. R. Howe, D. Krasheninnikov, and D. Krueger, ``Defining and characterizing reward gaming,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 35, Dec. 2022. [Online]. Available: \url{https://proceedings.neurips.cc/paper_files/paper/2022/hash/3d719fee332caa23d5038b8a90e81796-Abstract-Conference.html}
+\bibitem{skalse2022} J. Skalse, N. H. R. Howe, D. Krasheninnikov, and D. Krueger, ``Defining and characterizing reward gaming,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~35, Dec. 2022. [Online]. Available: \url{https://proceedings.neurips.cc/paper_files/paper/2022/hash/3d719fee332caa23d5038b8a90e81796-Abstract-Conference.html}
 
-\bibitem{agarwal2021} R. Agarwal, M. Schwarzer, P. S. Castro, A. Courville, and M. G. Bellemare, ``Deep reinforcement learning at the edge of the statistical precipice,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 34, Dec. 2021. [Online]. Available: \url{https://arxiv.org/abs/2108.13264}
+\bibitem{agarwal2021} R. Agarwal, M. Schwarzer, P. S. Castro, A. Courville, and M. G. Bellemare, ``Deep reinforcement learning at the edge of the statistical precipice,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~34, Dec. 2021. [Online]. Available: \url{https://arxiv.org/abs/2108.13264}
 
-\bibitem{dulac2021} G. Dulac-Arnold \emph{et al.}, ``Challenges of real-world reinforcement learning: Definitions, benchmarks and analysis,'' \emph{Machine Learning}, vol. 110, no. 9, pp. 2419--2468, Apr. 2021, doi: 10.1007/s10994-021-05961-4.
+\bibitem{dulac2021} G. Dulac-Arnold \emph{et al.}, ``Challenges of real-world reinforcement learning: Definitions, benchmarks and analysis,'' \emph{Machine Learning}, vol.~110, no.~9, pp.~2419--2468, Apr. 2021, doi: 10.1007/s10994-021-05961-4.
 
-\bibitem{haarnoja2018} T. Haarnoja, A. Zhou, P. Abbeel, and S. Levine, ``Soft actor-critic: Off-policy maximum entropy deep reinforcement learning with a stochastic actor,'' in \emph{Proceedings of the 35th International Conference on Machine Learning (PMLR)}, vol. 80, pp. 1861--1870, Jul. 2018. [Online]. Available: \url{https://proceedings.mlr.press/v80/haarnoja18b.html}
+\bibitem{haarnoja2018} T. Haarnoja, A. Zhou, P. Abbeel, and S. Levine, ``Soft actor-critic: Off-policy maximum entropy deep reinforcement learning with a stochastic actor,'' in \emph{Proceedings of the 35th International Conference on Machine Learning (PMLR)}, vol.~80, pp.~1861--1870, Jul. 2018. [Online]. Available: \url{https://proceedings.mlr.press/v80/haarnoja18b.html}
 
-\bibitem{esp32s3} Espressif Systems, ``ESP32-S3 Series Datasheet,'' \emph{Espressif Systems (datasheet)}. [Online]. Available: \url{https://www.espressif.com/en/products/modules/esp32-s3-wroom-1}
+\bibitem{esp32s3} Espressif Systems, ``ESP32-S3 Series Datasheet,'' \emph{Espressif Systems (datasheet)}. [Online]. Available: \url{https://www.espressif.com/en/products/modules/esp32-s3-wroom-1} [Accessed: Dec.~4, 2026].
 
 \bibitem{i3data} M. Steinstraeter, J. Buberger, and D. Trifonov, ``Battery and Heating Data in Real Driving Cycles,'' \emph{IEEE DataPort (dataset)}, Oct. 2020, doi: 10.21227/6jr9-5235.
 
-\bibitem{ved} G. Oh, D. J. LeBlanc, and H. Peng, ``Vehicle Energy Dataset (VED), a large-scale dataset for vehicle energy consumption research,'' \emph{IEEE Transactions on Intelligent Transportation Systems}, vol. 23, no. 4, pp. 3302--3312, Apr. 2022, doi: 10.1109/TITS.2020.3035596.
+\bibitem{ved} G. Oh, D. J. LeBlanc, and H. Peng, ``Vehicle Energy Dataset (VED), a large-scale dataset for vehicle energy consumption research,'' \emph{IEEE Transactions on Intelligent Transportation Systems}, vol.~23, no.~4, pp.~3302--3312, Apr. 2022, doi: 10.1109/TITS.2020.3035596.
 
-\bibitem{epacycles} U.S. Environmental Protection Agency, ``Dynamometer drive schedules,'' \emph{U.S. EPA, Vehicle and Fuel Emissions Testing (web resource)}. [Online]. Available: \url{https://www.epa.gov/vehicle-and-fuel-emissions-testing/dynamometer-drive-schedules}
+\bibitem{epacycles} U.S. Environmental Protection Agency, ``Dynamometer drive schedules,'' \emph{U.S. EPA, Vehicle and Fuel Emissions Testing (web resource)}. [Online]. Available: \url{https://www.epa.gov/vehicle-and-fuel-emissions-testing/dynamometer-drive-schedules} [Accessed: Dec.~4, 2026].
 
-\bibitem{tangi2025} S. Tangi, A. Vatsa, A. Opam, P. K. Bonthagorla, and D. N. Gaonkar, ``Smart strategies for improving electric vehicle battery performance and efficiency,'' \emph{Scientific Reports}, vol. 15, Art. no. 42070, Nov. 2025, doi: 10.1038/s41598-025-25987-1.
+\bibitem{tangi2025} S. Tangi, A. Vatsa, A. Opam, P. K. Bonthagorla, and D. N. Gaonkar, ``Smart strategies for improving electric vehicle battery performance and efficiency,'' \emph{Scientific Reports}, vol.~15, Art.~no.~42070, Nov. 2025, doi: 10.1038/s41598-025-25987-1.
 
 \bibitem{bellman1957} R. Bellman, \emph{Dynamic Programming}, Princeton University Press, Princeton, NJ, 1957. [Online]. Available: \url{https://mlanthology.org/misc/1957/bellman1957misc-dynamic}
 
-\bibitem{kalman1960} R. E. Kalman, ``A new approach to linear filtering and prediction problems,'' \emph{Journal of Basic Engineering}, vol. 82, no. 1, pp. 35--45, Mar. 1960, doi: 10.1115/1.3662552.
+\bibitem{kalman1960} R. E. Kalman, ``A new approach to linear filtering and prediction problems,'' \emph{Journal of Basic Engineering}, vol.~82, no.~1, pp.~35--45, Mar. 1960, doi: 10.1115/1.3662552.
 
-\bibitem{zhu2025tte} Q. Zhu, Y. Huang, C. F. Lee, P. Liu, J. Zhang, and T. Wik, ``Predicting electric vehicle energy consumption from field data using machine learning,'' \emph{IEEE Transactions on Transportation Electrification}, vol. 11, no. 1, pp. 2120--2132, Feb. 2025, doi: 10.1109/TTE.2024.3416532.
+\bibitem{zhu2025tte} Q. Zhu, Y. Huang, C. F. Lee, P. Liu, J. Zhang, and T. Wik, ``Predicting electric vehicle energy consumption from field data using machine learning,'' \emph{IEEE Transactions on Transportation Electrification}, vol.~11, no.~1, pp.~2120--2132, Feb. 2025, doi: 10.1109/TTE.2024.3416532.
 
-\bibitem{baluch2026} M. B. Baluch, S. M. Sharkh, and A. Madhusudhanan, ``Electric vehicle energy consumption modeling using real world driving data: System identification vs. machine learning,'' \emph{IEEE Transactions on Intelligent Vehicles}, vol. 11, no. 3, pp. 401--414, Mar. 2026, doi: 10.1109/TIV.2026.3656694.
+\bibitem{baluch2026} M. B. Baluch, S. M. Sharkh, and A. Madhusudhanan, ``Electric vehicle energy consumption modeling using real world driving data: System identification vs. machine learning,'' \emph{IEEE Transactions on Intelligent Vehicles}, vol.~11, no.~3, pp.~401--414, Mar. 2026, doi: 10.1109/TIV.2026.3656694.
 
-\bibitem{tang2024} X. Tang \emph{et al.}, ``Reinforcement learning-based energy management for hybrid power systems: State-of-the-art survey, review, and perspectives,'' \emph{Chinese Journal of Mechanical Engineering}, vol. 37, no. 1, Art. no. 43, May 2024, doi: 10.1186/s10033-024-01026-4.
+\bibitem{tang2024} X. Tang \emph{et al.}, ``Reinforcement learning-based energy management for hybrid power systems: State-of-the-art survey, review, and perspectives,'' \emph{Chinese Journal of Mechanical Engineering}, vol.~37, no.~1, Art.~no.~43, May 2024, doi: 10.1186/s10033-024-01026-4.
 
-\bibitem{sun2022} W. Sun, Y. Zou, X. Zhang, N. Guo, B. Zhang, and G. Du, ``High robustness energy management strategy of hybrid electric vehicle based on improved soft actor-critic deep reinforcement learning,'' \emph{Energy}, vol. 258, Art. no. 124806, Nov. 2022, doi: 10.1016/j.energy.2022.124806.
+\bibitem{sun2022} W. Sun, Y. Zou, X. Zhang, N. Guo, B. Zhang, and G. Du, ``High robustness energy management strategy of hybrid electric vehicle based on improved soft actor-critic deep reinforcement learning,'' \emph{Energy}, vol.~258, Art.~no.~124806, Nov. 2022, doi: 10.1016/j.energy.2022.124806.
 
-\bibitem{wang2025learningems} Y. Wang \emph{et al.}, ``LearningEMS: A unified framework and open-source benchmark for learning-based energy management of electric vehicles,'' \emph{Engineering}, vol. 54, pp. 370--387, Nov. 2025, doi: 10.1016/j.eng.2024.10.021.
+\bibitem{wang2025learningems} Y. Wang \emph{et al.}, ``LearningEMS: A unified framework and open-source benchmark for learning-based energy management of electric vehicles,'' \emph{Engineering}, vol.~54, pp.~370--387, Nov. 2025, doi: 10.1016/j.eng.2024.10.021.
 
-\bibitem{zhu2022ms} Y. Zhu, X. Li, Q. Liu, S. Li, and Y. Xu, ``A comprehensive review of energy management strategies for hybrid electric vehicles,'' \emph{Mechanical Sciences}, vol. 13, no. 1, pp. 147--188, Mar. 2022, doi: 10.5194/ms-13-147-2022.
+\bibitem{zhu2022ms} Y. Zhu, X. Li, Q. Liu, S. Li, and Y. Xu, ``A comprehensive review of energy management strategies for hybrid electric vehicles,'' \emph{Mechanical Sciences}, vol.~13, no.~1, pp.~147--188, Mar. 2022, doi: 10.5194/ms-13-147-2022.
 
-\bibitem{li2024eco} J. Li, A. Fotouhi, Y. Liu, Y. Zhang, and Z. Chen, ``Review on eco-driving control for connected and automated vehicles,'' \emph{Renewable and Sustainable Energy Reviews}, vol. 189, Art. no. 114025, Jan. 2024, doi: 10.1016/j.rser.2023.114025.
+\bibitem{li2024eco} J. Li, A. Fotouhi, Y. Liu, Y. Zhang, and Z. Chen, ``Review on eco-driving control for connected and automated vehicles,'' \emph{Renewable and Sustainable Energy Reviews}, vol.~189, Art.~no.~114025, Jan. 2024, doi: 10.1016/j.rser.2023.114025.
 
-\bibitem{wegener2021} M. Wegener, L. Koch, M. Eisenbarth, and J. Andert, ``Automated eco-driving in urban scenarios using deep reinforcement learning,'' \emph{Transportation Research Part C: Emerging Technologies}, vol. 126, Art. no. 102967, 2021, doi: 10.1016/j.trc.2021.102967.
+\bibitem{wegener2021} M. Wegener, L. Koch, M. Eisenbarth, and J. Andert, ``Automated eco-driving in urban scenarios using deep reinforcement learning,'' \emph{Transportation Research Part C: Emerging Technologies}, vol.~126, Art.~no.~102967, 2021, doi: 10.1016/j.trc.2021.102967.
 
-\bibitem{ju2022} H. Ju, R. Juan, R. Gomez, K. Nakamura, and G. Li, ``Transferring policy of deep reinforcement learning from simulation to reality for robotics,'' \emph{Nature Machine Intelligence}, vol. 4, no. 12, pp. 1077--1087, Dec. 2022, doi: 10.1038/s42256-022-00573-6.
+\bibitem{ju2022} H. Ju, R. Juan, R. Gomez, K. Nakamura, and G. Li, ``Transferring policy of deep reinforcement learning from simulation to reality for robotics,'' \emph{Nature Machine Intelligence}, vol.~4, no.~12, pp.~1077--1087, Dec. 2022, doi: 10.1038/s42256-022-00573-6.
 
-\bibitem{zhang2024mt} Y. Zhang \emph{et al.}, ``Scenario-driven metamorphic testing for autonomous driving simulators,'' \emph{Software Testing, Verification and Reliability}, vol. 34, no. 7, Art. no. e1892, Nov. 2024, doi: 10.1002/stvr.1892.
+\bibitem{zhang2024mt} Y. Zhang \emph{et al.}, ``Scenario-driven metamorphic testing for autonomous driving simulators,'' \emph{Software Testing, Verification and Reliability}, vol.~34, no.~7, Art.~no.~e1892, Nov. 2024, doi: 10.1002/stvr.1892.
 
-\bibitem{petrovic2021} G. Petrović, M. Ivanković, G. Fraser, and R. Just, ``Does mutation testing improve testing practices?,'' in \emph{Proc. IEEE/ACM 43rd Int. Conf. Software Engineering (ICSE)}, pp. 910--921, May 2021, doi: 10.1109/ICSE43902.2021.00087.
+\bibitem{petrovic2021} G. Petrović, M. Ivanković, G. Fraser, and R. Just, ``Does mutation testing improve testing practices?,'' in \emph{Proc. IEEE/ACM 43rd Int. Conf. Software Engineering (ICSE)}, pp.~910--921, May 2021, doi: 10.1109/ICSE43902.2021.00087.
 
-\bibitem{schmidt2023} H. Schmidt, K. Büttner, and G. Prokop, ``Methods for virtual validation of automotive powertrain systems in terms of vehicle drivability: A systematic literature review,'' \emph{IEEE Access}, vol. 11, pp. 27043--27065, Mar. 2023, doi: 10.1109/ACCESS.2023.3257106.
+\bibitem{schmidt2023} H. Schmidt, K. Büttner, and G. Prokop, ``Methods for virtual validation of automotive powertrain systems in terms of vehicle drivability: A systematic literature review,'' \emph{IEEE Access}, vol.~11, pp.~27043--27065, Mar. 2023, doi: 10.1109/ACCESS.2023.3257106.
 
-\bibitem{david2021} R. David \emph{et al.}, ``TensorFlow Lite Micro: Embedded machine learning for TinyML systems,'' in \emph{Proceedings of Machine Learning and Systems (MLSys)}, vol. 3, 2021. [Online]. Available: \url{https://proceedings.mlsys.org/paper_files/paper/2021/hash/6c44dc73014d66ba49b28d483a8f8b0d-Abstract.html}
+\bibitem{david2021} R. David \emph{et al.}, ``TensorFlow Lite Micro: Embedded machine learning for TinyML systems,'' in \emph{Proceedings of Machine Learning and Systems (MLSys)}, vol.~3, 2021. [Online]. Available: \url{https://proceedings.mlsys.org/paper_files/paper/2021/hash/6c44dc73014d66ba49b28d483a8f8b0d-Abstract.html}
 
-\bibitem{lin2023tinyml} J. Lin, L. Zhu, W.-M. Chen, W.-C. Wang, and S. Han, ``Tiny machine learning: Progress and futures,'' \emph{IEEE Circuits and Systems Magazine}, vol. 23, no. 3, pp. 8--34, 2023, doi: 10.1109/MCAS.2023.3302182.
+\bibitem{lin2023tinyml} J. Lin, L. Zhu, W.-M. Chen, W.-C. Wang, and S. Han, ``Tiny machine learning: Progress and futures,'' \emph{IEEE Circuits and Systems Magazine}, vol.~23, no.~3, pp.~8--34, 2023, doi: 10.1109/MCAS.2023.3302182.
 
-\bibitem{jacob2018} B. Jacob \emph{et al.}, ``Quantization and training of neural networks for efficient integer-arithmetic-only inference,'' in \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, pp. 2704--2713, Jun. 2018, doi: 10.1109/CVPR.2018.00286.
+\bibitem{jacob2018} B. Jacob \emph{et al.}, ``Quantization and training of neural networks for efficient integer-arithmetic-only inference,'' in \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, pp.~2704--2713, Jun. 2018, doi: 10.1109/CVPR.2018.00286.
 
-\bibitem{seo2025} D. Seo and J. Kang, ``Dynamic-model-free vehicle velocity estimation using extended Kalman filter with IMU, steering angle, and wheel speed sensors,'' \emph{Measurement}, vol. 242, Art. no. 115810, Jan. 2025, doi: 10.1016/j.measurement.2024.115810.
+\bibitem{seo2025} D. Seo and J. Kang, ``Dynamic-model-free vehicle velocity estimation using extended Kalman filter with IMU, steering angle, and wheel speed sensors,'' \emph{Measurement}, vol.~242, Art.~no.~115810, Jan. 2025, doi: 10.1016/j.measurement.2024.115810.
 
-\bibitem{isermann2005} R. Isermann, ``Model-based fault-detection and diagnosis: Status and applications,'' \emph{Annual Reviews in Control}, vol. 29, no. 1, pp. 71--85, 2005, doi: 10.1016/j.arcontrol.2004.12.002.
+\bibitem{isermann2005} R. Isermann, ``Model-based fault-detection and diagnosis: Status and applications,'' \emph{Annual Reviews in Control}, vol.~29, no.~1, pp.~71--85, 2005, doi: 10.1016/j.arcontrol.2004.12.002.
 
-\bibitem{darban2025} Z. Zamanzadeh Darban, G. I. Webb, S. Pan, C. Aggarwal, and M. Salehi, ``Deep learning for time series anomaly detection: A survey,'' \emph{ACM Computing Surveys}, vol. 57, no. 1, pp. 1--42, Jan. 2025, doi: 10.1145/3691338.
+\bibitem{darban2025} Z. Zamanzadeh Darban, G. I. Webb, S. Pan, C. Aggarwal, and M. Salehi, ``Deep learning for time series anomaly detection: A survey,'' \emph{ACM Computing Surveys}, vol.~57, no.~1, pp.~1--42, Jan. 2025, doi: 10.1145/3691338.
 
-\bibitem{inl2013leaf} Idaho National Laboratory and Intertek, ``2013 Nissan Leaf, advanced vehicle testing, baseline testing results,'' \emph{U.S. Department of Energy, Vehicle Technologies Program (technical report)}. [Online]. Available: \url{from docs/ved-generalisation.md [L1]; not re-verified online}
+\bibitem{inl2013leaf} Idaho National Laboratory and Intertek, ``2013 Nissan Leaf, advanced vehicle testing, baseline testing results,'' \emph{U.S. Department of Energy, Vehicle Technologies Program (technical report)}. [Online]. Available: \url{https://www.energy.gov/sites/prod/files/2015/01/f19/fact2013nissanleaf.pdf} [Accessed: Dec.~4, 2026].
 
-\bibitem{chen2016} T. Chen and C. Guestrin, ``XGBoost: A scalable tree boosting system,'' in \emph{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining}, pp. 785--794, Aug. 2016, doi: 10.1145/2939672.2939785.
+\bibitem{chen2016} T. Chen and C. Guestrin, ``XGBoost: A scalable tree boosting system,'' in \emph{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining}, pp.~785--794, Aug. 2016, doi: 10.1145/2939672.2939785.
 
-\bibitem{hochreiter1997} S. Hochreiter and J. Schmidhuber, ``Long short-term memory,'' \emph{Neural Computation}, vol. 9, no. 8, pp. 1735--1780, Nov. 1997, doi: 10.1162/neco.1997.9.8.1735.
+\bibitem{hochreiter1997} S. Hochreiter and J. Schmidhuber, ``Long short-term memory,'' \emph{Neural Computation}, vol.~9, no.~8, pp.~1735--1780, Nov. 1997, doi: 10.1162/neco.1997.9.8.1735.
 
-\bibitem{vaswani2017} A. Vaswani \emph{et al.}, ``Attention is all you need,'' in \emph{Advances in Neural Information Processing Systems 30}, vol. 30, pp. 5998--6008, 2017. [Online]. Available: \url{https://proceedings.neurips.cc/paper/7181-attention-is-all}
+\bibitem{vaswani2017} A. Vaswani \emph{et al.}, ``Attention is all you need,'' in \emph{Advances in Neural Information Processing Systems 30}, vol.~30, pp.~5998--6008, 2017. [Online]. Available: \url{https://proceedings.neurips.cc/paper/7181-attention-is-all}
 
-\bibitem{raissi2019} M. Raissi, P. Perdikaris, and G. E. Karniadakis, ``Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations,'' \emph{Journal of Computational Physics}, vol. 378, pp. 686--707, Feb. 2019, doi: 10.1016/j.jcp.2018.10.045.
+\bibitem{raissi2019} M. Raissi, P. Perdikaris, and G. E. Karniadakis, ``Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations,'' \emph{Journal of Computational Physics}, vol.~378, pp.~686--707, Feb. 2019, doi: 10.1016/j.jcp.2018.10.045.
 
 \bibitem{hinton2015} G. Hinton, O. Vinyals, and J. Dean, ``Distilling the knowledge in a neural network,'' \emph{arXiv preprint arXiv:1503.02531 (NIPS 2014 Deep Learning and Representation Learning Workshop)}, Mar. 2015, doi: 10.48550/arXiv.1503.02531.
 
 \end{thebibliography}
 
-\begin{IEEEbiographynophoto}{Manikanta Gonugondla}
-Biography to be written.
-\end{IEEEbiographynophoto}
+\makeatletter
+\expandafter\patchcmd\csname\string\IEEEbiography\endcsname{\vskip \@IEEEBIOskipN plus 1fil minus 0\baselineskip}{\vskip \@IEEEBIOskipN}{}{}
+\makeatother
 
-\begin{IEEEbiographynophoto}{Swathi Tangi}
-Biography to be written.
-\end{IEEEbiographynophoto}
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{figures/Author1.pdf}}]{Gonugondla Veera Manikanta}
+is pursuing the B.Tech. degree in electrical and electronics engineering at the Manipal Institute of Technology, Manipal Academy of Higher Education, Manipal, India, and is concurrently pursuing the B.S. degree in electronic systems at the Indian Institute of Technology (IIT) Madras through its online B.S. programme. His research interests are in artificial intelligence, machine learning, and embedded systems, in particular privacy-preserving edge-AI platforms, neural-processing-unit deployment of vision models, and real-time single-board-computer systems. He has worked on FPGA-based digital design, RISC-V processor implementations, Raspberry Pi and ESP32-class embedded builds, and the integration of deep-learning inference with hardware-accelerated pipelines. His broader interests include practical, self-hosted alternatives to cloud-dependent consumer electronics, with an emphasis on measurable system-level behaviour under concurrent load.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{figures/Author2.pdf}}]{Swathi Tangi}
+obtained her B.Tech. in electrical and electronics engineering, followed by her M.Tech. and Ph.D. from the National Institute of Technology Karnataka, Surathkal, India. She is currently serving as a faculty member in the School of Electrical Engineering at Manipal Institute of Technology, Manipal Academy of Higher Education, Manipal. She has guided several student projects and has also mentored multiple global internship projects under IAESTE and AIESEC. Additionally, she serves as a Doctoral Advisory Committee member for Ph.D. research scholars. Her research interests include smart grids, distributed generation, electric vehicles, power systems, power system protection, embedded systems, and cybersecurity.
+\end{IEEEbiography}
 
 \EOD
 
