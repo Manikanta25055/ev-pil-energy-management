@@ -1,6 +1,6 @@
 # SPEED PLANNING {#sec:planning}
 
-This section is a supporting result, and everything in it is host-simulated; nothing ran on the target. The energy managers of Section @sec:ems could not change the speed trace, and that fixed trace is what left them almost nothing to win. Here the vehicle chooses the trace, so the headroom can be measured where it appears. Eco-driving is a long-standing optimal-control problem [@sciarretta2015].
+This section is a supporting result, and everything in it is host-simulated; nothing ran on the target. The energy managers of Section @sec:ems could not change the speed trace, and that fixed trace is what left them almost nothing to win. Here the vehicle chooses the trace, so the headroom can be measured where it appears. Eco-driving is a long-standing optimal-control problem [@li2024eco].
 
 A route is built from a standard drive cycle with the driver removed. It keeps the cycle's distance, its stops and the wait at each, a speed limit at every point, the hardest acceleration and braking the cycle used, and its duration as the arrival time within 1%. The US06 and HWFET routes serve as test and validation sets.
 
