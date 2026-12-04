@@ -1,0 +1,8 @@
+control (no fault) ...
+  control alarms: none  G2 passes {'A': 7, 'B': 7, 'C': 6}  (412 s)
+F13 Grade sign flipped                     caught by ['G2', 'UTPRE', 'UT', 'I']  I:['I6 dynamics oracle']  II:[]  (360 s)
+F14 Aerodynamic drag halved                caught by ['G2', 'UTPRE', 'UT', 'I', 'REG']  I:['I6 dynamics oracle']  II:[]  (282 s)
+F15 Shed cabin heat not charged back       caught by ['UTPRE', 'UT', 'I', 'II']  I:['I7 energy and shed accounts']  II:['S1 shed 0.15: 1.7% cheaper at no cost', 'S1 shed 0.3: 3.4% cheaper at no cost']  (285 s)
+F16 Motor power limit not enforced         caught by ['UTPRE', 'UT', 'I']  I:['I4 limits (I, SOC, torque, power)']  II:[]  (348 s)
+F17 Rotating mass omitted                  caught by ['UT', 'I', 'REG']  I:['I6 dynamics oracle']  II:[]  (290 s)
+wrote docs/2026-12-04-fault-injection/part-F13.json

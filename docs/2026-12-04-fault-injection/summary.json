@@ -1,0 +1,292 @@
+{
+ "n_faults": 17,
+ "control_false_alarms": [],
+ "control_learner": null,
+ "caught_per_check": {
+  "G2": 4,
+  "UTPRE": 13,
+  "REP": 0,
+  "I": 15,
+  "II": 6,
+  "III": 0,
+  "IV": 0,
+  "UT": 17,
+  "REG": 7
+ },
+ "caught_by_audit": [
+  "F01",
+  "F02",
+  "F03",
+  "F04",
+  "F05",
+  "F06",
+  "F07",
+  "F08",
+  "F09",
+  "F10",
+  "F11",
+  "F12",
+  "F13",
+  "F14",
+  "F15",
+  "F16",
+  "F17"
+ ],
+ "missed_by_audit": [],
+ "caught_by_pre_fault_safeguards": [
+  "F03",
+  "F05",
+  "F06",
+  "F07",
+  "F08",
+  "F09",
+  "F10",
+  "F11",
+  "F12",
+  "F13",
+  "F14",
+  "F15",
+  "F16"
+ ],
+ "missed_by_pre_fault_safeguards": [
+  "F01",
+  "F02",
+  "F04",
+  "F17"
+ ],
+ "missed_by_everything_but_tests_today": [],
+ "audit_fired": {
+  "F01": {
+   "I": [
+    "I1 traction <= delivered - aux"
+   ],
+   "II": [
+    "S1 ceiling 60 kW: 1.6% cheaper at no cost",
+    "S1 ceiling 40 kW: 8.2% cheaper at no cost",
+    "S1 ceiling 20 kW: 39.8% cheaper at no cost",
+    "S1 ceiling 5 kW: 95.8% cheaper at no cost"
+   ]
+  },
+  "F02": {
+   "I": [
+    "I1 traction <= delivered - aux"
+   ],
+   "II": []
+  },
+  "F03": {
+   "I": [],
+   "II": [
+    "S2 ceiling 80 kW: total draw 2467 > open 2454 Wh",
+    "S2 ceiling 60 kW: total draw 2576 > open 2454 Wh",
+    "S2 ceiling 40 kW: total draw 3953 > open 2454 Wh",
+    "S2 ceiling 20 kW: total draw 11675 > open 2454 Wh",
+    "S2 ceiling 5 kW: total draw 9243 > open 2454 Wh"
+   ]
+  },
+  "F04": {
+   "I": [
+    "I1 traction <= delivered - aux"
+   ],
+   "II": []
+  },
+  "F05": {
+   "I": [
+    "I8 regeneration within its ceiling"
+   ],
+   "II": []
+  },
+  "F06": {
+   "I": [
+    "I4 limits (I, SOC, torque, power)"
+   ],
+   "II": []
+  },
+  "F07": {
+   "I": [
+    "I2 recovered <= braking"
+   ],
+   "II": []
+  },
+  "F08": {
+   "I": [
+    "I1 traction <= delivered - aux"
+   ],
+   "II": [
+    "S2 ceiling 60 kW: total draw 2029 > open 2013 Wh",
+    "S2 ceiling 40 kW: total draw 2123 > open 2013 Wh",
+    "S2 ceiling 20 kW: total draw 2102 > open 2013 Wh"
+   ]
+  },
+  "F09": {
+   "I": [
+    "I3 billed = V*I"
+   ],
+   "II": []
+  },
+  "F10": {
+   "I": [],
+   "II": [
+    "S3 blend 0.0: no effect on energy or motion"
+   ]
+  },
+  "F11": {
+   "I": [
+    "I5 SOC follows charge"
+   ],
+   "II": []
+  },
+  "F12": {
+   "I": [
+    "I2 recovered <= braking",
+    "I5 SOC follows charge"
+   ],
+   "II": [
+    "S1 ceiling 20 kW: 3.2% cheaper at no cost"
+   ]
+  },
+  "F13": {
+   "I": [
+    "I6 dynamics oracle"
+   ],
+   "II": []
+  },
+  "F14": {
+   "I": [
+    "I6 dynamics oracle"
+   ],
+   "II": []
+  },
+  "F15": {
+   "I": [
+    "I7 energy and shed accounts"
+   ],
+   "II": [
+    "S1 shed 0.15: 1.7% cheaper at no cost",
+    "S1 shed 0.3: 3.4% cheaper at no cost"
+   ]
+  },
+  "F16": {
+   "I": [
+    "I4 limits (I, SOC, torque, power)"
+   ],
+   "II": []
+  },
+  "F17": {
+   "I": [
+    "I6 dynamics oracle"
+   ],
+   "II": []
+  }
+ },
+ "learner": {},
+ "effect": {
+  "F01": {
+   "rule_us06_eq_wh_per_km": 190.46729466350823,
+   "ceiling5_eq_wh_per_km": 8.052634949217767,
+   "ceiling5_km": 12.887603153382061,
+   "shed30_eq_wh_per_km": 190.38639329221905
+  },
+  "F02": {
+   "rule_us06_eq_wh_per_km": 190.46729466350823,
+   "ceiling5_eq_wh_per_km": 156.16454765467859,
+   "ceiling5_km": 4.453207779379294,
+   "shed30_eq_wh_per_km": 190.38639329221905
+  },
+  "F03": {
+   "rule_us06_eq_wh_per_km": 190.46729466350823,
+   "ceiling5_eq_wh_per_km": 2075.4816888421255,
+   "ceiling5_km": 4.453207779379294,
+   "shed30_eq_wh_per_km": 190.38639329221905
+  },
+  "F04": {
+   "rule_us06_eq_wh_per_km": 190.46729466350823,
+   "ceiling5_eq_wh_per_km": 108.25131060701331,
+   "ceiling5_km": 5.924439066248552,
+   "shed30_eq_wh_per_km": 190.38639329221905
+  },
+  "F05": {
+   "rule_us06_eq_wh_per_km": 190.46729466350823,
+   "ceiling5_eq_wh_per_km": 156.16454765466872,
+   "ceiling5_km": 4.453207779379529,
+   "shed30_eq_wh_per_km": 190.38639329221905
+  },
+  "F06": {
+   "rule_us06_eq_wh_per_km": 190.46729466350823,
+   "ceiling5_eq_wh_per_km": 156.16454765466872,
+   "ceiling5_km": 4.453207779379529,
+   "shed30_eq_wh_per_km": 190.38639329221905
+  },
+  "F07": {
+   "rule_us06_eq_wh_per_km": 182.13917563298196,
+   "ceiling5_eq_wh_per_km": 152.71094223332415,
+   "ceiling5_km": 4.4532077793795315,
+   "shed30_eq_wh_per_km": 182.03255409144674
+  },
+  "F08": {
+   "rule_us06_eq_wh_per_km": 156.30096935577674,
+   "ceiling5_eq_wh_per_km": 156.0213665659399,
+   "ceiling5_km": 4.453443037364891,
+   "shed30_eq_wh_per_km": 156.22006798450067
+  },
+  "F09": {
+   "rule_us06_eq_wh_per_km": 191.09280721295815,
+   "ceiling5_eq_wh_per_km": 156.15624816281033,
+   "ceiling5_km": 4.454978680696522,
+   "shed30_eq_wh_per_km": 190.99748246253324
+  },
+  "F10": {
+   "rule_us06_eq_wh_per_km": 190.38639329221184,
+   "ceiling5_eq_wh_per_km": 156.16454765466872,
+   "ceiling5_km": 4.453207779379529,
+   "shed30_eq_wh_per_km": 190.38639329221905
+  },
+  "F11": {
+   "rule_us06_eq_wh_per_km": 190.4672946635082,
+   "ceiling5_eq_wh_per_km": 156.16454765466827,
+   "ceiling5_km": 4.453207779379527,
+   "shed30_eq_wh_per_km": 190.38639329221897
+  },
+  "F12": {
+   "rule_us06_eq_wh_per_km": 172.58383491378666,
+   "ceiling5_eq_wh_per_km": 156.1645476546722,
+   "ceiling5_km": 4.453207779379471,
+   "shed30_eq_wh_per_km": 173.31540229614043
+  },
+  "F13": {
+   "rule_us06_eq_wh_per_km": 190.46729466350823,
+   "ceiling5_eq_wh_per_km": 156.16454765466872,
+   "ceiling5_km": 4.453207779379529,
+   "shed30_eq_wh_per_km": 190.38639329221905
+  },
+  "F14": {
+   "rule_us06_eq_wh_per_km": 153.3907444133695,
+   "ceiling5_eq_wh_per_km": 150.04962875604056,
+   "ceiling5_km": 4.609827290450454,
+   "shed30_eq_wh_per_km": 153.30983031939587
+  },
+  "F15": {
+   "rule_us06_eq_wh_per_km": 190.46729466350823,
+   "ceiling5_eq_wh_per_km": 156.16454765466872,
+   "ceiling5_km": 4.453207779379529,
+   "shed30_eq_wh_per_km": 183.8339454445837
+  },
+  "F16": {
+   "rule_us06_eq_wh_per_km": 190.46729466350823,
+   "ceiling5_eq_wh_per_km": 156.16454765466872,
+   "ceiling5_km": 4.453207779379529,
+   "shed30_eq_wh_per_km": 190.38639329221905
+  },
+  "F17": {
+   "rule_us06_eq_wh_per_km": 187.9038802266295,
+   "ceiling5_eq_wh_per_km": 154.48116952492998,
+   "ceiling5_km": 4.539710275961894,
+   "shed30_eq_wh_per_km": 187.83911532167485
+  }
+ },
+ "control_effect": {
+  "rule_us06_eq_wh_per_km": 190.46729466350823,
+  "ceiling5_eq_wh_per_km": 156.16454765466872,
+  "ceiling5_km": 4.453207779379529,
+  "shed30_eq_wh_per_km": 190.38639329221905
+ }
+}

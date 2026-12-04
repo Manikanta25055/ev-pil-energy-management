@@ -1,0 +1,9 @@
+control (no fault) ...
+  control alarms: none  G2 passes {'A': 7, 'B': 7, 'C': 6}  (412 s)
+F07 Generating efficiency inverted         caught by ['UTPRE', 'UT', 'I', 'REG']  I:['I2 recovered <= braking']  II:[]  (358 s)
+F08 Motoring efficiency inverted           caught by ['G2', 'UTPRE', 'UT', 'I', 'II', 'REG']  I:['I1 traction <= delivered - aux']  II:['S2 ceiling 60 kW: total draw 2029 > open 2013 Wh', 'S2 ceiling 40 kW: total draw 2123 > open 2013 Wh']  (280 s)
+F09 Series-resistance loss not billed      caught by ['UTPRE', 'UT', 'I', 'REG']  I:['I3 billed = V*I']  II:[]  (292 s)
+F10 Regeneration blend ignored             caught by ['UTPRE', 'UT', 'II', 'REG']  I:[]  II:['S3 blend 0.0: no effect on energy or motion']  (323 s)
+F11 Charging does not raise SOC            caught by ['UTPRE', 'UT', 'I']  I:['I5 SOC follows charge']  II:[]  (296 s)
+F12 SOC integrated with a 10x time step    caught by ['G2', 'UTPRE', 'UT', 'I', 'II', 'REG']  I:['I2 recovered <= braking', 'I5 SOC follows charge']  II:['S1 ceiling 20 kW: 3.2% cheaper at no cost']  (322 s)
+wrote docs/2026-12-04-fault-injection/part-F07.json

@@ -1,0 +1,9 @@
+control (no fault) ...
+  control alarms: none  G2 passes {'A': 7, 'B': 7, 'C': 6}  (412 s)
+F01 Ceiling bills only                     caught by ['UT', 'I', 'II']  I:['I1 traction <= delivered - aux']  II:['S1 ceiling 60 kW: 1.6% cheaper at no cost', 'S1 ceiling 40 kW: 8.2% cheaper at no cost']  (332 s)
+F02 Current limit bills only               caught by ['UT', 'I']  I:['I1 traction <= delivered - aux']  II:[]  (282 s)
+F03 Ceiling moves only the motion          caught by ['UTPRE', 'UT', 'II']  I:[]  II:['S2 ceiling 80 kW: total draw 2467 > open 2454 Wh', 'S2 ceiling 60 kW: total draw 2576 > open 2454 Wh']  (283 s)
+F04 Auxiliary load served free             caught by ['UT', 'I']  I:['I1 traction <= delivered - aux']  II:[]  (322 s)
+F05 Regeneration power ceiling ignored     caught by ['UTPRE', 'UT', 'I']  I:['I8 regeneration within its ceiling']  II:[]  (306 s)
+F06 Regeneration into a full pack          caught by ['UTPRE', 'UT', 'I']  I:['I4 limits (I, SOC, torque, power)']  II:[]  (319 s)
+wrote docs/2026-12-04-fault-injection/part-F01.json
