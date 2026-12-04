@@ -23,16 +23,11 @@ The firmware moved from the vendor framework to the Arduino core, which yields a
 
 ## Real-Time Behaviour
 
-Gate G3 was measured over 59,650 control loops, ten minutes, against the target's own clock. On the first Arduino-core run every loop landed within 25 µs of its slot, the worst control computation took 61 µs and no loop missed its deadline (Fig. @fig:platform-jitter).
-
-![fig:platform-jitter](paper/figures/fig-platform-jitter.png){width=col}
-Caption: Deviation of the control period from 10 ms on the Arduino-core build (target-measured). Empty bins are marked 0. The five pooled runs use the shipped image with the learned policy.
+Gate G3 was measured over 59,650 control loops, ten minutes, against the target's own clock. On the first Arduino-core run every loop landed within 25 µs of its slot, the worst control computation took 61 µs and no loop missed its deadline.
 
 The frame criterion fails. A dropped frame is a reply that misses the 1 ms window. The first run had 9. All 121,208 frames arrived intact; the record attributes the misses to the host operating system answering late in bursts. Torque is ramped down only after more than five consecutive stale steps. That happened once.
 
 Five repeats of the shipped image gave 16, 4, 6, 9 and 9 dropped frames, or 8.8 per run with a Poisson 95% interval of 6.4 to 11.8; the events cluster, so the true interval is wider. Late control steps were 0 in every run, and the criterion was not loosened.
-
-A stale state could bias the energy comparison of Section @sec:ems. Across the 16 valid settings, the learned-minus-rules difference in dropped frames correlated with the energy difference at r = -0.03; no relation shows at this sample size, though a small effect is not excluded.
 
 ## Terms and Repetition
 
@@ -40,7 +35,7 @@ An arm is a controller under test, and a setting (or cell) is one scenario level
 
 Energy is reported on the comparable scale: cabin heating that a controller sheds is added back at the energy it saved, and arms are ranked on the sum in Wh/km. Raw consumption would reward switching the heating off.
 
-Seed 0, 1 or 2 is paired with the three levels of each factor and both arms receive the same draw, so within a factor the noise level is confounded with the seed, and the five nominal repeats hold at most three distinct draws. The plant and both controllers are deterministic, which means a repeat with the same seed replays the same noise draw and differs mainly in link timing, so it is not an independent repeat of anything the noise drives. The later fault campaign and the corrected-campaign repeats (Section @sec:ems) add seed offsets of 100 and 200, giving three independent draws per condition.
+In the first corrected campaign seed 0, 1 or 2 is paired with the three levels of each factor, so within a factor the noise level is confounded with the seed, and since the plant and both controllers are deterministic, a repeat with the same seed replays the same noise. The later repeats add seed offsets of 100 and 200, giving three independent draws per condition.
 
 Table @tab:platform-ledger counts every energy-comparison run on the target and the reason any run left the analysed set; the run-level list, with source file and seed, is in the repository (Data and Code Availability).
 

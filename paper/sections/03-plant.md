@@ -42,16 +42,9 @@ Table: tab:plant-params | Main parameters of the i3 model, with the origin of ea
 
 Gate G2 was written before the fit. It replays a held-out trip's logged speed and passes only if every validation trip meets the bounds. The original single criterion pooled three models and failed all seven trips without saying which was at fault, so it was split into three parts with both original thresholds kept. Part A: torque inverted from the speed profile within 50% of the logged-torque standard deviation, the only new number. Part B: battery power, driven by logged torque, within 10% of mean absolute power. Part C: terminal SOC within 2 percentage points (pp).
 
-The gate fails on Part C. Parts A and B pass on 7 of 7 trips (worst case 48.6% and 8.3%), and Part C on 6 of 7, with a median of 0.19 pp. Trip B08 misses by 2.45 pp against 2.00 pp (Fig. @fig:plant-validation); the bound was kept and the miss recorded.
-
-![fig:plant-validation](paper/figures/fig-plant-validation.png){width=col}
-Caption: Terminal SOC error on the seven validation trips against the 2.00 pp bound of gate G2. Trip B08 (hatched) exceeds it. Host-simulated replay of logged trips.
+The gate fails on Part C. Parts A and B pass on 7 of 7 trips (worst case 48.6% and 8.3%), and Part C on 6 of 7, with a median of 0.19 pp. Trip B08 misses by 2.45 pp against 2.00 pp; the bound was kept and the miss recorded.
 
 G2 checks the model along logged trajectories: logged torque goes in, and battery power and SOC come out. The controllers here send the model a battery power ceiling, and a replay of logged torque never asks the model to enforce one. The path that carried the fault below lay outside everything G2 exercised, so the gate could not have failed on it.
-
-## Transfer to Another Vehicle
-
-The model was rebuilt around a 2013 Nissan Leaf from the battery-electric subset of VED and run on 89 validation trips. Arm A carried every i3 parameter across, arm B replaced the chassis coefficients with the Leaf's coastdown values, and arm C refitted the chassis. Median trip energy error was 16.9%, 14.4% and 13.4% (host-simulated against logged trips).
 
 ## The Earlier Campaign and the Apparent Gain {#sec:artefact}
 
@@ -79,7 +72,7 @@ Caption: A constant battery power ceiling held over US06, before and after the f
 
 The gates did not find it. G2 never exercised the ceiling path. The campaign tables carried three cues. The learned policy finished 7% below the dynamic-programming (DP) reference of 190.39 Wh/km at equal tracking, a feasible policy the rules matched within 0.04%; its advantage grew with demand; and it vanished on UDDS and HWFET, where demand stays under the 40 kW floor of the ceiling range. The fault was found 15 days after the first campaign.
 
-The standing safeguards could not see it. G2 replays trips with a ceiling that never binds, the DP held the ceiling at the motor maximum by design, the plant's unit test asserted only that billed power met the ceiling, and the test that speed is unaffected by the energy action ran with a 300 kW ceiling. Two explanations recorded on the way, peak-current shaving and power limiting by the learned policy alone, were both wrong; the repeat campaign showed both controllers using the same 40 to 125 kW range but did not reveal the fault. The controller-free sweep did.
+The standing safeguards could not see it: G2 replays trips with a ceiling that never binds, the DP held the ceiling at the motor maximum, and the plant's unit test asserted only that billed power met the ceiling. Two explanations recorded on the way, peak-current shaving and power limiting by the learned policy alone, were both wrong. The controller-free sweep settled it.
 
 ## The Fix and Its Consequences
 
@@ -99,11 +92,7 @@ Table: tab:plant-checks | Physical-consistency audit: what each check is for, th
 | (ii) Controller-free sweep | Constant ceiling held over US06; energy and distance must fall together | A saving must carry a physical cost | Discharge-power ceiling, 5 to 250 kW | Faulty: 8.05 Wh/km at 5 kW, distance unchanged. Corrected: 156.16 Wh/km over 4.453 km | Tested |
 | (ii) Controller-free sweep | Same sweep for the regeneration blend and the heater derate | As above | Blend 0 to 1; shed 0 to 0.3 | Silent on the corrected model; flags the planted blend and shed faults (Section @sec:fault-injection) | Tested under fault injection |
 | (iii) Non-binding invariance | A limit that does not bind leaves every output unchanged | A fix must not move unaffected arms | 250 kW against open ceiling; rule arm; DP reference | Bit-identical; rule arm +0.07% on the target; all 28 stored results reproduced | Tested |
-| (iv) Reference anomaly | A learned result well past a feasible reference on the same model opens an audit | Flag results the action space should not allow | All three actions together | Triggered: 176.71 against 190.39 Wh/km | Applied once, after the fact, in one direction |
-
-The anomaly trigger needs care. A learned result past a reference policy is a reason to investigate, not proof of a model defect: the learner may have found a larger action space, a weakness of the approximate reference, or a hole in the model. Here it was applied after the fact and only because the result favoured the learned policy; a fault that made the policy look worse would not have drawn the same scrutiny, and no symmetric audit was run. The pack current limit had the same fault as the power ceiling and was fixed in the same commit.
-
-The plant tests that predate the fault already covered the five paths through which energy is billed: discharge-power and discharge-current limits, regenerative charge and SOC limits, auxiliary accounting, and energy integration. What they lacked was a check that a limit acts on motion. The faulty plant, run again from the version history, still gives 8.05 Wh/km at 5 kW, while the corrected plant reproduces its binding controls and leaves the 250 kW control and the rule arm unchanged (host-simulated).
+| (iv) Reference anomaly | A learned result well past a feasible reference on the same model opens an audit | Flag results the action space should not allow | All three actions together | Triggered: 176.71 against 190.39 Wh/km; under 17 planted faults, no learner reached the 2% trigger | Applied once after the fact; weakest group under fault injection |
 
 ## Does the Audit Catch Faults? {#sec:fault-injection}
 
@@ -114,7 +103,7 @@ Caption: Seventeen faults planted one at a time in the corrected model (rows) ag
 
 The safeguards in place before the original fault missed it again. Gate G2 caught 4 of 17, the faults in road load, motoring efficiency and the SOC update, which a replay of logged torque passes through. A repeated run caught none, as expected of a deterministic model. The unit tests that existed before the fix, run from the version history, caught 13 and missed four: F01 and F02, the two limits that bill without slowing the car, the auxiliary load served free when a limit binds, and the omitted rotating mass. Comparing the rule-based manager's results with those of the trusted model flagged 7 of 17; under nine faults its US06 energy was unchanged to the last digit, because the rules never drive the model where those faults live.
 
-The audit caught all 17. Group (i), the conservation and limit invariants checked on recorded runs, caught 15. Group (ii), the controller-free sweeps of ceiling, blend and shed, caught 6, including the two that group (i) missed: a ceiling that removes motion but bills the uncapped request (F03), and a blend that no longer changes the bill (F10). Group (iii) caught none. That is its design, since it guards the fix against moving arms that a limit does not touch, and none of the planted faults is of that kind. LEARNER_RESULT No check raised an alarm on the model without a fault.
+The audit caught all 17. Group (i), the conservation and limit invariants checked on recorded runs, caught 15. Group (ii), the controller-free sweeps of ceiling, blend and shed, caught 6, including the two that group (i) missed: a ceiling that removes motion but bills the uncapped request (F03), and a blend that no longer changes the bill (F10). Group (iii) caught none. That is its design, since it guards the fix against moving arms that a limit does not touch, and none of the planted faults is of that kind. Group (iv) caught none. A SAC policy was trained on each faulty model, one seed of 100,000 steps, half the budget of the deployed policy, and none finished more than the 2% below the rules that the trigger was set to require. Two came close: under the original fault (F01) the learner used 1.18% less than the rules on US06, and with shed heat no longer charged back (F15) 1.54% less on HWFET, both beyond the 0.16% headroom of Section @sec:ems. A trigger is only as sensitive as the learner that has to find the fault, and on faults the training cycles never exercise (F02, F05, F06 and F13) the learner was bit-identical to the one trained on the clean model. No check raised an alarm on the model without a fault.
 
 Two conditions apply. Three faults (F02, F05 and F16) are latent on every standard cycle at the starting SOCs used, since nothing on them drives the pack current limit, the regeneration ceiling or the motor power envelope. They were found only after a synthetic probe was added, a launch to 33 m/s at 4 m/s² and a hard stop at low SOC; without it the audit caught 14 of 17. And the faults, invariants and probe were written by the same authors, after the original fault was known. The result shows that the audit catches errors of this family. It does not estimate its detection rate for faults nobody thought to plant.
 
@@ -128,13 +117,9 @@ Table: tab:plant-validity | Validity of the vehicle model and the consequence fo
 | G2 parts A and B, 7 i3 trips | Pass on 7 of 7 (worst 48.6%, 8.3%) | Torque and battery-power paths fit the logs |
 | G2 part C, terminal SOC | 6 of 7; trip B08 2.45 against 2.00 pp | SOC drift over a trip can exceed the bound |
 | Ambient envelope | Trip means -3.3 to 10.2 °C, winter only; campaigns at 12 °C | Campaigns sit just above the validated range; cooling load unidentified |
-| Transfer, Nissan Leaf, 89 trips | Median trip-energy error 13.4% to 16.9% | Absolute Wh/km uncertain at that scale |
+| Transfer, 2013 Nissan Leaf from VED, 89 trips, i3 parameters to refitted chassis | Median trip-energy error 13.4% to 16.9% | Absolute Wh/km uncertain at that scale |
 | Rolling coefficient | 2.2 times a published coastdown value | Lumped losses; rule arm on US06 falls from 190.47 to 150.09 Wh/km with the published value |
 | One-at-a-time sensitivity, 14 variants | Learned higher in all 14, by 0.12% to 0.81% | Paired ranking held; interactions untested |
 | Sealed test trips | 7 trips, not opened | No final test of the model |
 
-These limits threaten absolute figures first: Wh/km values in this paper belong to this model, not to a car. Setting the rolling coefficient to the published 0.00878 lowers the rule arm's energy from 190.47 to 150.09 Wh/km on US06 and from 153.90 to 112.34 Wh/km on HWFET (host-simulated).
-
-A one-at-a-time sweep tested the ranking, varying the vehicle model while both controllers kept the nominal one: the published rolling coefficient, a rotational factor of 0, the regeneration ceiling at 0.8 and 1.2 times its value, and drivetrain efficiency 3 points either side, on US06 and HWFET (host-simulated, no sensor noise, one policy seed). The learned policy used more energy in all 14 cases, by 0.12% to 0.81%, against 0.36% and 0.20% for the unchanged model. Raising the regeneration ceiling changed nothing, because it does not bind upward.
-
-Interactions are untested; the drag coefficient, the battery resistance at its lower bound and the temperature dependence were left alone, and the sweep does not reach the winter-only envelope. The DP reference of Section @sec:ems comes from the same model and inherits its limits.
+Wh/km values in this paper belong to this model, not to a car. The sensitivity row varied the published rolling coefficient, a rotational factor of 0, the regeneration ceiling at 0.8 and 1.2 times, and drivetrain efficiency 3 points either side, on US06 and HWFET, with both controllers kept on the nominal model (host-simulated); interactions, the drag coefficient, the battery resistance and temperature were left alone.

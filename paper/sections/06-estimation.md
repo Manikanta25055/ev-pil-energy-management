@@ -44,9 +44,9 @@ Table: tab:estimation-lowpass | Baseline loop, low-pass filter and two-state Kal
 | Kalman | 100 | 191.14 | 190.78 | -0.36 | 0.035 |
 | Kalman | 200 | 191.48 | 191.00 | -0.48 | 0.045 |
 
-Most of the recovery belongs to filtering as such. Against the baseline of the same block the low-pass filter recovered 9.53 and 10.14 Wh/km and the estimator 10.01 and 10.21. The estimator's extra 0.47 and 0.07 Wh/km is of the order of run-to-run spread; the baseline's floor moved 0.26 Wh/km between blocks. The rule fixed beforehand would have credited filtering in general only if the low-pass filter recovered at least as much, so it is formally not met, but the margin does not justify crediting the energy recovery to the Kalman structure. The difference shows at the floor. The low-pass filter's clean energy was 0.38% and 0.53% above the baseline floor, and its clean tracking error was about three times higher, 0.107 against 0.023 to 0.045 m/s. What the estimator adds, on this evidence, is filtering without that clean-condition cost, on US06 and the seeds tested. Two blocks give a spread, not a population claim, and the estimator's floor tracking in them was four to five times its earlier run for a reason not established.
+Most of the recovery belongs to filtering as such. Against the baseline of the same block the low-pass filter recovered 9.53 and 10.14 Wh/km and the estimator 10.01 and 10.21. The estimator's extra 0.47 and 0.07 Wh/km is of the order of run-to-run spread; the baseline's floor moved 0.26 Wh/km between blocks. The rule fixed beforehand would have credited filtering in general only if the low-pass filter recovered at least as much, so it is formally not met, but the margin does not justify crediting the energy recovery to the Kalman structure. The difference shows at the floor. The low-pass filter's clean energy was 0.38% and 0.53% above the baseline floor, and its clean tracking error was about three times higher, 0.107 against 0.023 to 0.045 m/s. What the estimator adds, on this evidence, is filtering without that clean-condition cost, on US06 and the seeds tested.
 
-One criterion fixed before the run failed. Clean tracking on the urban cycle had to stay within 0.005 m/s of the baseline, and the estimator missed it by 0.004 m/s (0.0193 against 0.0104 m/s). The baseline's own two US06 floor runs differ by 0.011 m/s, so one run per cell cannot resolve the bound; it stays a failure because the bound was set first.
+One criterion fixed before the run failed: clean tracking on UDDS missed its 0.005 m/s bound by 0.004 m/s, within the 0.011 m/s spread of two baseline floor runs; it stays a failure because the bound was set first.
 
 ## Bias-Aware Fault Detector
 
@@ -58,18 +58,18 @@ Here $s^{2}$ is the pooled variance of the gap, $t_{s} = 6$, and $\alpha = 0.2$ 
 
 The simulated cases combine five named faults with six acceleration-channel errors, one of them the slow disagreement replayed from four logged trips per data split, and a vehicle 10% heavier than the model. The detector raised no clean false alarm in 4.5 h on validation (HWFET) or 5.8 h on test (US06) and caught 551 and 533 of 560 named faults within 0.5 s (host-simulated), which misses the criteria fixed for it.
 
-The detector was then replayed, settings unchanged, on the 70 logged trips at their native 10 Hz, 30.4 h in all (host-simulated replay). The trips carry no speed truth or health labels, so an alarm is false only if the channels were healthy, and the replay supplies zero torque and grade. Two quantities must be kept apart. Alarm onsets numbered 30, or 0.99 per hour, with 196 at standstill set apart under a rule fixed in advance; that meets the registered limit numerically but does not establish a population rate. The flag, however, was raised for a trip-weighted 59% of recorded time, which no deployed detector could accept. With the frozen-speed test disabled, a diagnostic added after the result, onsets rose to 1.9 per hour. Interpolating the logged channels to 100 Hz and adding the noise floor gave 16.2 onsets per hour, almost all from the step test. Interpolation does not create a 100 Hz accelerometer, so that figure is a stress diagnostic, not a validation at the target rate. The detector is not field-ready, and the 120 of 120 below rests on software-injected faults on a simulated acceleration channel.
+Replayed with settings unchanged on the 70 logged trips at their native 10 Hz, 30.4 h in all (host-simulated), the detector raised 0.99 alarm onsets per hour with standstill alarms set apart, meeting its registered limit numerically, but its flag was up for a trip-weighted 59% of recorded time, which no deployed detector could accept. The trips carry no health labels, so an alarm is false only if the channels were healthy. Interpolated to 100 Hz the logs gave 16.2 onsets per hour, a stress diagnostic rather than a validation at the target rate. The detector is not field-ready.
 
 On the target the host injected the faults and simulated the accelerometer, and the detector ran in C, matched to the Python version on 4,000 samples. Table @tab:estimation-faults gives the result for US06 (PIL-evaluated).
 
-Table: tab:estimation-faults | Injected faults caught within 0.5 s on the target by fault type (PIL-evaluated). First campaign: 8 runs per type. Three noise draws: 24 runs per type. | width=page
-| Fault | Earlier detector, first campaign | Bias-aware, first campaign | Bias-aware, three draws | Worst tracking error, three draws, m/s |
-|---|---|---|---|---|
-| Stuck | 7 of 8 | 8 of 8 | 24 of 24 | 0.62 |
-| Dropout | 7 of 8 | 8 of 8 | 24 of 24 | 0.65 |
-| Offset +0.5 m/s | 6 of 8 | 8 of 8 | 24 of 24 | 0.83 |
-| Offset -0.5 m/s | 6 of 8 | 8 of 8 | 24 of 24 | 0.72 |
-| Offset +3.0 m/s | 7 of 8 | 8 of 8 | 24 of 24 | 0.66 |
-| All | 33 of 40 | 40 of 40 | 120 of 120 | 0.83 |
+Table: tab:estimation-faults | Injected faults caught within 0.5 s on the target by fault type, bias-aware detector, 24 runs per type over three noise draws (PIL-evaluated). | width=col
+| Fault | Caught | Worst tracking error, m/s |
+|---|---|---|
+| Stuck | 24 of 24 | 0.62 |
+| Dropout | 24 of 24 | 0.65 |
+| Offset +0.5 m/s | 24 of 24 | 0.83 |
+| Offset -0.5 m/s | 24 of 24 | 0.72 |
+| Offset +3.0 m/s | 24 of 24 | 0.66 |
+| All | 120 of 120 | 0.83 |
 
 In the first campaign the bias-aware detector caught 40 of 40 faults within 0.32 s; the earlier detector caught 33 of 40 and raised 162 false alarms on one clean cycle. The 120 of 120 is these 40 faults repeated over three noise draws, so it counts software faults on a simulated sensor, not independent events. The flag dropped while the fault persisted in 47 of the 120 runs. No false alarm occurred in the one clean hour, which bounds the false-alarm rate below about 3 per hour at 95% confidence. No step was late; the worst control computation was 74 µs (target-measured).

@@ -10,7 +10,7 @@ The rule-based energy manager is a pure function of state of charge (SOC) and sp
 
 ## Headroom Under a Fixed Speed Profile
 
-An approximate feasible-policy reference was computed by dynamic programming (DP) [@bellman1957] on the WLTC class 3b cycle and the three dynamometer schedules UDDS, HWFET and US06 [@epacycles], at a starting SOC of 0.80 and 12 degrees C. The DP carries SOC as its only state, takes the slow branch of the battery model from a nominal forward run, and holds the discharge ceiling at the motor maximum, so its value function is approximate; the reference figure comes from running the derived policy through the full vehicle model. It is a feasible policy, not a certified optimum of the physical plant. The rule-based manager differs from the energy of this reference policy by 0.01% to 0.16%: 153.90 against 153.89 Wh/km on the highway cycle (HWFET), 167.93 against 167.67 on the urban cycle (UDDS), 190.47 against 190.39 on the aggressive cycle (US06) and 175.99 against 175.94 on WLTC class 3b (host-simulated). The reference policy is a constant instruction: recover as much braking energy as the pack accepts. The DP was run again on the corrected model and the gaps did not change, because its ceiling never binds. Re-solving it on SOC grids of 81 to 321 points and action sets of 6 to 77 combinations left the reference energy unchanged to three decimals on all four cycles (host-simulated), since every grid gave the same constant instruction. That check covers the grid only. Under the specified model and objective, the gap does not certify the largest saving physically attainable: the single SOC state, the exogenous slow branch and the fixed ceiling remain approximations.
+A feasible-policy reference was computed by dynamic programming (DP) [@bellman1957] on WLTC class 3b and the UDDS, HWFET and US06 schedules [@epacycles], at a starting SOC of 0.80 and 12 °C. The DP carries SOC as its only state, takes the slow branch of the battery model from a nominal forward run and holds the discharge ceiling at the motor maximum; the reference figure comes from running the derived policy through the full model. The rules differ from it by 0.01% to 0.16%: 153.90 against 153.89 Wh/km on HWFET, 167.93 against 167.67 on UDDS, 190.47 against 190.39 on US06 and 175.99 against 175.94 on WLTC class 3b (host-simulated). The reference policy is a constant instruction, recover as much braking energy as the pack accepts, and SOC grids of 81 to 321 points and action sets of 6 to 77 combinations left it unchanged to three decimals. It is a feasible policy, not a certified optimum of the physical plant.
 
 The small gap follows from the structure. Acceleration depends on torque and grade alone, so regeneration blend and shedding cannot alter the speed trajectory, and a ceiling can only remove power the speed loop needs, which the tracking constraint forbids. Shedding is priced at the energy it saves, which makes it neutral. Against this reference a learned policy had little visible room, and the experiment cannot tell a good learner from a poor one by energy alone. A gain needs a task with headroom; Section @sec:discussion notes where one exists.
 
@@ -20,7 +20,7 @@ The learned policy is trained with Soft Actor-Critic (SAC) [@haarnoja2018]. It o
 
 The campaign below used one hyperparameter set; Section @sec:sweep reports a later sweep over seeds and settings.
 
-Table: tab:ems-hyper | Settings of the learned policy and the rule-based manager. Library values are defaults of the Stable-Baselines3 SAC class; the others are set in the training script. | width=page
+Table: tab:ems-hyper | Settings of the learned policy and the rule-based manager. Library values are defaults of the Stable-Baselines3 SAC class; the others are set in the training script. | width=col
 | Item | Value | Origin |
 |---|---|---|
 | Actor and critic hidden layers | 64, 64 | script; 4,931 actor parameters |
@@ -42,7 +42,7 @@ After the model correction, five seeds per arm were retrained and scored on HWFE
 
 ## Forecast Ablation
 
-The forecast ablation removes two observation channels, the mean and maximum of the next 3 s of reference-implied traction power, which are computed from the reference speed. It is not the Transformer forecaster of Section @sec:forecast, which never ran inside the energy-management loop. Seeds are paired. On the original vehicle model the difference (with minus without) is +0.240 Wh/km with a 95% bootstrap interval of -0.669 to +1.228; after retraining on the corrected model it is +0.262 with an interval of -0.698 to +0.982 (both host-simulated, five paired seeds). Both intervals contain zero. No equivalence margin was set, so the result is the absence of a detected effect and not proof of none. Under a fixed speed profile the best action does not depend on what happens next, which agrees with the DP result. The deployed policy was trained without them.
+Removing the two look-ahead channels changed HWFET energy by +0.262 Wh/km after retraining on the corrected model, with a 95% bootstrap interval of -0.698 to +0.982 over five paired seeds (host-simulated); the original model gave +0.240 (-0.669 to +1.228). No equivalence margin was set, so this is the absence of a detected effect. These channels are computed from the reference speed and are not the forecaster of Section @sec:forecast, which never ran inside the energy-management loop. The deployed policy was trained without them.
 
 ## Corrected Campaign on the Target
 
@@ -58,8 +58,8 @@ On tracking, the learned policy has a root-mean-square error (RMSE) of 0.17 to 0
 
 Each of the 12 conditions then ran twice more per arm, with noise seeds offset by 100 and 200, the same build and re-run rule, and a test fixed before the runs (PIL-evaluated). The statistical unit is the condition. For each condition and draw the paired difference is 100(learned/rules - 1) on the comparable scale; the three draws are averaged, and the test runs over the 12 condition means. Same-seed runs of the first campaign do not enter as extra samples. The rule arm reproduced its first campaign within 0.57% (median 0.15%). Averaged over the three seeds, the learned policy used more energy in 12 of 12 conditions and in 35 of 36 paired runs, by a median of 0.50% (bootstrap 95% interval 0.30% to 0.82%). The exact two-sided Wilcoxon test over the 12 conditions gives p = 0.0005, meeting the criterion; the verdict stands (Table @tab:ems-repeats). The learned arm also dropped more frames: 8 of its 24 new runs exceeded 16 and were retaken, against 4 for the rules; two retakes, at 23 and 55, stand under the rule. The run records, the analysis script and a ledger of every attempt are in the public repository, and one command regenerates the table and the test (Data and Code Availability).
 
-Table: tab:ems-repeats | Corrected campaign with three noise seeds per condition, comparable energy scale. Means of three seeds per arm; range is (max - min)/min of the learned arm; Nominal is the Mixed setting. PIL-evaluated. | width=page
-| Condition | Rules (Wh/km) | Learned (Wh/km) | Difference (%) | Learned range (%) |
+Table: tab:ems-repeats | Corrected campaign with three noise seeds per condition, comparable energy scale. Means of three seeds per arm; range is (max - min)/min of the learned arm; Nominal is the Mixed setting. PIL-evaluated. | width=col
+| Condition | Rules, Wh/km | Learned, Wh/km | Diff., % | Range, % |
 |---|---|---|---|---|
 | Urban | 168.16 | 169.29 | +0.67 | 0.23 |
 | Highway | 153.96 | 154.43 | +0.30 | 0.05 |
