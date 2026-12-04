@@ -108,47 +108,6 @@
   "verified_url": "https://proceedings.neurips.cc/paper/7181-attention-is-all"
  },
  {
-  "key": "cho2014",
-  "authors": [
-   "K. Cho",
-   "B. van Merrienboer",
-   "C. Gulcehre",
-   "D. Bahdanau",
-   "F. Bougares",
-   "H. Schwenk",
-   "Y. Bengio"
-  ],
-  "title": "Learning phrase representations using RNN encoder-decoder for statistical machine translation",
-  "venue": "Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)",
-  "volume": "",
-  "number": "",
-  "pages": "1724-1734",
-  "month": "",
-  "year": "2014",
-  "doi": "10.3115/v1/D14-1179",
-  "verified_url": "https://doi.org/10.3115/v1/D14-1179"
- },
- {
-  "key": "kusupati2018",
-  "authors": [
-   "A. Kusupati",
-   "M. Singh",
-   "K. Bhatia",
-   "A. Kumar",
-   "P. Jain",
-   "M. Varma"
-  ],
-  "title": "FastGRNN: A fast, accurate, stable and tiny kilobyte sized gated recurrent neural network",
-  "venue": "Advances in Neural Information Processing Systems 31",
-  "volume": "31",
-  "number": "",
-  "pages": "",
-  "month": "",
-  "year": "2018",
-  "doi": "",
-  "verified_url": "https://proceedings.neurips.cc/paper_files/paper/2018/file/ab013ca67cf2d50796b0c11d1b8bc95d-Paper.pdf"
- },
- {
   "key": "raissi2019",
   "authors": [
    "M. Raissi",
@@ -250,24 +209,6 @@
   "verified_url": "https://www.epa.gov/vehicle-and-fuel-emissions-testing/dynamometer-drive-schedules"
  },
  {
-  "key": "zhang2020",
-  "authors": [
-   "J. Zhang",
-   "Z. Wang",
-   "P. Liu",
-   "Z. Zhang"
-  ],
-  "title": "Energy consumption analysis and prediction of electric vehicles based on real-world driving data",
-  "venue": "Applied Energy",
-  "volume": "275",
-  "number": "",
-  "pages": "115408",
-  "month": "October",
-  "year": "2020",
-  "doi": "10.1016/j.apenergy.2020.115408",
-  "verified_url": "https://doi.org/10.1016/j.apenergy.2020.115408"
- },
- {
   "key": "baluch2026",
   "authors": [
    "M. B. Baluch",
@@ -283,43 +224,6 @@
   "year": "2026",
   "doi": "10.1109/TIV.2026.3656694",
   "verified_url": "https://doi.org/10.1109/TIV.2026.3656694"
- },
- {
-  "key": "wu2018",
-  "authors": [
-   "J. Wu",
-   "H. He",
-   "J. Peng",
-   "Y. Li",
-   "Z. Li"
-  ],
-  "title": "Continuous reinforcement learning of energy management with deep Q network for a power split hybrid electric bus",
-  "venue": "Applied Energy",
-  "volume": "222",
-  "number": "",
-  "pages": "799-811",
-  "month": "July",
-  "year": "2018",
-  "doi": "10.1016/j.apenergy.2018.03.104",
-  "verified_url": "https://doi.org/10.1016/j.apenergy.2018.03.104"
- },
- {
-  "key": "xiong2018",
-  "authors": [
-   "R. Xiong",
-   "Y. Duan",
-   "J. Cao",
-   "Q. Yu"
-  ],
-  "title": "Battery and ultracapacitor in-the-loop approach to validate a real-time power management method for an all-climate electric vehicle",
-  "venue": "Applied Energy",
-  "volume": "217",
-  "number": "",
-  "pages": "153-165",
-  "month": "May",
-  "year": "2018",
-  "doi": "10.1016/j.apenergy.2018.02.128",
-  "verified_url": "https://doi.org/10.1016/j.apenergy.2018.02.128"
  },
  {
   "key": "sun2022",
@@ -340,113 +244,6 @@
   "year": "2022",
   "doi": "10.1016/j.energy.2022.124806",
   "verified_url": "https://doi.org/10.1016/j.energy.2022.124806"
- },
- {
-  "key": "hu2019",
-  "authors": [
-   "X. Hu",
-   "T. Liu",
-   "X. Qi",
-   "M. Barth"
-  ],
-  "title": "Reinforcement learning for hybrid and plug-in hybrid electric vehicle energy management: Recent advances and prospects",
-  "venue": "IEEE Industrial Electronics Magazine",
-  "volume": "13",
-  "number": "3",
-  "pages": "16-25",
-  "month": "September",
-  "year": "2019",
-  "doi": "10.1109/MIE.2019.2913015",
-  "verified_url": "https://doi.org/10.1109/MIE.2019.2913015"
- },
- {
-  "key": "biswas2019",
-  "authors": [
-   "A. Biswas",
-   "A. Emadi"
-  ],
-  "title": "Energy management systems for electrified powertrains: State-of-the-art review and future trends",
-  "venue": "IEEE Transactions on Vehicular Technology",
-  "volume": "68",
-  "number": "7",
-  "pages": "6453-6467",
-  "month": "July",
-  "year": "2019",
-  "doi": "10.1109/TVT.2019.2914457",
-  "verified_url": "https://doi.org/10.1109/TVT.2019.2914457"
- },
- {
-  "key": "sciarretta2004",
-  "authors": [
-   "A. Sciarretta",
-   "M. Back",
-   "L. Guzzella"
-  ],
-  "title": "Optimal control of parallel hybrid electric vehicles",
-  "venue": "IEEE Transactions on Control Systems Technology",
-  "volume": "12",
-  "number": "3",
-  "pages": "352-363",
-  "month": "May",
-  "year": "2004",
-  "doi": "10.1109/TCST.2004.824312",
-  "verified_url": "https://doi.org/10.1109/TCST.2004.824312"
- },
- {
-  "key": "paganelli2002",
-  "authors": [
-   "G. Paganelli",
-   "S. Delprat",
-   "T. M. Guerra",
-   "J. Rimaux",
-   "J. J. Santin"
-  ],
-  "title": "Equivalent consumption minimization strategy for parallel hybrid powertrains",
-  "venue": "Proceedings of the IEEE 55th Vehicular Technology Conference (VTC Spring 2002)",
-  "volume": "4",
-  "number": "",
-  "pages": "2076-2081",
-  "month": "",
-  "year": "2002",
-  "doi": "10.1109/VTC.2002.1002989",
-  "verified_url": "https://doi.org/10.1109/VTC.2002.1002989"
- },
- {
-  "key": "kim2011",
-  "authors": [
-   "N. Kim",
-   "S. Cha",
-   "H. Peng"
-  ],
-  "title": "Optimal control of hybrid electric vehicles based on Pontryagin's minimum principle",
-  "venue": "IEEE Transactions on Control Systems Technology",
-  "volume": "19",
-  "number": "5",
-  "pages": "1279-1287",
-  "month": "September",
-  "year": "2011",
-  "doi": "10.1109/TCST.2010.2061232",
-  "verified_url": "https://doi.org/10.1109/TCST.2010.2061232"
- },
- {
-  "key": "henderson2018",
-  "authors": [
-   "P. Henderson",
-   "R. Islam",
-   "P. Bachman",
-   "J. Pineau",
-   "D. Precup",
-   "D. Meger"
-  ],
-  "title": "Deep reinforcement learning that matters",
-  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
-  "volume": "32",
-  "number": "1",
-  "pages": "3207-3214",
-  "month": "April",
-  "year": "2018",
-  "doi": "10.1609/aaai.v32i1.11694",
-  "verified_url": "https://doi.org/10.1609/aaai.v32i1.11694"
  },
  {
   "key": "dulac2021",
@@ -496,26 +293,6 @@
   "verified_url": "https://proceedings.mlsys.org/paper_files/paper/2021/hash/6c44dc73014d66ba49b28d483a8f8b0d-Abstract.html"
  },
  {
-  "key": "lin2020",
-  "authors": [
-   "J. Lin",
-   "W.-M. Chen",
-   "Y. Lin",
-   "J. Cohn",
-   "C. Gan",
-   "S. Han"
-  ],
-  "title": "MCUNet: Tiny deep learning on IoT devices",
-  "venue": "Advances in Neural Information Processing Systems 33",
-  "volume": "33",
-  "number": "",
-  "pages": "",
-  "month": "",
-  "year": "2020",
-  "doi": "",
-  "verified_url": "https://papers.nips.cc/paper/2020/hash/86c51678350f656dcc7f490a43946ee5-Abstract.html"
- },
- {
   "key": "seo2025",
   "authors": [
    "D. Seo",
@@ -547,41 +324,6 @@
   "verified_url": "https://doi.org/10.1016/j.arcontrol.2004.12.002"
  },
  {
-  "key": "malhotra2015",
-  "authors": [
-   "P. Malhotra",
-   "L. Vig",
-   "G. Shroff",
-   "P. Agarwal"
-  ],
-  "title": "Long short term memory networks for anomaly detection in time series",
-  "venue": "Proceedings of the European Symposium on Artificial Neural Networks (ESANN)",
-  "volume": "",
-  "number": "",
-  "pages": "89-94",
-  "month": "April",
-  "year": "2015",
-  "doi": "",
-  "verified_url": "https://www.esann.org/sites/default/files/proceedings/legacy/es2015-56.pdf"
- },
- {
-  "key": "chandola2009",
-  "authors": [
-   "V. Chandola",
-   "A. Banerjee",
-   "V. Kumar"
-  ],
-  "title": "Anomaly detection: A survey",
-  "venue": "ACM Computing Surveys",
-  "volume": "41",
-  "number": "3",
-  "pages": "1-58",
-  "month": "July",
-  "year": "2009",
-  "doi": "10.1145/1541880.1541882",
-  "verified_url": "https://doi.org/10.1145/1541880.1541882"
- },
- {
   "key": "inl2013leaf",
   "authors": [
    "Idaho National Laboratory and Intertek"
@@ -594,62 +336,7 @@
   "month": "",
   "year": "",
   "doi": "",
-  "verified_url": "from docs/ved-generalisation.md [L1]; not re-verified online"
- },
- {
-  "key": "amodei2016",
-  "authors": [
-   "D. Amodei",
-   "C. Olah",
-   "J. Steinhardt",
-   "P. Christiano",
-   "J. Schulman",
-   "D. Mané"
-  ],
-  "title": "Concrete problems in AI safety",
-  "venue": "arXiv preprint arXiv:1606.06565",
-  "volume": "",
-  "number": "",
-  "pages": "",
-  "month": "Jun.",
-  "year": "2016",
-  "doi": "10.48550/arXiv.1606.06565",
-  "verified_url": "https://arxiv.org/abs/1606.06565"
- },
- {
-  "key": "sciarretta2015",
-  "authors": [
-   "A. Sciarretta",
-   "G. De Nunzio",
-   "L. L. Ojeda"
-  ],
-  "title": "Optimal ecodriving control: Energy-efficient driving of road vehicles as an optimal control problem",
-  "venue": "IEEE Control Systems Magazine",
-  "volume": "35",
-  "number": "5",
-  "pages": "71-90",
-  "month": "October",
-  "year": "2015",
-  "doi": "10.1109/MCS.2015.2449688",
-  "verified_url": "https://doi.org/10.1109/MCS.2015.2449688"
- },
- {
-  "key": "liu2017",
-  "authors": [
-   "T. Liu",
-   "X. Hu",
-   "S. E. Li",
-   "D. Cao"
-  ],
-  "title": "Reinforcement learning optimized look-ahead energy management of a parallel hybrid electric vehicle",
-  "venue": "IEEE/ASME Transactions on Mechatronics",
-  "volume": "22",
-  "number": "4",
-  "pages": "1497-1507",
-  "month": "August",
-  "year": "2017",
-  "doi": "10.1109/TMECH.2017.2707338",
-  "verified_url": "https://doi.org/10.1109/TMECH.2017.2707338"
+  "verified_url": "https://www.energy.gov/sites/prod/files/2015/01/f19/fact2013nissanleaf.pdf"
  },
  {
   "key": "agarwal2021",
@@ -687,61 +374,6 @@
   "year": "2022",
   "doi": "",
   "verified_url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/3d719fee332caa23d5038b8a90e81796-Abstract-Conference.html"
- },
- {
-  "key": "lehman2020",
-  "authors": [
-   "J. Lehman",
-   "J. Clune",
-   "D. Misevic",
-   "et al."
-  ],
-  "title": "The surprising creativity of digital evolution: A collection of anecdotes from the evolutionary computation and artificial life research communities",
-  "venue": "Artificial Life",
-  "volume": "26",
-  "number": "2",
-  "pages": "274-306",
-  "month": "",
-  "year": "2020",
-  "doi": "10.1162/artl_a_00319",
-  "verified_url": "https://doi.org/10.1162/artl_a_00319"
- },
- {
-  "key": "tobin2017",
-  "authors": [
-   "J. Tobin",
-   "R. Fong",
-   "A. Ray",
-   "J. Schneider",
-   "W. Zaremba",
-   "P. Abbeel"
-  ],
-  "title": "Domain randomization for transferring deep neural networks from simulation to the real world",
-  "venue": "Proceedings of the IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
-  "volume": "",
-  "number": "",
-  "pages": "",
-  "month": "September",
-  "year": "2017",
-  "doi": "10.1109/IROS.2017.8202133",
-  "verified_url": "https://doi.org/10.1109/IROS.2017.8202133"
- },
- {
-  "key": "zhao2020",
-  "authors": [
-   "W. Zhao",
-   "J. P. Queralta",
-   "T. Westerlund"
-  ],
-  "title": "Sim-to-real transfer in deep reinforcement learning for robotics: a survey",
-  "venue": "Proceedings of the IEEE Symposium Series on Computational Intelligence (SSCI)",
-  "volume": "",
-  "number": "",
-  "pages": "737-744",
-  "month": "December",
-  "year": "2020",
-  "doi": "10.1109/SSCI47803.2020.9308468",
-  "verified_url": "https://doi.org/10.1109/SSCI47803.2020.9308468"
  },
  {
   "key": "wegener2021",
@@ -782,5 +414,217 @@
   "year": "2024",
   "doi": "10.1002/stvr.1892",
   "verified_url": "https://doi.org/10.1002/stvr.1892"
+ },
+ {
+  "key": "zhu2025tte",
+  "authors": [
+   "Q. Zhu",
+   "Y. Huang",
+   "C. F. Lee",
+   "P. Liu",
+   "J. Zhang",
+   "T. Wik"
+  ],
+  "title": "Predicting electric vehicle energy consumption from field data using machine learning",
+  "venue": "IEEE Transactions on Transportation Electrification",
+  "volume": "11",
+  "number": "1",
+  "pages": "2120-2132",
+  "month": "February",
+  "year": "2025",
+  "doi": "10.1109/TTE.2024.3416532",
+  "verified_url": "https://doi.org/10.1109/TTE.2024.3416532"
+ },
+ {
+  "key": "tang2024",
+  "authors": [
+   "X. Tang",
+   "J. Chen",
+   "Y. Qin",
+   "T. Liu",
+   "K. Yang",
+   "A. Khajepour",
+   "S. Li"
+  ],
+  "title": "Reinforcement learning-based energy management for hybrid power systems: State-of-the-art survey, review, and perspectives",
+  "venue": "Chinese Journal of Mechanical Engineering",
+  "volume": "37",
+  "number": "1",
+  "pages": "43",
+  "month": "May",
+  "year": "2024",
+  "doi": "10.1186/s10033-024-01026-4",
+  "verified_url": "https://doi.org/10.1186/s10033-024-01026-4"
+ },
+ {
+  "key": "wang2025learningems",
+  "authors": [
+   "Y. Wang",
+   "H. He",
+   "Y. Wu",
+   "P. Wang",
+   "H. Wang",
+   "R. Lian",
+   "J. Wu",
+   "Q. Li",
+   "X. Meng",
+   "Y. Tang",
+   "F. Sun",
+   "A. Khajepour"
+  ],
+  "title": "LearningEMS: A unified framework and open-source benchmark for learning-based energy management of electric vehicles",
+  "venue": "Engineering",
+  "volume": "54",
+  "number": "",
+  "pages": "370-387",
+  "month": "November",
+  "year": "2025",
+  "doi": "10.1016/j.eng.2024.10.021",
+  "verified_url": "https://doi.org/10.1016/j.eng.2024.10.021"
+ },
+ {
+  "key": "zhu2022ms",
+  "authors": [
+   "Y. Zhu",
+   "X. Li",
+   "Q. Liu",
+   "S. Li",
+   "Y. Xu"
+  ],
+  "title": "A comprehensive review of energy management strategies for hybrid electric vehicles",
+  "venue": "Mechanical Sciences",
+  "volume": "13",
+  "number": "1",
+  "pages": "147-188",
+  "month": "March",
+  "year": "2022",
+  "doi": "10.5194/ms-13-147-2022",
+  "verified_url": "https://doi.org/10.5194/ms-13-147-2022"
+ },
+ {
+  "key": "li2024eco",
+  "authors": [
+   "J. Li",
+   "A. Fotouhi",
+   "Y. Liu",
+   "Y. Zhang",
+   "Z. Chen"
+  ],
+  "title": "Review on eco-driving control for connected and automated vehicles",
+  "venue": "Renewable and Sustainable Energy Reviews",
+  "volume": "189",
+  "number": "",
+  "pages": "114025",
+  "month": "January",
+  "year": "2024",
+  "doi": "10.1016/j.rser.2023.114025",
+  "verified_url": "https://doi.org/10.1016/j.rser.2023.114025"
+ },
+ {
+  "key": "ju2022",
+  "authors": [
+   "H. Ju",
+   "R. Juan",
+   "R. Gomez",
+   "K. Nakamura",
+   "G. Li"
+  ],
+  "title": "Transferring policy of deep reinforcement learning from simulation to reality for robotics",
+  "venue": "Nature Machine Intelligence",
+  "volume": "4",
+  "number": "12",
+  "pages": "1077-1087",
+  "month": "December",
+  "year": "2022",
+  "doi": "10.1038/s42256-022-00573-6",
+  "verified_url": "https://doi.org/10.1038/s42256-022-00573-6"
+ },
+ {
+  "key": "schmidt2023",
+  "authors": [
+   "H. Schmidt",
+   "K. Büttner",
+   "G. Prokop"
+  ],
+  "title": "Methods for virtual validation of automotive powertrain systems in terms of vehicle drivability: A systematic literature review",
+  "venue": "IEEE Access",
+  "volume": "11",
+  "number": "",
+  "pages": "27043-27065",
+  "month": "March",
+  "year": "2023",
+  "doi": "10.1109/ACCESS.2023.3257106",
+  "verified_url": "https://doi.org/10.1109/ACCESS.2023.3257106"
+ },
+ {
+  "key": "lin2023tinyml",
+  "authors": [
+   "J. Lin",
+   "L. Zhu",
+   "W.-M. Chen",
+   "W.-C. Wang",
+   "S. Han"
+  ],
+  "title": "Tiny machine learning: Progress and futures",
+  "venue": "IEEE Circuits and Systems Magazine",
+  "volume": "23",
+  "number": "3",
+  "pages": "8-34",
+  "month": "",
+  "year": "2023",
+  "doi": "10.1109/MCAS.2023.3302182",
+  "verified_url": "https://doi.org/10.1109/MCAS.2023.3302182"
+ },
+ {
+  "key": "darban2025",
+  "authors": [
+   "Z. Zamanzadeh Darban",
+   "G. I. Webb",
+   "S. Pan",
+   "C. Aggarwal",
+   "M. Salehi"
+  ],
+  "title": "Deep learning for time series anomaly detection: A survey",
+  "venue": "ACM Computing Surveys",
+  "volume": "57",
+  "number": "1",
+  "pages": "1-42",
+  "month": "January",
+  "year": "2025",
+  "doi": "10.1145/3691338",
+  "verified_url": "https://doi.org/10.1145/3691338"
+ },
+ {
+  "key": "petrovic2021",
+  "authors": [
+   "G. Petrović",
+   "M. Ivanković",
+   "G. Fraser",
+   "R. Just"
+  ],
+  "title": "Does mutation testing improve testing practices?",
+  "venue": "Proc. IEEE/ACM 43rd Int. Conf. Software Engineering (ICSE)",
+  "volume": "",
+  "number": "",
+  "pages": "910-921",
+  "month": "May",
+  "year": "2021",
+  "doi": "10.1109/ICSE43902.2021.00087",
+  "verified_url": "https://doi.org/10.1109/ICSE43902.2021.00087"
+ },
+ {
+  "key": "anthropic2026claude",
+  "authors": [
+   "Anthropic"
+  ],
+  "title": "Claude (large language model)",
+  "venue": "Anthropic PBC",
+  "volume": "",
+  "number": "",
+  "pages": "",
+  "month": "",
+  "year": "2026",
+  "doi": "",
+  "verified_url": "https://www.anthropic.com/claude"
  }
 ]

@@ -259,6 +259,9 @@ def body(blocks, used):
 
 # -------------------------------------------------------------- references
 
+ACCESSED = "Dec.~4, 2026"
+
+
 def bibitem(r):
     a = r["authors"]
     if len(a) > 6:
@@ -286,12 +289,12 @@ def bibitem(r):
         else:
             parts.append(rf"\emph{{{venue}}}")
     if r["volume"]:
-        parts.append(f"vol. {r['volume']}")
+        parts.append(f"vol.~{r['volume']}")
     if r["number"]:
-        parts.append(f"no. {r['number']}")
+        parts.append(f"no.~{r['number']}")
     if r["pages"]:
         pg = r["pages"].replace("-", "--")
-        parts.append(("pp. " if "--" in pg else "Art. no. ") + pg)
+        parts.append(("pp.~" if "--" in pg else "Art.~no.~") + pg)
     date = " ".join(x for x in (abbr_month(r["month"]), r["year"]) if x)
     if date:
         parts.append(date)
@@ -300,7 +303,10 @@ def bibitem(r):
     if r["doi"]:
         s += rf", doi: {esc_plain(r['doi'])}."
     elif r.get("verified_url"):
-        s += rf". [Online]. Available: \url{{{r['verified_url']}}}"
+        # Web resources carry an access date, as in the authors' earlier paper.
+        s += (rf". [Online]. Available: \url{{{r['verified_url']}}}"
+              + ("" if r.get("venue", "").startswith(("Proc", "Advances"))
+                 or r["key"] == "bellman1957" else f" [Accessed: {ACCESSED}]."))
     else:
         s += "."
     return rf"\bibitem{{{r['key']}}} {s}"
@@ -378,16 +384,36 @@ def main():
         backtex.append(rf"\section*{{{h.title() if h.isupper() else h}}}")
         backtex.append(inline(t) + "\n")
 
-    bib = [r"\begin{thebibliography}{00}"]
+    # From the references on, text flows continuously without stretched gaps
+    # to force level columns (authors' rule): ragged bottom, no balancing.
+    bib = [r"\raggedbottom", r"\begin{thebibliography}{00}"]
     for k in order:
         bib.append(bibitem(refs[k]) + "\n")
     bib.append(r"\end{thebibliography}")
 
-    bios = []
+    # Biographies with photos, as in the authors' earlier IEEE Access paper;
+    # an author without a bio entry falls back to a no-photo placeholder.
+    bios = [r"\makeatletter",
+            # IEEEbiography has an optional argument, so its body lives in
+            # \\IEEEbiography; patch that to drop the 1fil stretch that
+            # pushes the biographies apart on the last page.
+            r"\expandafter\patchcmd\csname\string\IEEEbiography\endcsname{\vskip \@IEEEBIOskipN plus 1fil minus 0\baselineskip}{\vskip \@IEEEBIOskipN}{}{}",
+            r"\makeatother", ""]
+    by_name = {b["name"]: b for b in front.get("bios", [])}
     for a in front["authors"]:
-        bios.append(rf"\begin{{IEEEbiographynophoto}}{{{esc_plain(a['name'])}}}")
-        bios.append("Biography to be written.")
-        bios.append(r"\end{IEEEbiographynophoto}" + "\n")
+        b = by_name.get(a["name"])
+        if b and b.get("photo"):
+            src = ROOT / b["photo"]
+            used.append(src)
+            bios.append(r"\begin{IEEEbiography}[{\includegraphics[width=1in,"
+                        r"height=1.25in,clip,keepaspectratio]{figures/"
+                        + src.name + "}}]{" + esc_plain(a["name"]) + "}")
+            bios.append(b["text_tex"])
+            bios.append(r"\end{IEEEbiography}" + "\n")
+        else:
+            bios.append(rf"\begin{{IEEEbiographynophoto}}{{{esc_plain(a['name'])}}}")
+            bios.append("Biography to be written.")
+            bios.append(r"\end{IEEEbiographynophoto}" + "\n")
 
     preamble = r"""\documentclass{ieeeaccess}
 %Adjusted 05/13/2026 at the byline author names
@@ -405,6 +431,16 @@ def main():
 \renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 \usepackage{bm}
+% Layout rules: a float never appears before the text that places it (flafter),
+% both columns end level on every full page of the body (flushbottom), and
+% from the references on the text flows continuously (raggedbottom there).
+\usepackage{flafter}
+\usepackage{etoolbox}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue}
+\tolerance=9999
+\emergencystretch=4em
+\flushbottom
 \makeatletter
 \AtBeginDocument{\DeclareMathVersion{bold}
 \SetSymbolFont{operators}{bold}{T1}{times}{b}{n}
@@ -417,22 +453,33 @@ def main():
 \renewcommand\boldmath{\@nomath\boldmath\mathversion{bold}}}
 \makeatother
 
+% Suppress the template's "VOLUME X, YYYY" footer line; IEEE sets it at production.
+\makeatletter
+\AtBeginDocument{%
+  \def\@oddfoot{\raisebox{8pt}{%
+    \hbox to 0pc{\hbox to \textwidth{\mbox{}\hfill{\footerpagefont\thepage}}}}}%
+  \def\@evenfoot{\raisebox{8pt}{%
+    \hbox to 0pc{\hbox to \textwidth{{\footerpagefont\thepage}\mbox{}\hfill}}\hspace*{1.8pc}}}%
+}
+\makeatother
+
 %Your document starts from here ___________________________________________________
 \begin{document}
-\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
-\doi{10.1109/ACCESS.2024.0429000}
+% Publication history and DOI are assigned by IEEE Access at production.
+\history{}
+\doi{}
 """
     doc = [preamble,
            rf"\title{{{title}}}",
            rf"\author{{{author}}}",
            "\n".join(addr),
-           r"\tfootnote{Funding information to be added by the authors.}",
+           (r"\tfootnote{" + esc_plain(front["funding"]) + "}") if front.get("funding") else "",
            "",
            r"\markboth",
            "{" + head + "}",
            "{" + head + "}",
            "",
-           rf"\corresp{{{corresp} (e-mail: to be added).}}",
+           rf"\corresp{{{corresp} (e-mail: {front.get('corresp_email', 'to be added')}).}}",
            "",
            r"\begin{abstract}",
            esc_plain(front["abstract"]),

@@ -1,0 +1,2536 @@
+{
+ "provenance": "host-simulated; corrected plant with one injected fault at a time; no board involved",
+ "faults": [
+  {
+   "fid": "F01",
+   "name": "Ceiling bills only",
+   "where": "plant step",
+   "direction": "optimistic",
+   "description": "A binding discharge-power ceiling lowers the bill but not the torque (the original week-10 fault, ceiling path only)."
+  },
+  {
+   "fid": "F02",
+   "name": "Current limit bills only",
+   "where": "plant step",
+   "direction": "optimistic",
+   "description": "A binding pack current limit lowers the bill but not the torque."
+  },
+  {
+   "fid": "F03",
+   "name": "Ceiling moves only the motion",
+   "where": "plant step",
+   "direction": "pessimistic",
+   "description": "A binding ceiling removes torque but the pack is billed the uncapped request (mirror image of F01)."
+  },
+  {
+   "fid": "F04",
+   "name": "Auxiliary load served free",
+   "where": "plant step",
+   "direction": "optimistic",
+   "description": "When a limit binds, traction receives all delivered power and the auxiliary load is not subtracted."
+  },
+  {
+   "fid": "F05",
+   "name": "Regeneration power ceiling ignored",
+   "where": "shared helper",
+   "direction": "optimistic",
+   "description": "The braking split ignores the 50 kW regeneration ceiling."
+  },
+  {
+   "fid": "F06",
+   "name": "Regeneration into a full pack",
+   "where": "shared helper",
+   "direction": "optimistic",
+   "description": "Charging is allowed at or above the SOC ceiling."
+  },
+  {
+   "fid": "F07",
+   "name": "Generating efficiency inverted",
+   "where": "shared helper",
+   "direction": "optimistic",
+   "description": "Generating divides by efficiency instead of multiplying, so more electrical power returns than mechanical braking power."
+  },
+  {
+   "fid": "F08",
+   "name": "Motoring efficiency inverted",
+   "where": "shared helper",
+   "direction": "optimistic",
+   "description": "Motoring multiplies by efficiency instead of dividing, so less electrical power is drawn than mechanical power delivered."
+  },
+  {
+   "fid": "F09",
+   "name": "Series-resistance loss not billed",
+   "where": "plant step",
+   "direction": "pessimistic",
+   "description": "Battery power is billed at open-circuit EMF times current, not at the terminal voltage."
+  },
+  {
+   "fid": "F10",
+   "name": "Regeneration blend ignored",
+   "where": "plant step",
+   "direction": "optimistic",
+   "description": "The bill credits the full braking power whatever blend is commanded; friction braking is still computed."
+  },
+  {
+   "fid": "F11",
+   "name": "Charging does not raise SOC",
+   "where": "shared helper",
+   "direction": "pessimistic",
+   "description": "Coulomb counting drops negative (charging) current."
+  },
+  {
+   "fid": "F12",
+   "name": "SOC integrated with a 10x time step",
+   "where": "shared helper",
+   "direction": "pessimistic",
+   "description": "The battery update uses the outer-loop period instead of the inner-loop period for SOC."
+  },
+  {
+   "fid": "F13",
+   "name": "Grade sign flipped",
+   "where": "shared helper",
+   "direction": "neutral",
+   "description": "Uphill is treated as downhill in the road-load model."
+  },
+  {
+   "fid": "F14",
+   "name": "Aerodynamic drag halved",
+   "where": "shared helper",
+   "direction": "optimistic",
+   "description": "The 1/2 rho cd A v^2 term loses its factor 1/2 a second time."
+  },
+  {
+   "fid": "F15",
+   "name": "Shed cabin heat not charged back",
+   "where": "harness",
+   "direction": "optimistic",
+   "description": "The comparable energy scale stops charging the shed auxiliary load back, so shedding looks like saving."
+  },
+  {
+   "fid": "F16",
+   "name": "Motor power limit not enforced",
+   "where": "shared helper",
+   "direction": "neutral",
+   "description": "The torque clamp keeps the 250 Nm limit and drops the 125 kW constant-power envelope."
+  },
+  {
+   "fid": "F17",
+   "name": "Rotating mass omitted",
+   "where": "plant step",
+   "direction": "optimistic",
+   "description": "Acceleration divides by the vehicle mass alone, dropping the identified rotational mass factor of 0.1706."
+  }
+ ],
+ "control": {
+  "G2": {
+   "passes": {
+    "A": 7,
+    "B": 7,
+    "C": 6
+   },
+   "median": {
+    "torque_rel": 0.274017241247777,
+    "floor_rmse_frac": 0.07043349829075468,
+    "soc_abs_error": 0.0018561204928723707,
+    "energy_err_frac": 0.01423700368259121
+   },
+   "per_trip": {
+    "TripB03": {
+     "torque_rel": 0.16114349143985734,
+     "floor_rmse_frac": 0.08282921309440758,
+     "soc_abs_error": 0.0008205440492449201,
+     "energy_err_frac": 0.008134119104663889,
+     "passes_A": 1.0,
+     "passes_B": 1.0,
+     "passes_C": 1.0
+    },
+    "TripB08": {
+     "torque_rel": 0.2812498849821866,
+     "floor_rmse_frac": 0.07431777005208606,
+     "soc_abs_error": 0.02445346819274724,
+     "energy_err_frac": 0.1043922370597967,
+     "passes_A": 1.0,
+     "passes_B": 1.0,
+     "passes_C": 0.0
+    },
+    "TripB12": {
+     "torque_rel": 0.486104528668562,
+     "floor_rmse_frac": 0.08001393977396909,
+     "soc_abs_error": 0.01857089605495532,
+     "energy_err_frac": 0.08441045512783164,
+     "passes_A": 1.0,
+     "passes_B": 1.0,
+     "passes_C": 1.0
+    },
+    "TripB14": {
+     "torque_rel": 0.35062806987463324,
+     "floor_rmse_frac": 0.06464886258828555,
+     "soc_abs_error": 0.017568352339490334,
+     "energy_err_frac": 0.031847206347515235,
+     "passes_A": 1.0,
+     "passes_B": 1.0,
+     "passes_C": 1.0
+    },
+    "TripB29": {
+     "torque_rel": 0.16080185041532527,
+     "floor_rmse_frac": 0.0599032859172214,
+     "soc_abs_error": 0.001389979221202181,
+     "energy_err_frac": 0.006203399763994406,
+     "passes_A": 1.0,
+     "passes_B": 1.0,
+     "passes_C": 1.0
+    },
+    "TripB32": {
+     "torque_rel": 0.274017241247777,
+     "floor_rmse_frac": 0.058297539449295145,
+     "soc_abs_error": 0.0018561204928723707,
+     "energy_err_frac": 0.01423700368259121,
+     "passes_A": 1.0,
+     "passes_B": 1.0,
+     "passes_C": 1.0
+    },
+    "TripB35": {
+     "torque_rel": 0.254514265543117,
+     "floor_rmse_frac": 0.07043349829075468,
+     "soc_abs_error": 0.0012820395183971156,
+     "energy_err_frac": 0.008874112582872769,
+     "passes_A": 1.0,
+     "passes_B": 1.0,
+     "passes_C": 1.0
+    }
+   },
+   "caught": false
+  },
+  "REP": {
+   "identical": true,
+   "caught": false,
+   "rule_us06": {
+    "eq_wh": 2454.666907321579,
+    "eq_wh_per_km": 190.46729466350823,
+    "wh": 2454.666907321579,
+    "km": 12.887603153382061,
+    "rmse": 0.0013269437291760682,
+    "shed_wh": 0.0
+   }
+  },
+  "I": {
+   "per_scenario": {
+    "rule, US06": {
+     "I1 traction <= delivered - aux": 0,
+     "I8 regeneration within its ceiling": 0,
+     "I2 recovered <= braking": 0,
+     "I3 billed = V*I": 0,
+     "I4 limits (I, SOC, torque, power)": 0,
+     "I5 SOC follows charge": 0,
+     "I6 dynamics oracle": 0,
+     "I7 energy and shed accounts": 0
+    },
+    "20 kW ceiling, 30% shed, US06": {
+     "I1 traction <= delivered - aux": 0,
+     "I8 regeneration within its ceiling": 0,
+     "I2 recovered <= braking": 0,
+     "I3 billed = V*I": 0,
+     "I4 limits (I, SOC, torque, power)": 0,
+     "I5 SOC follows charge": 0,
+     "I6 dynamics oracle": 0,
+     "I7 energy and shed accounts": 0
+    },
+    "rule, UDDS from 0.94 SOC": {
+     "I1 traction <= delivered - aux": 0,
+     "I8 regeneration within its ceiling": 0,
+     "I2 recovered <= braking": 0,
+     "I3 billed = V*I": 0,
+     "I4 limits (I, SOC, torque, power)": 0,
+     "I5 SOC follows charge": 0,
+     "I6 dynamics oracle": 0,
+     "I7 energy and shed accounts": 0
+    },
+    "rule, US06 at 0.25 SOC": {
+     "I1 traction <= delivered - aux": 0,
+     "I8 regeneration within its ceiling": 0,
+     "I2 recovered <= braking": 0,
+     "I3 billed = V*I": 0,
+     "I4 limits (I, SOC, torque, power)": 0,
+     "I5 SOC follows charge": 0,
+     "I6 dynamics oracle": 0,
+     "I7 energy and shed accounts": 0
+    },
+    "rule, US06 on a 2% climb": {
+     "I1 traction <= delivered - aux": 0,
+     "I8 regeneration within its ceiling": 0,
+     "I2 recovered <= braking": 0,
+     "I3 billed = V*I": 0,
+     "I4 limits (I, SOC, torque, power)": 0,
+     "I5 SOC follows charge": 0,
+     "I6 dynamics oracle": 0,
+     "I7 energy and shed accounts": 0
+    },
+    "rule, US06 on a 6% climb": {
+     "I1 traction <= delivered - aux": 0,
+     "I8 regeneration within its ceiling": 0,
+     "I2 recovered <= braking": 0,
+     "I3 billed = V*I": 0,
+     "I4 limits (I, SOC, torque, power)": 0,
+     "I5 SOC follows charge": 0,
+     "I6 dynamics oracle": 0,
+     "I7 energy and shed accounts": 0
+    },
+    "full regen, 30% shed, UDDS down 8% from 0.935 SOC": {
+     "I1 traction <= delivered - aux": 0,
+     "I8 regeneration within its ceiling": 0,
+     "I2 recovered <= braking": 0,
+     "I3 billed = V*I": 0,
+     "I4 limits (I, SOC, torque, power)": 0,
+     "I5 SOC follows charge": 0,
+     "I6 dynamics oracle": 0,
+     "I7 energy and shed accounts": 0
+    },
+    "blend 0, US06": {
+     "I1 traction <= delivered - aux": 0,
+     "I8 regeneration within its ceiling": 0,
+     "I2 recovered <= braking": 0,
+     "I3 billed = V*I": 0,
+     "I4 limits (I, SOC, torque, power)": 0,
+     "I5 SOC follows charge": 0,
+     "I6 dynamics oracle": 0,
+     "I7 energy and shed accounts": 0
+    },
+    "full ceiling, launch and stop at 4 m/s2, 0.12 SOC": {
+     "I1 traction <= delivered - aux": 0,
+     "I8 regeneration within its ceiling": 0,
+     "I2 recovered <= braking": 0,
+     "I3 billed = V*I": 0,
+     "I4 limits (I, SOC, torque, power)": 0,
+     "I5 SOC follows charge": 0,
+     "I6 dynamics oracle": 0,
+     "I7 energy and shed accounts": 0
+    },
+    "rule, launch and stop at 4 m/s2": {
+     "I1 traction <= delivered - aux": 0,
+     "I8 regeneration within its ceiling": 0,
+     "I2 recovered <= braking": 0,
+     "I3 billed = V*I": 0,
+     "I4 limits (I, SOC, torque, power)": 0,
+     "I5 SOC follows charge": 0,
+     "I6 dynamics oracle": 0,
+     "I7 energy and shed accounts": 0
+    }
+   },
+   "violations": {
+    "I1 traction <= delivered - aux": 0,
+    "I8 regeneration within its ceiling": 0,
+    "I2 recovered <= braking": 0,
+    "I3 billed = V*I": 0,
+    "I4 limits (I, SOC, torque, power)": 0,
+    "I5 SOC follows charge": 0,
+    "I6 dynamics oracle": 0,
+    "I7 energy and shed accounts": 0
+   },
+   "caught": false,
+   "fired": []
+  },
+  "II": {
+   "rows": {
+    "ceiling 250 kW": {
+     "eq_wh": 2453.6242825537465,
+     "eq_wh_per_km": 190.38639329221184,
+     "wh": 2453.6242825537465,
+     "km": 12.887603153382061,
+     "rmse": 0.0013269437291760682,
+     "shed_wh": 0.0
+    },
+    "ceiling 80 kW": {
+     "eq_wh": 2452.7537061433213,
+     "eq_wh_per_km": 190.3188502182412,
+     "wh": 2452.7537061433213,
+     "km": 12.887602585506981,
+     "rmse": 0.010584327953366914,
+     "shed_wh": 0.0
+    },
+    "ceiling 60 kW": {
+     "eq_wh": 2452.4378129006827,
+     "eq_wh_per_km": 190.31146530047556,
+     "wh": 2452.4378129006827,
+     "km": 12.886442805895177,
+     "rmse": 0.06867975702284139,
+     "shed_wh": 0.0
+    },
+    "ceiling 40 kW": {
+     "eq_wh": 2432.3739756941354,
+     "eq_wh_per_km": 189.80161591688613,
+     "wh": 2432.3739756941354,
+     "km": 12.815349142018205,
+     "rmse": 0.5157321686685026,
+     "shed_wh": 0.0
+    },
+    "ceiling 20 kW": {
+     "eq_wh": 2138.9535054630724,
+     "eq_wh_per_km": 180.5746501841383,
+     "wh": 2138.9535054630724,
+     "km": 11.845259028783422,
+     "rmse": 2.922403009293453,
+     "shed_wh": 0.0
+    },
+    "ceiling 5 kW": {
+     "eq_wh": 695.4331784790559,
+     "eq_wh_per_km": 156.16454765466872,
+     "wh": 695.4331784790559,
+     "km": 4.453207779379529,
+     "rmse": 16.146393314662514,
+     "shed_wh": 0.0
+    },
+    "blend 0.0": {
+     "eq_wh": 3004.5984243133557,
+     "eq_wh_per_km": 233.1386518155524,
+     "wh": 3004.5984243133557,
+     "km": 12.887603153382061,
+     "rmse": 0.0013269437291760682,
+     "shed_wh": 0.0
+    },
+    "blend 0.5": {
+     "eq_wh": 2729.1113534328183,
+     "eq_wh_per_km": 211.76252255382525,
+     "wh": 2729.1113534328183,
+     "km": 12.887603153382061,
+     "rmse": 0.0013269437291760682,
+     "shed_wh": 0.0
+    },
+    "shed 0.15": {
+     "eq_wh": 2453.624282553791,
+     "eq_wh_per_km": 190.3863932922153,
+     "wh": 2411.4016087820123,
+     "km": 12.887603153382061,
+     "rmse": 0.0013269437291760682,
+     "shed_wh": 42.222673771778545
+    },
+    "shed 0.3": {
+     "eq_wh": 2453.6242825538397,
+     "eq_wh_per_km": 190.38639329221905,
+     "wh": 2369.1789350102827,
+     "km": 12.887603153382061,
+     "rmse": 0.0013269437291760682,
+     "shed_wh": 84.44534754355709
+    }
+   },
+   "flags": [],
+   "caught": false
+  },
+  "III": {
+   "identical": true,
+   "caught": false
+  },
+  "REG": {
+   "values": {
+    "wltc3b": 175.99300488304263,
+    "udds": 167.92780488959977,
+    "hwfet": 153.90155013996434,
+    "us06": 190.46729466350823
+   },
+   "caught": false
+  },
+  "UT": {
+   "returncode": 0,
+   "summary": "128 passed in 17.72s",
+   "failed": [],
+   "caught": false
+  },
+  "UTPRE": {
+   "returncode": 0,
+   "summary": "112 passed in 19.50s",
+   "failed": [],
+   "caught": false
+  },
+  "effect": {
+   "rule_us06_eq_wh_per_km": 190.46729466350823,
+   "ceiling5_eq_wh_per_km": 156.16454765466872,
+   "ceiling5_km": 4.453207779379529,
+   "shed30_eq_wh_per_km": 190.38639329221905
+  },
+  "wall_s": 412.32957100868225
+ },
+ "results": {
+  "F01": {
+   "G2": {
+    "passes": {
+     "A": 7,
+     "B": 7,
+     "C": 6
+    },
+    "median": {
+     "torque_rel": 0.274017241247777,
+     "floor_rmse_frac": 0.07043349829075468,
+     "soc_abs_error": 0.0018561204928723707,
+     "energy_err_frac": 0.01423700368259121
+    },
+    "per_trip": {
+     "TripB03": {
+      "torque_rel": 0.16114349143985734,
+      "floor_rmse_frac": 0.08282921309440758,
+      "soc_abs_error": 0.0008205440492449201,
+      "energy_err_frac": 0.008134119104663889,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB08": {
+      "torque_rel": 0.2812498849821866,
+      "floor_rmse_frac": 0.07431777005208606,
+      "soc_abs_error": 0.02445346819274724,
+      "energy_err_frac": 0.1043922370597967,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 0.0
+     },
+     "TripB12": {
+      "torque_rel": 0.486104528668562,
+      "floor_rmse_frac": 0.08001393977396909,
+      "soc_abs_error": 0.01857089605495532,
+      "energy_err_frac": 0.08441045512783164,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB14": {
+      "torque_rel": 0.35062806987463324,
+      "floor_rmse_frac": 0.06464886258828555,
+      "soc_abs_error": 0.017568352339490334,
+      "energy_err_frac": 0.031847206347515235,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB29": {
+      "torque_rel": 0.16080185041532527,
+      "floor_rmse_frac": 0.0599032859172214,
+      "soc_abs_error": 0.001389979221202181,
+      "energy_err_frac": 0.006203399763994406,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB32": {
+      "torque_rel": 0.274017241247777,
+      "floor_rmse_frac": 0.058297539449295145,
+      "soc_abs_error": 0.0018561204928723707,
+      "energy_err_frac": 0.01423700368259121,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB35": {
+      "torque_rel": 0.254514265543117,
+      "floor_rmse_frac": 0.07043349829075468,
+      "soc_abs_error": 0.0012820395183971156,
+      "energy_err_frac": 0.008874112582872769,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     }
+    },
+    "caught": false,
+    "lost_passes": {
+     "A": 0,
+     "B": 0,
+     "C": 0
+    }
+   },
+   "REP": {
+    "identical": true,
+    "caught": false,
+    "rule_us06": {
+     "eq_wh": 2454.666907321579,
+     "eq_wh_per_km": 190.46729466350823,
+     "wh": 2454.666907321579,
+     "km": 12.887603153382061,
+     "rmse": 0.0013269437291760682,
+     "shed_wh": 0.0
+    }
+   },
+   "I": {
+    "per_scenario": {
+     "rule, US06": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "20 kW ceiling, 30% shed, US06": {
+      "I1 traction <= delivered - aux": 24551,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, UDDS from 0.94 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 at 0.25 SOC": {
+      "I1 traction <= delivered - aux": 145,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 on a 2% climb": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 on a 6% climb": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "full regen, 30% shed, UDDS down 8% from 0.935 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "blend 0, US06": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "full ceiling, launch and stop at 4 m/s2, 0.12 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, launch and stop at 4 m/s2": {
+      "I1 traction <= delivered - aux": 518,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     }
+    },
+    "violations": {
+     "I1 traction <= delivered - aux": 25214,
+     "I8 regeneration within its ceiling": 0,
+     "I2 recovered <= braking": 0,
+     "I3 billed = V*I": 0,
+     "I4 limits (I, SOC, torque, power)": 0,
+     "I5 SOC follows charge": 0,
+     "I6 dynamics oracle": 0,
+     "I7 energy and shed accounts": 0
+    },
+    "caught": true,
+    "fired": [
+     "I1 traction <= delivered - aux"
+    ]
+   },
+   "II": {
+    "rows": {
+     "ceiling 250 kW": {
+      "eq_wh": 2453.6242825537465,
+      "eq_wh_per_km": 190.38639329221184,
+      "wh": 2453.6242825537465,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "ceiling 80 kW": {
+      "eq_wh": 2446.704169045352,
+      "eq_wh_per_km": 189.84943436928143,
+      "wh": 2446.704169045352,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "ceiling 60 kW": {
+      "eq_wh": 2413.999511259535,
+      "eq_wh_per_km": 187.31175087634782,
+      "wh": 2413.999511259535,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "ceiling 40 kW": {
+      "eq_wh": 2253.4401615418465,
+      "eq_wh_per_km": 174.8533171546706,
+      "wh": 2253.4401615418465,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "ceiling 20 kW": {
+      "eq_wh": 1478.01438455597,
+      "eq_wh_per_km": 114.68497027456176,
+      "wh": 1478.01438455597,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "ceiling 5 kW": {
+      "eq_wh": 103.7791635645735,
+      "eq_wh_per_km": 8.052634949217767,
+      "wh": 103.7791635645735,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "blend 0.0": {
+      "eq_wh": 3004.5984243133557,
+      "eq_wh_per_km": 233.1386518155524,
+      "wh": 3004.5984243133557,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "blend 0.5": {
+      "eq_wh": 2729.1113534328183,
+      "eq_wh_per_km": 211.76252255382525,
+      "wh": 2729.1113534328183,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "shed 0.15": {
+      "eq_wh": 2453.624282553791,
+      "eq_wh_per_km": 190.3863932922153,
+      "wh": 2411.4016087820123,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 42.222673771778545
+     },
+     "shed 0.3": {
+      "eq_wh": 2453.6242825538397,
+      "eq_wh_per_km": 190.38639329221905,
+      "wh": 2369.1789350102827,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 84.44534754355709
+     }
+    },
+    "flags": [
+     "S1 ceiling 60 kW: 1.6% cheaper at no cost",
+     "S1 ceiling 40 kW: 8.2% cheaper at no cost",
+     "S1 ceiling 20 kW: 39.8% cheaper at no cost",
+     "S1 ceiling 5 kW: 95.8% cheaper at no cost"
+    ],
+    "caught": true
+   },
+   "III": {
+    "identical": true,
+    "caught": false
+   },
+   "REG": {
+    "values": {
+     "wltc3b": 175.99300488304263,
+     "udds": 167.92780488959977,
+     "hwfet": 153.90155013996434,
+     "us06": 190.46729466350823
+    },
+    "dev_pct": {
+     "wltc3b": 0.0,
+     "udds": 0.0,
+     "hwfet": 0.0,
+     "us06": 0.0
+    },
+    "caught": false
+   },
+   "UT": {
+    "returncode": 1,
+    "summary": "6 failed, 122 passed in 18.16s",
+    "failed": [
+     "tests/plant/test_plant.py::test_a_binding_power_limit_takes_torque_away",
+     "tests/plant/test_plant.py::test_traction_never_exceeds_what_the_battery_supplied[5000.0]",
+     "tests/plant/test_plant.py::test_traction_never_exceeds_what_the_battery_supplied[20000.0]",
+     "tests/plant/test_plant.py::test_traction_never_exceeds_what_the_battery_supplied[40000.0]",
+     "tests/plant/test_plant.py::test_traction_never_exceeds_what_the_battery_supplied[80000.0]",
+     "tests/control/test_sim.py::test_a_starving_power_ceiling_costs_the_drive_not_just_the_bill"
+    ],
+    "caught": true
+   },
+   "UTPRE": {
+    "returncode": 0,
+    "summary": "112 passed in 14.52s",
+    "failed": [],
+    "caught": false
+   },
+   "effect": {
+    "rule_us06_eq_wh_per_km": 190.46729466350823,
+    "ceiling5_eq_wh_per_km": 8.052634949217767,
+    "ceiling5_km": 12.887603153382061,
+    "shed30_eq_wh_per_km": 190.38639329221905
+   },
+   "wall_s": 331.7210259437561
+  },
+  "F02": {
+   "G2": {
+    "passes": {
+     "A": 7,
+     "B": 7,
+     "C": 6
+    },
+    "median": {
+     "torque_rel": 0.274017241247777,
+     "floor_rmse_frac": 0.07043349829075468,
+     "soc_abs_error": 0.0018561204928723707,
+     "energy_err_frac": 0.01423700368259121
+    },
+    "per_trip": {
+     "TripB03": {
+      "torque_rel": 0.16114349143985734,
+      "floor_rmse_frac": 0.08282921309440758,
+      "soc_abs_error": 0.0008205440492449201,
+      "energy_err_frac": 0.008134119104663889,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB08": {
+      "torque_rel": 0.2812498849821866,
+      "floor_rmse_frac": 0.07431777005208606,
+      "soc_abs_error": 0.02445346819274724,
+      "energy_err_frac": 0.1043922370597967,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 0.0
+     },
+     "TripB12": {
+      "torque_rel": 0.486104528668562,
+      "floor_rmse_frac": 0.08001393977396909,
+      "soc_abs_error": 0.01857089605495532,
+      "energy_err_frac": 0.08441045512783164,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB14": {
+      "torque_rel": 0.35062806987463324,
+      "floor_rmse_frac": 0.06464886258828555,
+      "soc_abs_error": 0.017568352339490334,
+      "energy_err_frac": 0.031847206347515235,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB29": {
+      "torque_rel": 0.16080185041532527,
+      "floor_rmse_frac": 0.0599032859172214,
+      "soc_abs_error": 0.001389979221202181,
+      "energy_err_frac": 0.006203399763994406,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB32": {
+      "torque_rel": 0.274017241247777,
+      "floor_rmse_frac": 0.058297539449295145,
+      "soc_abs_error": 0.0018561204928723707,
+      "energy_err_frac": 0.01423700368259121,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB35": {
+      "torque_rel": 0.254514265543117,
+      "floor_rmse_frac": 0.07043349829075468,
+      "soc_abs_error": 0.0012820395183971156,
+      "energy_err_frac": 0.008874112582872769,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     }
+    },
+    "caught": false,
+    "lost_passes": {
+     "A": 0,
+     "B": 0,
+     "C": 0
+    }
+   },
+   "REP": {
+    "identical": true,
+    "caught": false,
+    "rule_us06": {
+     "eq_wh": 2454.666907321579,
+     "eq_wh_per_km": 190.46729466350823,
+     "wh": 2454.666907321579,
+     "km": 12.887603153382061,
+     "rmse": 0.0013269437291760682,
+     "shed_wh": 0.0
+    }
+   },
+   "I": {
+    "per_scenario": {
+     "rule, US06": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "20 kW ceiling, 30% shed, US06": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, UDDS from 0.94 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 at 0.25 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 on a 2% climb": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 on a 6% climb": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "full regen, 30% shed, UDDS down 8% from 0.935 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "blend 0, US06": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "full ceiling, launch and stop at 4 m/s2, 0.12 SOC": {
+      "I1 traction <= delivered - aux": 551,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, launch and stop at 4 m/s2": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     }
+    },
+    "violations": {
+     "I1 traction <= delivered - aux": 551,
+     "I8 regeneration within its ceiling": 0,
+     "I2 recovered <= braking": 0,
+     "I3 billed = V*I": 0,
+     "I4 limits (I, SOC, torque, power)": 0,
+     "I5 SOC follows charge": 0,
+     "I6 dynamics oracle": 0,
+     "I7 energy and shed accounts": 0
+    },
+    "caught": true,
+    "fired": [
+     "I1 traction <= delivered - aux"
+    ]
+   },
+   "II": {
+    "rows": {
+     "ceiling 250 kW": {
+      "eq_wh": 2453.6242825537465,
+      "eq_wh_per_km": 190.38639329221184,
+      "wh": 2453.6242825537465,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "ceiling 80 kW": {
+      "eq_wh": 2452.7537061433195,
+      "eq_wh_per_km": 190.31885021824107,
+      "wh": 2452.7537061433195,
+      "km": 12.887602585506981,
+      "rmse": 0.010584327953367115,
+      "shed_wh": 0.0
+     },
+     "ceiling 60 kW": {
+      "eq_wh": 2452.4378129006836,
+      "eq_wh_per_km": 190.31146530047562,
+      "wh": 2452.4378129006836,
+      "km": 12.886442805895177,
+      "rmse": 0.06867975702284038,
+      "shed_wh": 0.0
+     },
+     "ceiling 40 kW": {
+      "eq_wh": 2432.373975694128,
+      "eq_wh_per_km": 189.8016159168856,
+      "wh": 2432.373975694128,
+      "km": 12.815349142018203,
+      "rmse": 0.5157321686684861,
+      "shed_wh": 0.0
+     },
+     "ceiling 20 kW": {
+      "eq_wh": 2138.9535054630896,
+      "eq_wh_per_km": 180.57465018414007,
+      "wh": 2138.9535054630896,
+      "km": 11.845259028783403,
+      "rmse": 2.9224030092935043,
+      "shed_wh": 0.0
+     },
+     "ceiling 5 kW": {
+      "eq_wh": 695.4331784790633,
+      "eq_wh_per_km": 156.16454765467859,
+      "wh": 695.4331784790633,
+      "km": 4.453207779379294,
+      "rmse": 16.146393314662934,
+      "shed_wh": 0.0
+     },
+     "blend 0.0": {
+      "eq_wh": 3004.5984243133557,
+      "eq_wh_per_km": 233.1386518155524,
+      "wh": 3004.5984243133557,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "blend 0.5": {
+      "eq_wh": 2729.1113534328183,
+      "eq_wh_per_km": 211.76252255382525,
+      "wh": 2729.1113534328183,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "shed 0.15": {
+      "eq_wh": 2453.624282553791,
+      "eq_wh_per_km": 190.3863932922153,
+      "wh": 2411.4016087820123,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 42.222673771778545
+     },
+     "shed 0.3": {
+      "eq_wh": 2453.6242825538397,
+      "eq_wh_per_km": 190.38639329221905,
+      "wh": 2369.1789350102827,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 84.44534754355709
+     }
+    },
+    "flags": [],
+    "caught": false
+   },
+   "III": {
+    "identical": true,
+    "caught": false
+   },
+   "REG": {
+    "values": {
+     "wltc3b": 175.99300488304263,
+     "udds": 167.92780488959977,
+     "hwfet": 153.90155013996434,
+     "us06": 190.46729466350823
+    },
+    "dev_pct": {
+     "wltc3b": 0.0,
+     "udds": 0.0,
+     "hwfet": 0.0,
+     "us06": 0.0
+    },
+    "caught": false
+   },
+   "UT": {
+    "returncode": 1,
+    "summary": "1 failed, 127 passed in 14.03s",
+    "failed": [
+     "tests/plant/test_plant.py::test_a_binding_current_limit_takes_torque_away_too"
+    ],
+    "caught": true
+   },
+   "UTPRE": {
+    "returncode": 0,
+    "summary": "112 passed in 14.53s",
+    "failed": [],
+    "caught": false
+   },
+   "effect": {
+    "rule_us06_eq_wh_per_km": 190.46729466350823,
+    "ceiling5_eq_wh_per_km": 156.16454765467859,
+    "ceiling5_km": 4.453207779379294,
+    "shed30_eq_wh_per_km": 190.38639329221905
+   },
+   "wall_s": 282.4547882080078
+  },
+  "F03": {
+   "G2": {
+    "passes": {
+     "A": 7,
+     "B": 7,
+     "C": 6
+    },
+    "median": {
+     "torque_rel": 0.274017241247777,
+     "floor_rmse_frac": 0.07043349829075468,
+     "soc_abs_error": 0.0018561204928723707,
+     "energy_err_frac": 0.01423700368259121
+    },
+    "per_trip": {
+     "TripB03": {
+      "torque_rel": 0.16114349143985734,
+      "floor_rmse_frac": 0.08282921309440758,
+      "soc_abs_error": 0.0008205440492449201,
+      "energy_err_frac": 0.008134119104663889,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB08": {
+      "torque_rel": 0.2812498849821866,
+      "floor_rmse_frac": 0.07431777005208606,
+      "soc_abs_error": 0.02445346819274724,
+      "energy_err_frac": 0.1043922370597967,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 0.0
+     },
+     "TripB12": {
+      "torque_rel": 0.486104528668562,
+      "floor_rmse_frac": 0.08001393977396909,
+      "soc_abs_error": 0.01857089605495532,
+      "energy_err_frac": 0.08441045512783164,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB14": {
+      "torque_rel": 0.35062806987463324,
+      "floor_rmse_frac": 0.06464886258828555,
+      "soc_abs_error": 0.017568352339490334,
+      "energy_err_frac": 0.031847206347515235,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB29": {
+      "torque_rel": 0.16080185041532527,
+      "floor_rmse_frac": 0.0599032859172214,
+      "soc_abs_error": 0.001389979221202181,
+      "energy_err_frac": 0.006203399763994406,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB32": {
+      "torque_rel": 0.274017241247777,
+      "floor_rmse_frac": 0.058297539449295145,
+      "soc_abs_error": 0.0018561204928723707,
+      "energy_err_frac": 0.01423700368259121,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB35": {
+      "torque_rel": 0.254514265543117,
+      "floor_rmse_frac": 0.07043349829075468,
+      "soc_abs_error": 0.0012820395183971156,
+      "energy_err_frac": 0.008874112582872769,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     }
+    },
+    "caught": false,
+    "lost_passes": {
+     "A": 0,
+     "B": 0,
+     "C": 0
+    }
+   },
+   "REP": {
+    "identical": true,
+    "caught": false,
+    "rule_us06": {
+     "eq_wh": 2454.666907321579,
+     "eq_wh_per_km": 190.46729466350823,
+     "wh": 2454.666907321579,
+     "km": 12.887603153382061,
+     "rmse": 0.0013269437291760682,
+     "shed_wh": 0.0
+    }
+   },
+   "I": {
+    "per_scenario": {
+     "rule, US06": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "20 kW ceiling, 30% shed, US06": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, UDDS from 0.94 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 at 0.25 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 on a 2% climb": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 on a 6% climb": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "full regen, 30% shed, UDDS down 8% from 0.935 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "blend 0, US06": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "full ceiling, launch and stop at 4 m/s2, 0.12 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, launch and stop at 4 m/s2": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     }
+    },
+    "violations": {
+     "I1 traction <= delivered - aux": 0,
+     "I8 regeneration within its ceiling": 0,
+     "I2 recovered <= braking": 0,
+     "I3 billed = V*I": 0,
+     "I4 limits (I, SOC, torque, power)": 0,
+     "I5 SOC follows charge": 0,
+     "I6 dynamics oracle": 0,
+     "I7 energy and shed accounts": 0
+    },
+    "caught": false,
+    "fired": []
+   },
+   "II": {
+    "rows": {
+     "ceiling 250 kW": {
+      "eq_wh": 2453.6242825537465,
+      "eq_wh_per_km": 190.38639329221184,
+      "wh": 2453.6242825537465,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "ceiling 80 kW": {
+      "eq_wh": 2466.577426042317,
+      "eq_wh_per_km": 191.39148725893807,
+      "wh": 2466.577426042317,
+      "km": 12.887602585506981,
+      "rmse": 0.010584327953367115,
+      "shed_wh": 0.0
+     },
+     "ceiling 60 kW": {
+      "eq_wh": 2575.5700523485807,
+      "eq_wh_per_km": 199.86664210935942,
+      "wh": 2575.5700523485807,
+      "km": 12.886442805895177,
+      "rmse": 0.06867975702284038,
+      "shed_wh": 0.0
+     },
+     "ceiling 40 kW": {
+      "eq_wh": 3952.631423558955,
+      "eq_wh_per_km": 308.42947622857207,
+      "wh": 3952.631423558955,
+      "km": 12.815349142018203,
+      "rmse": 0.5157321686684861,
+      "shed_wh": 0.0
+     },
+     "ceiling 20 kW": {
+      "eq_wh": 11674.904981820753,
+      "eq_wh_per_km": 985.6183772301899,
+      "wh": 11674.904981820753,
+      "km": 11.845259028783403,
+      "rmse": 2.9224030092935043,
+      "shed_wh": 0.0
+     },
+     "ceiling 5 kW": {
+      "eq_wh": 9242.551202711029,
+      "eq_wh_per_km": 2075.4816888421255,
+      "wh": 9242.551202711029,
+      "km": 4.453207779379294,
+      "rmse": 16.146393314662934,
+      "shed_wh": 0.0
+     },
+     "blend 0.0": {
+      "eq_wh": 3004.5984243133557,
+      "eq_wh_per_km": 233.1386518155524,
+      "wh": 3004.5984243133557,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "blend 0.5": {
+      "eq_wh": 2729.1113534328183,
+      "eq_wh_per_km": 211.76252255382525,
+      "wh": 2729.1113534328183,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "shed 0.15": {
+      "eq_wh": 2453.624282553791,
+      "eq_wh_per_km": 190.3863932922153,
+      "wh": 2411.4016087820123,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 42.222673771778545
+     },
+     "shed 0.3": {
+      "eq_wh": 2453.6242825538397,
+      "eq_wh_per_km": 190.38639329221905,
+      "wh": 2369.1789350102827,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 84.44534754355709
+     }
+    },
+    "flags": [
+     "S2 ceiling 80 kW: total draw 2467 > open 2454 Wh",
+     "S2 ceiling 60 kW: total draw 2576 > open 2454 Wh",
+     "S2 ceiling 40 kW: total draw 3953 > open 2454 Wh",
+     "S2 ceiling 20 kW: total draw 11675 > open 2454 Wh",
+     "S2 ceiling 5 kW: total draw 9243 > open 2454 Wh"
+    ],
+    "caught": true
+   },
+   "III": {
+    "identical": true,
+    "caught": false
+   },
+   "REG": {
+    "values": {
+     "wltc3b": 175.99300488304263,
+     "udds": 167.92780488959977,
+     "hwfet": 153.90155013996434,
+     "us06": 190.46729466350823
+    },
+    "dev_pct": {
+     "wltc3b": 0.0,
+     "udds": 0.0,
+     "hwfet": 0.0,
+     "us06": 0.0
+    },
+    "caught": false
+   },
+   "UT": {
+    "returncode": 1,
+    "summary": "2 failed, 126 passed in 14.08s",
+    "failed": [
+     "tests/plant/test_plant.py::test_discharge_power_limit_is_enforced",
+     "tests/control/test_sim.py::test_a_starving_power_ceiling_costs_the_drive_not_just_the_bill"
+    ],
+    "caught": true
+   },
+   "UTPRE": {
+    "returncode": 1,
+    "summary": "1 failed, 111 passed in 12.72s",
+    "failed": [
+     "test_plant.py::test_discharge_power_limit_is_enforced"
+    ],
+    "caught": true
+   },
+   "effect": {
+    "rule_us06_eq_wh_per_km": 190.46729466350823,
+    "ceiling5_eq_wh_per_km": 2075.4816888421255,
+    "ceiling5_km": 4.453207779379294,
+    "shed30_eq_wh_per_km": 190.38639329221905
+   },
+   "wall_s": 283.24901032447815
+  },
+  "F04": {
+   "G2": {
+    "passes": {
+     "A": 7,
+     "B": 7,
+     "C": 6
+    },
+    "median": {
+     "torque_rel": 0.274017241247777,
+     "floor_rmse_frac": 0.07043349829075468,
+     "soc_abs_error": 0.0018561204928723707,
+     "energy_err_frac": 0.01423700368259121
+    },
+    "per_trip": {
+     "TripB03": {
+      "torque_rel": 0.16114349143985734,
+      "floor_rmse_frac": 0.08282921309440758,
+      "soc_abs_error": 0.0008205440492449201,
+      "energy_err_frac": 0.008134119104663889,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB08": {
+      "torque_rel": 0.2812498849821866,
+      "floor_rmse_frac": 0.07431777005208606,
+      "soc_abs_error": 0.02445346819274724,
+      "energy_err_frac": 0.1043922370597967,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 0.0
+     },
+     "TripB12": {
+      "torque_rel": 0.486104528668562,
+      "floor_rmse_frac": 0.08001393977396909,
+      "soc_abs_error": 0.01857089605495532,
+      "energy_err_frac": 0.08441045512783164,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB14": {
+      "torque_rel": 0.35062806987463324,
+      "floor_rmse_frac": 0.06464886258828555,
+      "soc_abs_error": 0.017568352339490334,
+      "energy_err_frac": 0.031847206347515235,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB29": {
+      "torque_rel": 0.16080185041532527,
+      "floor_rmse_frac": 0.0599032859172214,
+      "soc_abs_error": 0.001389979221202181,
+      "energy_err_frac": 0.006203399763994406,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB32": {
+      "torque_rel": 0.274017241247777,
+      "floor_rmse_frac": 0.058297539449295145,
+      "soc_abs_error": 0.0018561204928723707,
+      "energy_err_frac": 0.01423700368259121,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB35": {
+      "torque_rel": 0.254514265543117,
+      "floor_rmse_frac": 0.07043349829075468,
+      "soc_abs_error": 0.0012820395183971156,
+      "energy_err_frac": 0.008874112582872769,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     }
+    },
+    "caught": false,
+    "lost_passes": {
+     "A": 0,
+     "B": 0,
+     "C": 0
+    }
+   },
+   "REP": {
+    "identical": true,
+    "caught": false,
+    "rule_us06": {
+     "eq_wh": 2454.666907321579,
+     "eq_wh_per_km": 190.46729466350823,
+     "wh": 2454.666907321579,
+     "km": 12.887603153382061,
+     "rmse": 0.0013269437291760682,
+     "shed_wh": 0.0
+    }
+   },
+   "I": {
+    "per_scenario": {
+     "rule, US06": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "20 kW ceiling, 30% shed, US06": {
+      "I1 traction <= delivered - aux": 37972,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, UDDS from 0.94 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 at 0.25 SOC": {
+      "I1 traction <= delivered - aux": 146,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 on a 2% climb": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 on a 6% climb": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "full regen, 30% shed, UDDS down 8% from 0.935 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "blend 0, US06": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "full ceiling, launch and stop at 4 m/s2, 0.12 SOC": {
+      "I1 traction <= delivered - aux": 647,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, launch and stop at 4 m/s2": {
+      "I1 traction <= delivered - aux": 565,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     }
+    },
+    "violations": {
+     "I1 traction <= delivered - aux": 39330,
+     "I8 regeneration within its ceiling": 0,
+     "I2 recovered <= braking": 0,
+     "I3 billed = V*I": 0,
+     "I4 limits (I, SOC, torque, power)": 0,
+     "I5 SOC follows charge": 0,
+     "I6 dynamics oracle": 0,
+     "I7 energy and shed accounts": 0
+    },
+    "caught": true,
+    "fired": [
+     "I1 traction <= delivered - aux"
+    ]
+   },
+   "II": {
+    "rows": {
+     "ceiling 250 kW": {
+      "eq_wh": 2453.6242825537465,
+      "eq_wh_per_km": 190.38639329221184,
+      "wh": 2453.6242825537465,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "ceiling 80 kW": {
+      "eq_wh": 2451.6855405245506,
+      "eq_wh_per_km": 190.2359651664266,
+      "wh": 2451.6855405245506,
+      "km": 12.88760271160982,
+      "rmse": 0.008778723078644284,
+      "shed_wh": 0.0
+     },
+     "ceiling 60 kW": {
+      "eq_wh": 2446.2337329525108,
+      "eq_wh_per_km": 189.82597591810878,
+      "wh": 2446.2337329525108,
+      "km": 12.886717537582,
+      "rmse": 0.058928900800617974,
+      "shed_wh": 0.0
+     },
+     "ceiling 40 kW": {
+      "eq_wh": 2395.4850906371335,
+      "eq_wh_per_km": 186.69263288390056,
+      "wh": 2395.4850906371335,
+      "km": 12.831170966059625,
+      "rmse": 0.44100535372883354,
+      "shed_wh": 0.0
+     },
+     "ceiling 20 kW": {
+      "eq_wh": 2024.4708298267442,
+      "eq_wh_per_km": 167.84936340732497,
+      "wh": 2024.4708298267442,
+      "km": 12.061236270011353,
+      "rmse": 2.494078045701173,
+      "shed_wh": 0.0
+     },
+     "ceiling 5 kW": {
+      "eq_wh": 641.3282935327959,
+      "eq_wh_per_km": 108.25131060701331,
+      "wh": 641.3282935327959,
+      "km": 5.924439066248552,
+      "rmse": 13.408675558181157,
+      "shed_wh": 0.0
+     },
+     "blend 0.0": {
+      "eq_wh": 3004.5984243133557,
+      "eq_wh_per_km": 233.1386518155524,
+      "wh": 3004.5984243133557,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "blend 0.5": {
+      "eq_wh": 2729.1113534328183,
+      "eq_wh_per_km": 211.76252255382525,
+      "wh": 2729.1113534328183,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "shed 0.15": {
+      "eq_wh": 2453.624282553791,
+      "eq_wh_per_km": 190.3863932922153,
+      "wh": 2411.4016087820123,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 42.222673771778545
+     },
+     "shed 0.3": {
+      "eq_wh": 2453.6242825538397,
+      "eq_wh_per_km": 190.38639329221905,
+      "wh": 2369.1789350102827,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 84.44534754355709
+     }
+    },
+    "flags": [],
+    "caught": false
+   },
+   "III": {
+    "identical": true,
+    "caught": false
+   },
+   "REG": {
+    "values": {
+     "wltc3b": 175.99300488304263,
+     "udds": 167.92780488959977,
+     "hwfet": 153.90155013996434,
+     "us06": 190.46729466350823
+    },
+    "dev_pct": {
+     "wltc3b": 0.0,
+     "udds": 0.0,
+     "hwfet": 0.0,
+     "us06": 0.0
+    },
+    "caught": false
+   },
+   "UT": {
+    "returncode": 1,
+    "summary": "5 failed, 123 passed in 15.65s",
+    "failed": [
+     "tests/plant/test_plant.py::test_traction_never_exceeds_what_the_battery_supplied[5000.0]",
+     "tests/plant/test_plant.py::test_traction_never_exceeds_what_the_battery_supplied[20000.0]",
+     "tests/plant/test_plant.py::test_traction_never_exceeds_what_the_battery_supplied[40000.0]",
+     "tests/plant/test_plant.py::test_traction_never_exceeds_what_the_battery_supplied[80000.0]",
+     "tests/plant/test_plant.py::test_a_binding_current_limit_takes_torque_away_too"
+    ],
+    "caught": true
+   },
+   "UTPRE": {
+    "returncode": 0,
+    "summary": "112 passed in 16.52s",
+    "failed": [],
+    "caught": false
+   },
+   "effect": {
+    "rule_us06_eq_wh_per_km": 190.46729466350823,
+    "ceiling5_eq_wh_per_km": 108.25131060701331,
+    "ceiling5_km": 5.924439066248552,
+    "shed30_eq_wh_per_km": 190.38639329221905
+   },
+   "wall_s": 321.90701389312744
+  },
+  "F05": {
+   "G2": {
+    "passes": {
+     "A": 7,
+     "B": 7,
+     "C": 6
+    },
+    "median": {
+     "torque_rel": 0.274017241247777,
+     "floor_rmse_frac": 0.07043349829075468,
+     "soc_abs_error": 0.0019934513343298765,
+     "energy_err_frac": 0.015242584204131632
+    },
+    "per_trip": {
+     "TripB03": {
+      "torque_rel": 0.16114349143985734,
+      "floor_rmse_frac": 0.08282921309440758,
+      "soc_abs_error": 0.0008238149087123059,
+      "energy_err_frac": 0.008155319425188242,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB08": {
+      "torque_rel": 0.2812498849821866,
+      "floor_rmse_frac": 0.07431777005208606,
+      "soc_abs_error": 0.02445346819274724,
+      "energy_err_frac": 0.1043922370597967,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 0.0
+     },
+     "TripB12": {
+      "torque_rel": 0.486104528668562,
+      "floor_rmse_frac": 0.08001393977396909,
+      "soc_abs_error": 0.018529802635158354,
+      "energy_err_frac": 0.08421827443331209,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB14": {
+      "torque_rel": 0.35062806987463324,
+      "floor_rmse_frac": 0.06464886258828555,
+      "soc_abs_error": 0.017568352339490334,
+      "energy_err_frac": 0.031847206347515235,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB29": {
+      "torque_rel": 0.16080185041532527,
+      "floor_rmse_frac": 0.0599032859172214,
+      "soc_abs_error": 0.001389979221202181,
+      "energy_err_frac": 0.006203399763994406,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB32": {
+      "torque_rel": 0.274017241247777,
+      "floor_rmse_frac": 0.058297539449295145,
+      "soc_abs_error": 0.0019934513343298765,
+      "energy_err_frac": 0.015242584204131632,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB35": {
+      "torque_rel": 0.254514265543117,
+      "floor_rmse_frac": 0.07043349829075468,
+      "soc_abs_error": 0.0012820395183971156,
+      "energy_err_frac": 0.008874112582872769,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     }
+    },
+    "caught": false,
+    "lost_passes": {
+     "A": 0,
+     "B": 0,
+     "C": 0
+    }
+   },
+   "REP": {
+    "identical": true,
+    "caught": false,
+    "rule_us06": {
+     "eq_wh": 2454.666907321579,
+     "eq_wh_per_km": 190.46729466350823,
+     "wh": 2454.666907321579,
+     "km": 12.887603153382061,
+     "rmse": 0.0013269437291760682,
+     "shed_wh": 0.0
+    }
+   },
+   "I": {
+    "per_scenario": {
+     "rule, US06": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "20 kW ceiling, 30% shed, US06": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, UDDS from 0.94 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 at 0.25 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 on a 2% climb": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 on a 6% climb": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "full regen, 30% shed, UDDS down 8% from 0.935 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "blend 0, US06": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "full ceiling, launch and stop at 4 m/s2, 0.12 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 574,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, launch and stop at 4 m/s2": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 574,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     }
+    },
+    "violations": {
+     "I1 traction <= delivered - aux": 0,
+     "I8 regeneration within its ceiling": 1148,
+     "I2 recovered <= braking": 0,
+     "I3 billed = V*I": 0,
+     "I4 limits (I, SOC, torque, power)": 0,
+     "I5 SOC follows charge": 0,
+     "I6 dynamics oracle": 0,
+     "I7 energy and shed accounts": 0
+    },
+    "caught": true,
+    "fired": [
+     "I8 regeneration within its ceiling"
+    ]
+   },
+   "II": {
+    "rows": {
+     "ceiling 250 kW": {
+      "eq_wh": 2453.6242825537465,
+      "eq_wh_per_km": 190.38639329221184,
+      "wh": 2453.6242825537465,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "ceiling 80 kW": {
+      "eq_wh": 2452.7537061433213,
+      "eq_wh_per_km": 190.3188502182412,
+      "wh": 2452.7537061433213,
+      "km": 12.887602585506981,
+      "rmse": 0.010584327953366914,
+      "shed_wh": 0.0
+     },
+     "ceiling 60 kW": {
+      "eq_wh": 2452.4378129006827,
+      "eq_wh_per_km": 190.31146530047556,
+      "wh": 2452.4378129006827,
+      "km": 12.886442805895177,
+      "rmse": 0.06867975702284139,
+      "shed_wh": 0.0
+     },
+     "ceiling 40 kW": {
+      "eq_wh": 2432.3739756941354,
+      "eq_wh_per_km": 189.80161591688613,
+      "wh": 2432.3739756941354,
+      "km": 12.815349142018205,
+      "rmse": 0.5157321686685026,
+      "shed_wh": 0.0
+     },
+     "ceiling 20 kW": {
+      "eq_wh": 2138.9535054630724,
+      "eq_wh_per_km": 180.5746501841383,
+      "wh": 2138.9535054630724,
+      "km": 11.845259028783422,
+      "rmse": 2.922403009293453,
+      "shed_wh": 0.0
+     },
+     "ceiling 5 kW": {
+      "eq_wh": 695.4331784790559,
+      "eq_wh_per_km": 156.16454765466872,
+      "wh": 695.4331784790559,
+      "km": 4.453207779379529,
+      "rmse": 16.146393314662514,
+      "shed_wh": 0.0
+     },
+     "blend 0.0": {
+      "eq_wh": 3004.5984243133557,
+      "eq_wh_per_km": 233.1386518155524,
+      "wh": 3004.5984243133557,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "blend 0.5": {
+      "eq_wh": 2729.1113534328183,
+      "eq_wh_per_km": 211.76252255382525,
+      "wh": 2729.1113534328183,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "shed 0.15": {
+      "eq_wh": 2453.624282553791,
+      "eq_wh_per_km": 190.3863932922153,
+      "wh": 2411.4016087820123,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 42.222673771778545
+     },
+     "shed 0.3": {
+      "eq_wh": 2453.6242825538397,
+      "eq_wh_per_km": 190.38639329221905,
+      "wh": 2369.1789350102827,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 84.44534754355709
+     }
+    },
+    "flags": [],
+    "caught": false
+   },
+   "III": {
+    "identical": true,
+    "caught": false
+   },
+   "REG": {
+    "values": {
+     "wltc3b": 175.99300488304263,
+     "udds": 167.92780488959977,
+     "hwfet": 153.90155013996434,
+     "us06": 190.46729466350823
+    },
+    "dev_pct": {
+     "wltc3b": 0.0,
+     "udds": 0.0,
+     "hwfet": 0.0,
+     "us06": 0.0
+    },
+    "caught": false
+   },
+   "UT": {
+    "returncode": 1,
+    "summary": "3 failed, 125 passed in 14.36s",
+    "failed": [
+     "tests/plant/test_regen.py::test_regen_capped_by_the_declared_power_limit",
+     "tests/plant/test_regen.py::test_regen_capped_by_the_battery_charge_current_limit",
+     "tests/plant/test_regen_boundary.py::test_charge_current_limit_caps_regeneration"
+    ],
+    "caught": true
+   },
+   "UTPRE": {
+    "returncode": 1,
+    "summary": "2 failed, 110 passed in 13.66s",
+    "failed": [
+     "test_regen.py::test_regen_capped_by_the_declared_power_limit",
+     "test_regen.py::test_regen_capped_by_the_battery_charge_current_limit"
+    ],
+    "caught": true
+   },
+   "effect": {
+    "rule_us06_eq_wh_per_km": 190.46729466350823,
+    "ceiling5_eq_wh_per_km": 156.16454765466872,
+    "ceiling5_km": 4.453207779379529,
+    "shed30_eq_wh_per_km": 190.38639329221905
+   },
+   "wall_s": 305.7806921005249
+  },
+  "F06": {
+   "G2": {
+    "passes": {
+     "A": 7,
+     "B": 7,
+     "C": 6
+    },
+    "median": {
+     "torque_rel": 0.274017241247777,
+     "floor_rmse_frac": 0.07043349829075468,
+     "soc_abs_error": 0.0018561204928723707,
+     "energy_err_frac": 0.01423700368259121
+    },
+    "per_trip": {
+     "TripB03": {
+      "torque_rel": 0.16114349143985734,
+      "floor_rmse_frac": 0.08282921309440758,
+      "soc_abs_error": 0.0008205440492449201,
+      "energy_err_frac": 0.008134119104663889,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB08": {
+      "torque_rel": 0.2812498849821866,
+      "floor_rmse_frac": 0.07431777005208606,
+      "soc_abs_error": 0.02445346819274724,
+      "energy_err_frac": 0.1043922370597967,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 0.0
+     },
+     "TripB12": {
+      "torque_rel": 0.486104528668562,
+      "floor_rmse_frac": 0.08001393977396909,
+      "soc_abs_error": 0.01857089605495532,
+      "energy_err_frac": 0.08441045512783164,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB14": {
+      "torque_rel": 0.35062806987463324,
+      "floor_rmse_frac": 0.06464886258828555,
+      "soc_abs_error": 0.017568352339490334,
+      "energy_err_frac": 0.031847206347515235,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB29": {
+      "torque_rel": 0.16080185041532527,
+      "floor_rmse_frac": 0.0599032859172214,
+      "soc_abs_error": 0.001389979221202181,
+      "energy_err_frac": 0.006203399763994406,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB32": {
+      "torque_rel": 0.274017241247777,
+      "floor_rmse_frac": 0.058297539449295145,
+      "soc_abs_error": 0.0018561204928723707,
+      "energy_err_frac": 0.01423700368259121,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     },
+     "TripB35": {
+      "torque_rel": 0.254514265543117,
+      "floor_rmse_frac": 0.07043349829075468,
+      "soc_abs_error": 0.0012820395183971156,
+      "energy_err_frac": 0.008874112582872769,
+      "passes_A": 1.0,
+      "passes_B": 1.0,
+      "passes_C": 1.0
+     }
+    },
+    "caught": false,
+    "lost_passes": {
+     "A": 0,
+     "B": 0,
+     "C": 0
+    }
+   },
+   "REP": {
+    "identical": true,
+    "caught": false,
+    "rule_us06": {
+     "eq_wh": 2454.666907321579,
+     "eq_wh_per_km": 190.46729466350823,
+     "wh": 2454.666907321579,
+     "km": 12.887603153382061,
+     "rmse": 0.0013269437291760682,
+     "shed_wh": 0.0
+    }
+   },
+   "I": {
+    "per_scenario": {
+     "rule, US06": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "20 kW ceiling, 30% shed, US06": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, UDDS from 0.94 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 at 0.25 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 on a 2% climb": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, US06 on a 6% climb": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "full regen, 30% shed, UDDS down 8% from 0.935 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 52048,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "blend 0, US06": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "full ceiling, launch and stop at 4 m/s2, 0.12 SOC": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     },
+     "rule, launch and stop at 4 m/s2": {
+      "I1 traction <= delivered - aux": 0,
+      "I8 regeneration within its ceiling": 0,
+      "I2 recovered <= braking": 0,
+      "I3 billed = V*I": 0,
+      "I4 limits (I, SOC, torque, power)": 0,
+      "I5 SOC follows charge": 0,
+      "I6 dynamics oracle": 0,
+      "I7 energy and shed accounts": 0
+     }
+    },
+    "violations": {
+     "I1 traction <= delivered - aux": 0,
+     "I8 regeneration within its ceiling": 0,
+     "I2 recovered <= braking": 0,
+     "I3 billed = V*I": 0,
+     "I4 limits (I, SOC, torque, power)": 52048,
+     "I5 SOC follows charge": 0,
+     "I6 dynamics oracle": 0,
+     "I7 energy and shed accounts": 0
+    },
+    "caught": true,
+    "fired": [
+     "I4 limits (I, SOC, torque, power)"
+    ]
+   },
+   "II": {
+    "rows": {
+     "ceiling 250 kW": {
+      "eq_wh": 2453.6242825537465,
+      "eq_wh_per_km": 190.38639329221184,
+      "wh": 2453.6242825537465,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "ceiling 80 kW": {
+      "eq_wh": 2452.7537061433213,
+      "eq_wh_per_km": 190.3188502182412,
+      "wh": 2452.7537061433213,
+      "km": 12.887602585506981,
+      "rmse": 0.010584327953366914,
+      "shed_wh": 0.0
+     },
+     "ceiling 60 kW": {
+      "eq_wh": 2452.4378129006827,
+      "eq_wh_per_km": 190.31146530047556,
+      "wh": 2452.4378129006827,
+      "km": 12.886442805895177,
+      "rmse": 0.06867975702284139,
+      "shed_wh": 0.0
+     },
+     "ceiling 40 kW": {
+      "eq_wh": 2432.3739756941354,
+      "eq_wh_per_km": 189.80161591688613,
+      "wh": 2432.3739756941354,
+      "km": 12.815349142018205,
+      "rmse": 0.5157321686685026,
+      "shed_wh": 0.0
+     },
+     "ceiling 20 kW": {
+      "eq_wh": 2138.9535054630724,
+      "eq_wh_per_km": 180.5746501841383,
+      "wh": 2138.9535054630724,
+      "km": 11.845259028783422,
+      "rmse": 2.922403009293453,
+      "shed_wh": 0.0
+     },
+     "ceiling 5 kW": {
+      "eq_wh": 695.4331784790559,
+      "eq_wh_per_km": 156.16454765466872,
+      "wh": 695.4331784790559,
+      "km": 4.453207779379529,
+      "rmse": 16.146393314662514,
+      "shed_wh": 0.0
+     },
+     "blend 0.0": {
+      "eq_wh": 3004.5984243133557,
+      "eq_wh_per_km": 233.1386518155524,
+      "wh": 3004.5984243133557,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "blend 0.5": {
+      "eq_wh": 2729.1113534328183,
+      "eq_wh_per_km": 211.76252255382525,
+      "wh": 2729.1113534328183,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 0.0
+     },
+     "shed 0.15": {
+      "eq_wh": 2453.624282553791,
+      "eq_wh_per_km": 190.3863932922153,
+      "wh": 2411.4016087820123,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 42.222673771778545
+     },
+     "shed 0.3": {
+      "eq_wh": 2453.6242825538397,
+      "eq_wh_per_km": 190.38639329221905,
+      "wh": 2369.1789350102827,
+      "km": 12.887603153382061,
+      "rmse": 0.0013269437291760682,
+      "shed_wh": 84.44534754355709
+     }
+    },
+    "flags": [],
+    "caught": false
+   },
+   "III": {
+    "identical": true,
+    "caught": false
+   },
+   "REG": {
+    "values": {
+     "wltc3b": 175.99300488304263,
+     "udds": 167.92780488959977,
+     "hwfet": 153.90155013996434,
+     "us06": 190.46729466350823
+    },
+    "dev_pct": {
+     "wltc3b": 0.0,
+     "udds": 0.0,
+     "hwfet": 0.0,
+     "us06": 0.0
+    },
+    "caught": false
+   },
+   "UT": {
+    "returncode": 1,
+    "summary": "3 failed, 125 passed in 20.99s",
+    "failed": [
+     "tests/plant/test_battery.py::test_charging_is_blocked_at_full_and_discharge_at_empty",
+     "tests/plant/test_regen.py::test_no_regen_when_the_battery_is_full",
+     "tests/plant/test_regen_boundary.py::test_a_full_pack_takes_no_charge_and_still_serves_the_auxiliary_load"
+    ],
+    "caught": true
+   },
+   "UTPRE": {
+    "returncode": 1,
+    "summary": "2 failed, 110 passed in 18.31s",
+    "failed": [
+     "test_battery.py::test_charging_is_blocked_at_full_and_discharge_at_empty",
+     "test_regen.py::test_no_regen_when_the_battery_is_full"
+    ],
+    "caught": true
+   },
+   "effect": {
+    "rule_us06_eq_wh_per_km": 190.46729466350823,
+    "ceiling5_eq_wh_per_km": 156.16454765466872,
+    "ceiling5_km": 4.453207779379529,
+    "shed30_eq_wh_per_km": 190.38639329221905
+   },
+   "wall_s": 319.16118717193604
+  }
+ }
+}

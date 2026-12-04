@@ -387,6 +387,9 @@ static void infer_task(void *arg)
            keeps this a deadline miss rather than a task that never returns. */
         if (fault_window((uint32_t) t0, FAULT_INFER_AT_S)) iters = 1300000;
 #endif
+#if !INFER_DUMMY_LOAD && FAULT_INJECT != 1
+        iters = 0;
+#endif
         for (int i = 0; i < iters; i++) acc += i & 0x7F;
 
         uint32_t dur = (uint32_t) esp_timer_get_time() - t0;

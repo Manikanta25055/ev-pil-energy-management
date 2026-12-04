@@ -1,0 +1,24 @@
+base seed 10: 17.6 min  wltc3b=+2.59% udds=+1.72% hwfet=+0.79% us06=+8.50%
+base seed 11: 17.6 min  wltc3b=+2.50% udds=+2.01% hwfet=+1.02% us06=+4.83%
+base seed 13: 17.6 min  wltc3b=+1.57% udds=+1.76% hwfet=+0.50% us06=+1.36%
+base seed 12: 17.8 min  wltc3b=+3.87% udds=+2.82% hwfet=+2.65% us06=+8.78%
+base seed 14: 25.5 min  wltc3b=+2.86% udds=+2.50% hwfet=+1.94% us06=+5.70%
+lr1e-4 seed 10: 21.7 min  wltc3b=+2.68% udds=+1.73% hwfet=+1.53% us06=+4.77%
+long seed 10: 68.8 min  wltc3b=+1.17% udds=+0.92% hwfet=+0.98% us06=+0.62%
+long seed 11: 69.6 min  wltc3b=+2.40% udds=+1.09% hwfet=+2.28% us06=+9.34%
+long seed 12: 69.5 min  wltc3b=+1.65% udds=+1.81% hwfet=+1.45% us06=+3.55%
+lr1e-4 seed 11: 22.3 min  wltc3b=+0.38% udds=+0.63% hwfet=+0.08% us06=+0.41%
+lr1e-4 seed 12: 24.4 min  wltc3b=+3.25% udds=+4.37% hwfet=+0.72% us06=+1.15%
+gamma0.9 seed 10: 24.3 min  wltc3b=+0.38% udds=+0.30% hwfet=+0.40% us06=+0.04%
+gamma0.9 seed 11: 24.4 min  wltc3b=+0.05% udds=-0.02% hwfet=+0.02% us06=+0.00%
+gamma0.9 seed 12: 25.0 min  wltc3b=+0.31% udds=+0.20% hwfet=+0.15% us06=-0.61%
+ent0.01 seed 10: 20.1 min  wltc3b=+3.68% udds=+3.99% hwfet=+0.74% us06=+4.88%
+ent0.01 seed 11: 19.7 min  wltc3b=+4.39% udds=+5.32% hwfet=+1.70% us06=+4.92%
+ent0.01 seed 12: 19.6 min  wltc3b=+1.38% udds=+1.02% hwfet=+0.46% us06=+2.99%
+wide seed 10: 25.6 min  wltc3b=+5.47% udds=+6.01% hwfet=+2.36% us06=+11.56%
+comfort2 seed 10: 22.9 min  wltc3b=+1.48% udds=+1.47% hwfet=+1.44% us06=+4.47%
+wide seed 12: 37.3 min  wltc3b=+6.93% udds=+7.39% hwfet=+3.68% us06=+7.94%
+wide seed 11: 38.0 min  wltc3b=+3.18% udds=+3.87% hwfet=+2.24% us06=+15.73%
+comfort2 seed 11: 28.4 min  wltc3b=+0.63% udds=+0.70% hwfet=+0.13% us06=+0.25%
+comfort2 seed 12: 22.7 min  wltc3b=+1.33% udds=+0.93% hwfet=+0.88% us06=+2.38%
+SWEEP COMPLETE

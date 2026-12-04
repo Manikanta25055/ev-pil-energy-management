@@ -1,0 +1,35 @@
+{
+ "fault": "F12",
+ "steps": 100000,
+ "seed": 10,
+ "wall_s": 370.87262177467346,
+ "evals": {
+  "hwfet": {
+   "rule_eq_wh_per_km": 148.62633306578658,
+   "learned_eq_wh_per_km": 148.94901754016894,
+   "gap_pct": 0.21711123979592917,
+   "rule_rmse": 12.177971574881035,
+   "learned_rmse": 12.156043791128415,
+   "learned_km": 11.07089808485861,
+   "rule_km": 11.053343306442589,
+   "learned_shed_wh": 52.193445965975606,
+   "anomaly": false,
+   "anomaly_two_sided": false
+  },
+  "us06": {
+   "rule_eq_wh_per_km": 172.58383491378666,
+   "learned_eq_wh_per_km": 175.9985274504374,
+   "gap_pct": 1.9785703211175745,
+   "rule_rmse": 10.206515691476515,
+   "learned_rmse": 10.56516257783865,
+   "learned_km": 9.299001190286209,
+   "rule_km": 9.45982263744843,
+   "learned_shed_wh": 43.48226084176203,
+   "anomaly": false,
+   "anomaly_two_sided": false
+  }
+ },
+ "caught": false,
+ "caught_two_sided": false,
+ "provenance": "host-simulated; SAC trained on the faulty model"
+}

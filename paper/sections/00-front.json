@@ -1,9 +1,9 @@
 {
  "title": "An 8% Learned Energy Saving That Was a Plant-Model Artefact: Processor-in-the-Loop Evaluation of Rule-Based and Learned Electric-Vehicle Energy Management on a Microcontroller",
- "running_head": "M. Gonugondla et al.: An 8% Learned Energy Saving That Was a Plant-Model Artefact",
+ "running_head": "G.V. Manikanta et al.: An 8% Learned Energy Saving That Was a Plant-Model Artefact",
  "authors": [
   {
-   "name": "Manikanta Gonugondla",
+   "name": "Gonugondla Veera Manikanta",
    "mark": "1",
    "membership": ""
   },
@@ -14,22 +14,34 @@
   }
  ],
  "affiliations": [
-  "1[Affiliation to be confirmed by the authors before submission]"
+  "1Manipal Institute of Technology, Manipal Academy of Higher Education, Manipal, India"
  ],
  "notes": [
   "Corresponding author: Swathi Tangi"
  ],
- "abstract": "A learned electric-vehicle energy manager is trained and scored against a simulated vehicle, so a physical inconsistency in that model can be read as a gain. This paper reports one such case and the audit that exposed it. A rule-based energy manager and a Soft Actor-Critic (SAC) policy ran as a 10 Hz supervisory task on an ESP32-S3 microcontroller, above a 100 Hz speed loop, in a processor-in-the-loop (PIL) arrangement against a longitudinal vehicle model identified from logged winter trips. In a first campaign the policy appeared to cut model-computed energy by 8.28%, using less in 14 of 16 settings, and a repeat reproduced it. The model capped billed battery power at the policy's ceiling but computed acceleration from the uncapped torque. Repetition and trip replay could not see this. It surfaced when the policy finished 7% below a feasible dynamic-programming reference, and a controller-free sweep then drove US06 on 8.05 Wh/km at a 5 kW ceiling. After correction and retraining, the evaluated SAC design used more energy than the rules in all 12 distinct conditions, each averaged over three paired noise draws (median +0.50%, exact Wilcoxon p = 0.0005), and tracked speed worse. The 8.28% result is withdrawn. The checks are set out as a reusable physical-consistency audit, with tested and untested parts kept apart. Filtering the speed reading recovered the energy lost at ten times the sensor-noise floor. Absolute Wh/km figures belong to this model, whose median trip-energy error on a second vehicle is 13% to 17%.",
- "index_terms": "Electric vehicles, energy management, fault detection, Kalman filters, microcontrollers, processor-in-the-loop, reinforcement learning, time series forecasting.",
+ "abstract": "A learned electric-vehicle energy manager is trained and scored against a simulated vehicle, so a physical inconsistency in that model can be read as a gain. This paper reports one such case, the audit that exposed it and a test of that audit. A rule-based energy manager and a Soft Actor-Critic (SAC) policy ran as a 10 Hz supervisory task on an ESP32-S3 microcontroller, above a 100 Hz speed loop, in a processor-in-the-loop (PIL) arrangement against a vehicle model identified from logged trips. In a first campaign the policy appeared to cut model-computed energy by 8.28%, and a repeat reproduced it. The model capped billed battery power at the policy's ceiling but computed acceleration from the uncapped torque. It surfaced when the policy finished 7% below a feasible dynamic-programming reference, and a controller-free sweep drove US06 on 8.05 Wh/km at a 5 kW ceiling. After correction and retraining, SAC used more energy than the rules in all 12 distinct conditions over three paired noise draws (median +0.50%, exact Wilcoxon p = 0.0005), and a sweep of 23 retrained policies over seeds and hyperparameters narrowed the gap without reversing it. The 8.28% result is withdrawn. The checks form a four-part physical-consistency audit. With 17 faults planted one at a time, its conservation tests and controller-free sweeps caught all 17, while the safeguards in place before the original fault missed 4. Filtering the speed reading recovered the energy lost at ten times the sensor-noise floor. Wh/km figures belong to this model.",
+ "index_terms": "Electric vehicles, energy management, fault detection, fault injection, Kalman filters, microcontrollers, processor-in-the-loop, reinforcement learning, time series forecasting.",
  "back": [
   [
    "DATA AND CODE AVAILABILITY",
    "The vehicle-model code, firmware sources, run records and analysis scripts are in the public repository https://github.com/Manikanta25055/ev-pil-energy-management. The file docs/reproducibility-manifest.md in that repository names the commit, the firmware image checksums, the deployed policy, the data splits and one command for each headline table. The BMW i3 trips and the Vehicle Energy Dataset are published datasets, cited in Section @sec:plant."
   ],
   [
-   "USE OF AI TOOLS",
-   "Anthropic's Claude, a large language model, was used to write and debug analysis scripts and firmware build scripts, to draft and edit the text of every section, and to audit reported numbers against the run records. The authors specified the experiments, checked each result against the records and take responsibility for the content."
+   "ACKNOWLEDGMENT",
+   "In line with the IEEE Access policy on AI-generated content, the authors disclose that Anthropic's Claude, a large language model [@anthropic2026claude], was used at the following levels. It drafted and edited the text of every section, from the authors' experiment records and outlines; it wrote and debugged the analysis scripts, the fault-injection and retraining scripts and the firmware build scripts; it generated every figure from the run records; and it audited the reported numbers against those records. The authors specified the experiments, ran the hardware, checked each result and every reference against its source, and take full responsibility for the content."
   ]
  ],
- "bios": []
+ "bios": [
+  {
+   "name": "Gonugondla Veera Manikanta",
+   "photo": "paper/figures/Author1.pdf",
+   "text_tex": "is pursuing the B.Tech. degree in electrical and electronics engineering at the Manipal Institute of Technology, Manipal Academy of Higher Education, Manipal, India, and is concurrently pursuing the B.S. degree in electronic systems at the Indian Institute of Technology (IIT) Madras through its online B.S. programme. His research interests are in artificial intelligence, machine learning, and embedded systems, in particular privacy-preserving edge-AI platforms, neural-processing-unit deployment of vision models, and real-time single-board-computer systems. He has worked on FPGA-based digital design, RISC-V processor implementations, Raspberry Pi and ESP32-class embedded builds, and the integration of deep-learning inference with hardware-accelerated pipelines. His broader interests include practical, self-hosted alternatives to cloud-dependent consumer electronics, with an emphasis on measurable system-level behaviour under concurrent load."
+  },
+  {
+   "name": "Swathi Tangi",
+   "photo": "paper/figures/Author2.pdf",
+   "text_tex": "obtained her B.Tech. in electrical and electronics engineering, followed by her M.Tech. and Ph.D. from the National Institute of Technology Karnataka, Surathkal, India. She is currently serving as a faculty member in the School of Electrical Engineering at Manipal Institute of Technology, Manipal Academy of Higher Education, Manipal. She has guided several student projects and has also mentored multiple global internship projects under IAESTE and AIESEC. Additionally, she serves as a Doctoral Advisory Committee member for Ph.D. research scholars. Her research interests include smart grids, distributed generation, electric vehicles, power systems, power system protection, embedded systems, and cybersecurity."
+  }
+ ],
+ "corresp_email": "swathi.tangi@manipal.edu"
 }
