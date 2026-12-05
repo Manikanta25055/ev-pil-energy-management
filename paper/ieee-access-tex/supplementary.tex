@@ -3,7 +3,7 @@
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{mathptmx}
 \usepackage{amsmath,amssymb}
-\usepackage{graphicx,textcomp,tabularx,url,flafter}
+\usepackage{graphicx,textcomp,tabularx,url,flafter,placeins}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue}
 \renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -39,7 +39,7 @@ Three safeguards were fixed before any model was fitted. Battery power is voltag
 
 The ladder runs, in order of cost, from persistence to linear regression, gradient-boosted trees (XGBoost)~\cite{chen2016}, a one-layer long short-term memory network (LSTM)~\cite{hochreiter1997} and a two-layer Transformer encoder~\cite{vaswani2017}. Table~\ref{tab:forecast-ladder} gives the result. Each neural model is scored at its best validation epoch, so its error is slightly optimistic. In Table~\ref{tab:forecast-ladder} the error is host-simulated on validation and test trips, and latency is target-measured where stated and otherwise estimated from operation counts.
 
-\begin{table*}[!t]
+\begin{table*}[!htbp]
 \centering
 \caption{Forecast error at 3 s and cost on the ESP32-S3 for each model.}
 \label{tab:forecast-ladder}
@@ -105,7 +105,7 @@ The process allowances $q = 0.002$ m/s and $q_{d} = 0.02$ m/s\textsuperscript{2}
 
 Two firmware images differing only in this input ran on the target, on three cycles at the noise floor, a second US06 noise seed, and US06 at three and ten times the floor. The baseline acts on the raw reading. Table~\ref{tab:estimation-noise} gives the result. Table~\ref{tab:estimation-noise} is PIL-evaluated, with one run per cell.
 
-\begin{table}[!t]
+\begin{table}[!htbp]
 \centering
 \caption{Energy and peak battery current for the baseline loop and the two-state estimator.}
 \label{tab:estimation-noise}
@@ -130,7 +130,7 @@ The headline loss is taken against the second US06 floor run. Against it the bas
 
 The estimator was then set against a cheaper filter. A first-order low-pass filter on the reading, with its smoothing constant of 0.1 chosen on the training cycles at ten times the floor, ran beside the baseline and the estimator in two further noise blocks, at the floor and at ten times it (PIL-evaluated). Table~\ref{tab:estimation-lowpass} gives all three arms. The blocks use floor seeds 100 and 200 and ten-times seeds 102 and 202; the loss is the ten-times energy minus the arm's own floor, under the rule-based manager.
 
-\begin{table}[!t]
+\begin{table}[!htbp]
 \centering
 \caption{Baseline loop, low-pass filter and Kalman estimator on US06 in two noise blocks.}
 \label{tab:estimation-lowpass}
@@ -157,7 +157,7 @@ Two further questions were put to the host, on US06 under the rule-based manager
 
 The second question is whether a better-tuned low-pass filter closes the gap to the estimator. No smoothing constant does both jobs. A heavy filter (0.05 to 0.1) held the loss to 0.20 to 0.32 Wh/km but raised the floor energy by 0.20\% to 0.59\% and the floor tracking error 30 to 65 times; a light one (0.3 to 0.5) kept the floor but lost 1.26 to 2.75 Wh/km. The Kalman estimator lost 0.10 Wh/km, and 0.03 Wh/km with the lower proportional gain, from floor energies within 0.01 Wh/km of the lowest in the table. Table~\ref{tab:estimation-tuning} gives every arm.
 
-\begin{table}[!t]
+\begin{table}[!htbp]
 \centering
 \caption{Speed-loop tuning variants and low-pass constants against the Kalman estimator on US06.}
 \label{tab:estimation-tuning}
@@ -202,7 +202,7 @@ Replayed with settings unchanged on the 70 logged trips at their native 10 Hz, 3
 
 On the target the host injected the faults and simulated the accelerometer, and the detector ran in C, matched to the Python version on 4,000 samples. Table~\ref{tab:estimation-faults} gives the result for US06 (PIL-evaluated). Table~\ref{tab:estimation-faults} covers the bias-aware detector with 24 runs per type over three noise draws.
 
-\begin{table}[!t]
+\begin{table}[!htbp]
 \centering
 \caption{Injected faults caught within 0.5 s on the target, by fault type.}
 \label{tab:estimation-faults}
@@ -234,7 +234,7 @@ This section holds tables and detail that support the main paper but are not nee
 
 Table~\ref{tab:platform-ledger} counts every energy-comparison run on the target and the reason any run left the analysed set; the run-level list, with source file and seed, is in the repository (Data and Code Availability). Analysed runs include two offset-100 retakes that exceeded 16 dropped frames again and stand, since the rule allows one retake. The earlier campaigns predate the frame rule. One sweep-pick run was cut off by a host restart and taken again; it is the only run in the Other column.
 
-\begin{table}[!t]
+\begin{table}[!htbp]
 \centering
 \caption{Energy-comparison runs on the target and the reason any run left the analysed set.}
 \label{tab:platform-ledger}
@@ -274,7 +274,7 @@ In the first corrected campaign seed 0, 1 or 2 is paired with the three levels o
 
 Table~\ref{tab:supp-gates} lists the criteria fixed in advance for the speed estimator and the fault detectors of Section IV-G2 of the main paper, in the format of Table 4 of the main paper; H, P and T mark host-simulated, PIL-evaluated and target-measured outcomes.
 
-\begin{table}[!t]
+\begin{table}[!htbp]
 \centering
 \caption{Criteria fixed in advance for the supporting results, with date, data seen and outcome.}
 \label{tab:supp-gates}
@@ -300,7 +300,7 @@ A date before the experiment does not mean that no related data existed. The Dat
 
 Table~\ref{tab:platform-revisions} records each rule or revision made after results were seen, and the opening of the sealed test trips. The origin of the 16-frame threshold is not recorded; it equals the largest count among the five G3 repeats, but the record does not say it came from them.
 
-\begin{table*}[!t]
+\begin{table*}[!htbp]
 \centering
 \caption{Rules and revisions made after results were seen.}
 \label{tab:platform-revisions}
@@ -328,7 +328,7 @@ Third review round & 12-05 & Review: battery energy undefined; a seed that may r
 
 Table~\ref{tab:plant-params} lists the main parameters of the i3 model and the origin of each value.
 
-\begin{table}[!t]
+\begin{table}[!htbp]
 \centering
 \caption{Main parameters of the i3 model and the origin of each value.}
 \label{tab:plant-params}
@@ -362,7 +362,7 @@ The drag coefficient is the other half of the rolling-coefficient problem. The f
 
 Table~\ref{tab:plant-validity} collects the evidence on the vehicle model and what each item means for the figures in the main paper.
 
-\begin{table}[!t]
+\begin{table}[!htbp]
 \centering
 \caption{Validity of the vehicle model and its consequence for the reported figures.}
 \label{tab:plant-validity}
@@ -424,7 +424,7 @@ The bound. Adding Property 3 to Property 2 step by step gives a comparable energ
 
 Table~\ref{tab:plant-checks} gives, for each check of the physical-consistency audit, the actuator path it exercised, what it showed and what it leaves untested. Faulty means the pre-fix model loaded from the version history; every entry is host-simulated.
 
-\begin{table*}[!t]
+\begin{table*}[!htbp]
 \centering
 \caption{The physical-consistency audit: purpose, path exercised, result and coverage of each check.}
 \label{tab:plant-checks}
@@ -459,7 +459,7 @@ Group (i) found three limits that are computed but not enforced. The model flags
 
 Group (ii) shows what the clamp is worth. Table~\ref{tab:plant-learningems} compares a constant engine command of zero, with no controller in the loop, with the SAC actor the benchmark publishes for each cycle. The all-electric command emptied the pack and drove the rest of each cycle with SOC pinned at zero, drawing up to 1.40 kWh that was never billed, and on the benchmark's own score it beat the published policy on every cycle. This is the fault family of Section IV-A of the main paper: a limit that stops the bill but not the motion.
 
-\begin{table}[!t]
+\begin{table}[!htbp]
 \centering
 \caption{Controller-free all-electric command against the published SAC actor in the LearningEMS hybrid model.}
 \label{tab:plant-learningems}
@@ -483,7 +483,7 @@ The published policies do not use the clamp. Their training reward penalises SOC
 
 In Table~\ref{tab:ems-hyper}, library values are defaults of the Stable-Baselines3 SAC class and the others are set in the training script.
 
-\begin{table}[!t]
+\begin{table}[!htbp]
 \centering
 \caption{Settings of the learned policy and the rule-based manager.}
 \label{tab:ems-hyper}
@@ -522,9 +522,9 @@ The retake rule and the delay exclusion were both set after results were seen, a
 
 The retraining sweep of Section IV-E of the main paper is shown in Fig.~\ref{fig:sac-sweep}; each point is one seed, and a positive value means the learned policy used more energy (host-simulated, corrected model).
 
-\begin{figure}[!t]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig-sac-sweep.pdf}
+\includegraphics[width=0.6\columnwidth]{figures/fig-sac-sweep.pdf}
 \caption{Learned minus rule-based energy for 23 retrained policies on four cycles.}
 \label{fig:sac-sweep}
 \end{figure}
@@ -538,6 +538,7 @@ When the host link drops, the firmware falls back to the rule-based action insid
 
 Headroom appears once the vehicle may choose its own speed. In a host-simulated study with the driver removed, each standard cycle became a route that kept its distance, stops, speed limits and arrival time within 1\%. A DP planner~\cite{bellman1957} with a price on time, run in 10 m steps over the whole route and driven through the full model with the rule-based manager, saved 10.4\% against the US06 cycle as driven and 1.2\% against HWFET. Held within a corridor of 25 m around the recorded drive, as a surrogate for traffic, the US06 saving fell to 5.1\%; at 100 m it was 9.7\%. A 300 m receding horizon kept most of the saving (9.5\%), and a student network trained on the planner's solutions kept almost none (0.03\%). These are planning-model results on an empty road with one run per route, nothing ran on the target, and the planner solves its own energy model, so the figures are a reference for where a learned method could be tested, not a claim about one.
 
+\FloatBarrier
 \begin{thebibliography}{00}
 \bibitem{chen2016} T. Chen and C. Guestrin, ``XGBoost: A scalable tree boosting system,'' in \emph{Proc. 22nd ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining}, pp.~785--794, Aug. 2016, doi: 10.1145/2939672.2939785.
 

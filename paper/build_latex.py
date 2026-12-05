@@ -621,11 +621,18 @@ def build_supp(front, sblocks, refs, main_nums, supp_nums):
                      if k not in supp_nums})
     used = []
     text = body(sblocks, used)
+    # The supplement is single-column with few floats: let each float sit
+    # where it is mentioned, and never let one drift past the references.
+    text = text.replace("}[!t]", "}[!htbp]")
+    # Column-width figures were drawn 3.5 in wide; at the single column's full
+    # width they are scaled up 1.8 times. Keep them near drawn size (text stays
+    # at or above 8 pt) so they fit beside their paragraph.
+    text = text.replace(r"[width=\columnwidth]{figures/", r"[width=0.6\columnwidth]{figures/")
     order = cite_order(sblocks, [])
     missing = [k for k in order if k not in refs]
     if missing:
         raise SystemExit(f"supplement: missing reference entries: {missing}")
-    bib = [r"\begin{thebibliography}{00}"]
+    bib = [r"\FloatBarrier", r"\begin{thebibliography}{00}"]
     for k in order:
         bib.append(bibitem(refs[k]) + "\n")
     bib.append(r"\end{thebibliography}")
@@ -635,7 +642,7 @@ def build_supp(front, sblocks, refs, main_nums, supp_nums):
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{mathptmx}
 \usepackage{amsmath,amssymb}
-\usepackage{graphicx,textcomp,tabularx,url,flafter}
+\usepackage{graphicx,textcomp,tabularx,url,flafter,placeins}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue}
 \renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
