@@ -49,18 +49,26 @@ Algorithm: alg:rules | Rule-based energy manager, called every 100 ms.
 > $d \leftarrow 0.30\,[1 - \tau(s; 0.15, 0.07)]$
 > **return** $(b, P_{lim}, d)$
 
-The learned policy is trained with Soft Actor-Critic (SAC) [@haarnoja2018] (Algorithm @alg:sac). It observes eight scaled quantities: SOC, speed, acceleration, battery temperature, road grade, tracking error, and the mean and maximum of the next 3 s of reference-implied traction power. It outputs the same three numbers as the rules, mapped affinely from $[-1, 1]$ to the physical ranges. The reward is the negative sum of battery energy, shed auxiliary energy at the price it saves, a tracking-error term and penalties for excess current and low SOC. The actor is a network of shape 8-64-64-3 with 4,931 parameters, and at test time it acts with its mean action, so no exploration noise enters an evaluation. Table @tab:ems-hyper lists every setting. A variant without the two look-ahead channels tests whether they matter.
+The learned policy is trained with Soft Actor-Critic (SAC) [@haarnoja2018] (Algorithm @alg:sac). It observes eight scaled quantities: SOC, speed, acceleration, battery temperature, road grade, tracking error, and the mean and maximum of the next 3 s of reference-implied traction power. It outputs the same three numbers as the rules, mapped affinely from $[-1, 1]$ to the physical ranges. The reward at step $k$ is
+
+$$ r_{k} = -\left( E_{b,k} + E_{a,k} + 5\,e_{v,k}^{2} + P_{pen,k} \right) $$ {#eq:reward}
+
+where $E_{b,k}$ is the battery energy of the step, $E_{a,k}$ the shed auxiliary energy at the price it saves, $e_{v,k}$ the tracking error and $P_{pen,k}$ the penalties for excess current and low SOC. The actor is a network of shape 8-64-64-3 with 4,931 parameters, and at test time it acts with its mean action, so no exploration noise enters an evaluation. Table @tab:ems-hyper lists every setting. A variant without the two look-ahead channels tests whether they matter.
 
 Algorithm: alg:sac | Training, selection and deployment of the learned policy.
 > **Input:** training cycles WLTC class 3b and UDDS; validation cycle HWFET; seeds $k = 1, \dots, 5$
 > **for** each seed $k$ **do**
->> train SAC on the host model for 200,000 steps in 30 s episodes, with reward $r = -(E_{b} + E_{a} + 5\,e_{v}^{2} + \text{penalties})$
+>> train SAC on the host model for 200,000 steps in 30 s episodes, with the reward of (@eq:reward)
 >> score the actor's mean action on HWFET on the comparable scale
 > select the seed with the lowest HWFET energy; US06 is never used for selection
 > export the weights to a C header; check firmware outputs against the host network
 > build one firmware image per controller; a policy-step counter confirms which one runs
 
-Both controllers are ranked on a comparable energy scale: battery energy plus shed cabin heat charged back at exactly the energy it saved, in Wh/km. A policy that switches the heater off therefore cannot look efficient.
+Both controllers are ranked on a comparable energy scale, in Wh/km over the distance $D$ driven:
+
+$$ E = \frac{E_{b} + E_{shed}}{D} $$ {#eq:comparable}
+
+where $E_{b}$ is the battery energy and $E_{shed}$ the cabin heat that was shed, charged back at exactly the energy it saved. A policy that switches the heater off therefore cannot look efficient.
 
 ## Processor-in-the-Loop Platform {#sec:platform}
 
@@ -89,7 +97,11 @@ Table: tab:platform-terms | Terms used for the experiments. | width=col
 | Retake | A run repeated because the first attempt exceeded 16 dropped frames |
 | Comparable scale | Battery energy plus shed cabin heat charged back at the energy it saved, in Wh/km |
 
-Each setting runs once per arm, 36 runs per campaign. Five settings reach the same nominal US06 condition through different factors, so the settings hold fewer distinct conditions than cells. A setting in which neither controller follows the cycle, with a tracking error of 1 m/s or more, leaves the valid set. Each condition is then repeated with noise seeds offset by 100 and 200, so that it has three independent paired draws. The statistical unit is the condition: for each draw the paired difference is $100(E_{learned}/E_{rules} - 1)$ on the comparable scale, the three draws are averaged, and an exact two-sided Wilcoxon signed-rank test runs over the condition means, with a bootstrap 95% interval for the median. An exact Wilcoxon version of the two one-sided tests (TOST) procedure [@schuirmann1987] asks the converse question, whether the arms are equivalent within ±0.5% or ±1%. A run with more than 16 dropped frames is taken once more.
+Each setting runs once per arm, 36 runs per campaign. Five settings reach the same nominal US06 condition through different factors, so the settings hold fewer distinct conditions than cells. A setting in which neither controller follows the cycle, with a tracking error of 1 m/s or more, leaves the valid set. Each condition is then repeated with noise seeds offset by 100 and 200, so that it has three independent paired draws. The statistical unit is the condition. For each draw $j$ of condition $c$ the paired difference on the comparable scale is
+
+$$ \Delta_{c,j} = 100 \left( \frac{E_{learned,c,j}}{E_{rules,c,j}} - 1 \right) \% $$ {#eq:paired}
+
+The three draws are averaged, and an exact two-sided Wilcoxon signed-rank test runs over the condition means, with a bootstrap 95% interval for the median. An exact Wilcoxon version of the two one-sided tests (TOST) procedure [@schuirmann1987] asks the converse question, whether the arms are equivalent within ±0.5% or ±1%. A run with more than 16 dropped frames is taken once more.
 
 Criteria were written down before the experiments they govern, and a result that misses one is reported as a miss. The five gate criteria were committed on 2026-08-30, before the first gate measurement; for each criterion the repository history also records whether related data had been seen when it was written. The comparison of the two energy managers had no outcome criterion, only the requirement that every run be recorded, so it is descriptive; the later three-draw test was fixed before its runs, with the learned arm called higher if $p < 0.05$.
 
@@ -101,7 +113,11 @@ A feasible policy bounds the least attainable energy from above only, so it cann
 
 The class is every energy-management policy whose discharge ceiling never binds. Three properties of the model, each checked in code, define what such a policy can change. First, acceleration depends on torque and grade only, the friction brakes take whatever braking the machine does not, and a ceiling that does not bind leaves torque untouched, so every policy in the class produces the same torque and speed sequence. Second, battery current is solved exactly for the requested terminal power, so billed power equals machine power plus auxiliary power wherever no current or SOC clamp binds, and shed heat is charged back exactly, so shedding cancels on the comparable scale. Third, the energy recovered at each step is at most the smallest of the braking electrical power, the 50 kW regeneration ceiling and the charge-current limit times the highest open-circuit voltage.
 
-Proposition. For a fixed cycle, starting SOC and ambient temperature, every policy in the class uses at least $E_{lb} = \sum_{k} [ P^{+}_{e,k} + P_{a,k} + \max(P^{-}_{e,k}, -\bar{P}_{r}) ] \Delta t$ on the comparable scale, where $P^{+}_{e,k}$ and $P^{-}_{e,k}$ are the motoring and braking electrical power of the common trajectory, $P_{a,k}$ is the full auxiliary load and $\bar{P}_{r}$ is the regeneration bound above. The constant policy that recovers as much braking energy as the pack accepts belongs to the class, so if it attains $E_{lb}$ it is optimal in the class.
+Proposition. For a fixed cycle, starting SOC and ambient temperature, every policy in the class uses at least
+
+$$ E_{lb} = \sum_{k} \left[ P^{+}_{e,k} + P_{a,k} + \max\left(P^{-}_{e,k}, -\bar{P}_{r}\right) \right] \Delta t $$ {#eq:bound}
+
+on the comparable scale, where $P^{+}_{e,k}$ and $P^{-}_{e,k}$ are the motoring and braking electrical power of the common trajectory, $P_{a,k}$ is the full auxiliary load and $\bar{P}_{r}$ is the regeneration bound above. The constant policy that recovers as much braking energy as the pack accepts belongs to the class, so if it attains $E_{lb}$ it is optimal in the class.
 
 The bound is evaluated at a starting SOC of 0.80 and 12 °C without sensor noise on WLTC class 3b, UDDS, HWFET and US06. A dynamic-programming (DP) reference [@bellman1957] gives a second, feasible policy. It solves a narrower problem, with SOC as its only state, the slow branch of the battery model taken from a nominal forward run and the ceiling held at the motor maximum. A policy outside the class lowers its ceiling until it binds; a controller-free sweep of constant ceilings prices that choice in tracking.
 

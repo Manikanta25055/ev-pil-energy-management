@@ -296,6 +296,9 @@ def body(blocks, used):
                 m = re.match(r"^(\w)(\w*)(.*)$", txt, re.S)
                 txt = rf"\PARstart{{{m.group(1)}}}{{{m.group(2)}}}{m.group(3)}"
                 first_par = False
+            elif b["text"][:1].islower():
+                # continues the sentence of the display equation above it
+                txt = r"\noindent " + txt
             out.append(txt + "\n")
         elif t == "li":
             if not in_list:
