@@ -1,6 +1,6 @@
 # Response to the reviewers, second round (5 December 2026)
 
-Manuscript: "Why Rule-Based Energy Management Outperforms a Learned Policy in an Electric Vehicle: A Processor-in-the-Loop Audit" (earlier titles: "A Plant-Model Artefact Behind an 8% Learned Electric-Vehicle Energy Saving: A Processor-in-the-Loop Audit" and "An 8% Learned Energy Saving That Was a Plant-Model Artefact ...").
+Manuscript: "Why Rules Beat a Learned Electric-Vehicle Energy Manager at Fixed Speed: A Processor-in-the-Loop Audit of a Spurious Gain" (earlier titles: "Why Rule-Based Energy Management Outperforms a Learned Policy in an Electric Vehicle: A Processor-in-the-Loop Audit", "A Plant-Model Artefact Behind an 8% Learned Electric-Vehicle Energy Saving: A Processor-in-the-Loop Audit" and "An 8% Learned Energy Saving That Was a Plant-Model Artefact ...").
 
 Each comment is quoted in short form, followed by the response and the place in the revised manuscript. New experiments are labelled as in the paper: (H) host-simulated, (P) PIL-evaluated, (T) target-measured. Scripts and outputs for every new number are in the repository under `scripts/rev_*.py` and `docs/2026-12-05-revision/`. Where a result went against the paper, the claim was changed, not the analysis.
 
@@ -44,7 +44,7 @@ Both are moved, as the authors decided. The full forecasting and estimation sect
 A nomenclature table (Table 1, "Terms used for the experiments", Section III-D) defines arm, setting and cell, condition, draw, block, campaign, retake and the comparable scale. The introduction was rewritten: the result paragraphs now carry one key number per sentence, and the speed-loop and sweep numbers moved out of it into their sections.
 
 **W3 (Minor). Title too long.**
-Changed first to the reviewer's suggestion, "A Plant-Model Artefact Behind an 8% Learned Electric-Vehicle Energy Saving: A Processor-in-the-Loop Audit". When the paper was restructured the title was changed again, with no number in it, to state the question the paper answers: "Why Rule-Based Energy Management Outperforms a Learned Policy in an Electric Vehicle: A Processor-in-the-Loop Audit" (15 words). The running head is shortened to match.
+Changed first to the reviewer's suggestion, "A Plant-Model Artefact Behind an 8% Learned Electric-Vehicle Energy Saving: A Processor-in-the-Loop Audit". When the paper was restructured the title was changed again, with no number in it, to state the question the paper answers and its scope: "Why Rules Beat a Learned Electric-Vehicle Energy Manager at Fixed Speed: A Processor-in-the-Loop Audit of a Spurious Gain" (18 words). The running head is shortened to match.
 
 **Minor. Footer "VOLUME 11, 2023"; empty DOI line.**
 Both came from the IEEE Access class file on the title page. The build now removes the volume line from every page and drops the empty "Digital Object Identifier" line; IEEE sets both at production.
