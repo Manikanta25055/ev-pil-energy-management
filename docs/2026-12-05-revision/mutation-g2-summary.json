@@ -1,0 +1,184 @@
+{
+ "live_mutants": 36,
+ "caught_by_g2": 8,
+ "crash": 0,
+ "by_part": {
+  "A": 7,
+  "B": 0,
+  "C": 8
+ },
+ "missed": [
+  {
+   "id": 18,
+   "file": "plant.py",
+   "op": "CRP",
+   "orig": "0.0"
+  },
+  {
+   "id": 19,
+   "file": "plant.py",
+   "op": "CRP",
+   "orig": "0.0"
+  },
+  {
+   "id": 20,
+   "file": "plant.py",
+   "op": "CRP",
+   "orig": "0.0"
+  },
+  {
+   "id": 25,
+   "file": "plant.py",
+   "op": "CRP",
+   "orig": "0.0"
+  },
+  {
+   "id": 35,
+   "file": "plant.py",
+   "op": "AOR",
+   "orig": "Mult"
+  },
+  {
+   "id": 37,
+   "file": "plant.py",
+   "op": "AOR",
+   "orig": "Sub"
+  },
+  {
+   "id": 40,
+   "file": "plant.py",
+   "op": "CRP",
+   "orig": "1.0"
+  },
+  {
+   "id": 62,
+   "file": "plant.py",
+   "op": "AOR",
+   "orig": "Mult"
+  },
+  {
+   "id": 69,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Add"
+  },
+  {
+   "id": 70,
+   "file": "battery.py",
+   "op": "CRP",
+   "orig": "1.0"
+  },
+  {
+   "id": 71,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Mult"
+  },
+  {
+   "id": 72,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Sub"
+  },
+  {
+   "id": 73,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Mult"
+  },
+  {
+   "id": 74,
+   "file": "battery.py",
+   "op": "MMS",
+   "orig": "max"
+  },
+  {
+   "id": 75,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Mult"
+  },
+  {
+   "id": 76,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Sub"
+  },
+  {
+   "id": 77,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Sub"
+  },
+  {
+   "id": 111,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Mult"
+  },
+  {
+   "id": 114,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Div"
+  },
+  {
+   "id": 120,
+   "file": "regen.py",
+   "op": "ROR",
+   "orig": "GtE"
+  },
+  {
+   "id": 121,
+   "file": "regen.py",
+   "op": "CRP",
+   "orig": "0.0"
+  },
+  {
+   "id": 131,
+   "file": "longitudinal.py",
+   "op": "CRP",
+   "orig": "0.0"
+  },
+  {
+   "id": 132,
+   "file": "longitudinal.py",
+   "op": "CRP",
+   "orig": "0.0"
+  },
+  {
+   "id": 214,
+   "file": "motor.py",
+   "op": "CRP",
+   "orig": "0.0"
+  },
+  {
+   "id": 218,
+   "file": "motor.py",
+   "op": "CRP",
+   "orig": "0.0"
+  },
+  {
+   "id": 231,
+   "file": "auxiliary.py",
+   "op": "MMS",
+   "orig": "max"
+  },
+  {
+   "id": 233,
+   "file": "auxiliary.py",
+   "op": "AOR",
+   "orig": "Sub"
+  },
+  {
+   "id": 240,
+   "file": "auxiliary.py",
+   "op": "AOR",
+   "orig": "Mult"
+  }
+ ],
+ "control_failing_trips": [
+  "TripB08"
+ ],
+ "provenance": "host-simulated; gate G2 unchanged, identified parameters unchanged, 7 validation and 7 test trips"
+}

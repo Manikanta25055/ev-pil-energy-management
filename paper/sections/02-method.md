@@ -1,6 +1,6 @@
 # METHODOLOGY {#sec:method}
 
-This section describes how the study was built and run, and it reports no outcomes; Section @sec:results gives what the procedures produced and Section @sec:validation how far they can be trusted. Fig. @fig:method-flow shows the pipeline. A vehicle model is identified from logged trips (Section @sec:plant). Two energy managers act on it, one written as hand-set rules and one learned on the model (Section @sec:controllers), and both run on a microcontroller against the model (Section @sec:platform). They are compared under a fixed experimental design with paired statistics and against a lower bound on energy (Sections @sec:design and @sec:bound). An audit, planted faults, automatic mutants and an open benchmark then check the model that every comparison depends on (Section @sec:checks). A learned result that departs from the rules by more than 2% opens the audit, and a fault it finds sends the work back to the model, which is corrected before the controllers are retrained and run again.
+This section describes how the study was built and run, and it reports no outcomes. Fig. @fig:method-flow shows the pipeline: a vehicle model identified from logged trips, two energy managers on a microcontroller in the loop, a paired comparison and a lower bound, and an audit of the model that every comparison depends on. A learned result that departs from the rules by more than 2% opens the audit, and a fault it finds sends the work back to the model, which is corrected before the controllers are retrained and run again.
 
 ![fig:method-flow](paper/figures/fig-method-flow.png){width=page}
 Caption: Methodology of the study, from logged trips to validation.
@@ -23,7 +23,7 @@ The battery is a first-order equivalent circuit with terminal voltage $V_{t}$, o
 
 $$ V_{t} = V_{oc}(s) - i R_{0} - v_{1}, \qquad \dot{s} = -\frac{i}{3600\,C_{b}}, \qquad \dot{v}_{1} = \frac{i}{C_{1}} - \frac{v_{1}}{R_{1}C_{1}} $$ {#eq:plant-battery}
 
-The auxiliary load is 543 W at rest (measured) plus 127.3 W per degree below a 21 °C setpoint (fitted); the cooling slope is unidentified, because every eligible trip is colder than the setpoint. Regenerative braking returns a fraction of the braking power, limited by an assumed 50 kW ceiling and the pack's charge current. Table @tab:plant-params lists the parameters and their origin.
+The auxiliary load is 543 W at rest (measured) plus 127.3 W per degree below a 21 °C setpoint (fitted); the cooling slope is unidentified, because every eligible trip is colder than the setpoint. Regenerative braking returns a fraction of the braking power, limited by an assumed 50 kW ceiling and the pack's charge current. Table @tab:plant-params lists the parameters and their origin: the rolling and drag coefficients, the rotational factor and the series resistance are fitted to logged trips, while the 50 kW regeneration ceiling and the 0.95 drivetrain efficiency are assumed.
 
 The model is validated by gate G2 (Algorithm @alg:g2), written before the fit. It replays each held-out trip along its logged trajectory and passes only if every trip meets all three parts. The same procedure, unchanged, scores the sealed test trips.
 
@@ -53,7 +53,7 @@ The learned policy is trained with Soft Actor-Critic (SAC) [@haarnoja2018] (Algo
 
 $$ r_{k} = -\left( E_{b,k} + E_{a,k} + 5\,e_{v,k}^{2} + P_{pen,k} \right) $$ {#eq:reward}
 
-where $E_{b,k}$ is the battery energy of the step, $E_{a,k}$ the shed auxiliary energy at the price it saves, $e_{v,k}$ the tracking error and $P_{pen,k}$ the penalties for excess current and low SOC. The actor is a network of shape 8-64-64-3 with 4,931 parameters, and at test time it acts with its mean action, so no exploration noise enters an evaluation. Table @tab:ems-hyper lists every setting. A variant without the two look-ahead channels tests whether they matter.
+where $E_{b,k}$ is the net energy drawn at the pack terminals in the step, negative when energy is recovered, $E_{a,k}$ the shed auxiliary energy at the price it saves, $e_{v,k}$ the tracking error and $P_{pen,k}$ the penalties for excess current and low SOC. The actor is a network of shape 8-64-64-3 with 4,931 parameters, and at test time it acts with its mean action, so no exploration noise enters an evaluation. Table @tab:ems-hyper lists every setting of both managers. A variant without the two look-ahead channels tests whether they matter.
 
 Algorithm: alg:sac | Training, selection and deployment of the learned policy.
 > **Input:** training cycles WLTC class 3b and UDDS; validation cycle HWFET; seeds $k = 1, \dots, 5$
@@ -68,11 +68,11 @@ Both controllers are ranked on a comparable energy scale, in Wh/km over the dist
 
 $$ E = \frac{E_{b} + E_{shed}}{D} $$ {#eq:comparable}
 
-where $E_{b}$ is the battery energy and $E_{shed}$ the cabin heat that was shed, charged back at exactly the energy it saved. A policy that switches the heater off therefore cannot look efficient.
+where $E_{b}$ is the net energy at the pack terminals, the integral of terminal voltage times battery current with recovered energy subtracted, and $E_{shed}$ is the cabin heat that was shed, charged back at exactly the energy it saved. Losses inside the pack, in $R_{0}$ and the RC branch, are not billed; they lower the terminal voltage and so raise the current and the SOC drawn for the same terminal energy. A policy that switches the heater off cannot look efficient.
 
 ## Processor-in-the-Loop Platform {#sec:platform}
 
-The arrangement is processor-in-the-loop (PIL), not hardware-in-the-loop. The processor is real: an ESP32-S3 runs the control firmware, receives its inputs over a serial link, in frames checked by a 16-bit cyclic redundancy check (CRC-16), and must answer before a wall-clock deadline [@esp32s3]. A host laptop simulates the vehicle, motor, inverter, battery, driver and sensors, and faults are injected in software. The part is a general-purpose microcontroller, not an automotive-qualified one.
+The arrangement is processor-in-the-loop (PIL), not hardware-in-the-loop. The processor is real: an ESP32-S3 runs the control firmware, receives its inputs over a serial link, in frames checked by a 16-bit cyclic redundancy check (CRC-16), and must answer before a wall-clock deadline [@esp32s3]. A host laptop simulates the vehicle, motor, inverter, battery, driver and sensors, and faults are injected in software.
 
 In each 10 ms period (Fig. @fig:platform-architecture) the target, as clock master, sends a step request. The host adds seeded sensor noise to the plant state and replies with a frame of 11 floating-point values. The target returns four: torque, regeneration blend, power limit and auxiliary derate. The host steps the model and logs the result. The firmware acts on the latest state already held and reads replies for at most 1 ms (pipelined mode), so the controller acts on a measurement 10 ms old.
 
@@ -115,13 +115,13 @@ Three further designs test the learner rather than the model. A retraining sweep
 
 A feasible policy bounds the least attainable energy from above only, so it cannot by itself bound the headroom over the rules. The argument therefore has two parts: a lower bound that holds for every policy in a stated class, and a feasible policy that attains it.
 
-The class is every energy-management policy whose discharge ceiling never binds. Three properties of the model, each checked in code, define what such a policy can change. First, acceleration depends on torque and grade only, the friction brakes take whatever braking the machine does not, and a ceiling that does not bind leaves torque untouched, so every policy in the class produces the same torque and speed sequence. Second, battery current is solved exactly for the requested terminal power, so billed power equals machine power plus auxiliary power wherever no current or SOC clamp binds, and shed heat is charged back exactly, so shedding cancels on the comparable scale. Third, the energy recovered at each step is at most the smallest of the braking electrical power, the 50 kW regeneration ceiling and the charge-current limit times the highest open-circuit voltage.
+The class is every energy-management policy under which the pack delivers the full power requested whenever the machine drives, so that neither the discharge ceiling nor the discharge-current limit binds. Three properties of the model define what such a policy can change, and Section @sec:s-bound-proof derives each from the model's equations. First, acceleration depends on torque and grade only, the friction brakes take whatever braking the machine does not, and the model reduces torque only when the pack falls short, so every policy in the class produces the same torque and speed sequence. Second, battery current is solved exactly for the requested terminal power, so billed power equals machine power plus auxiliary power, and exceeds it when the charge-current limit cuts recovery; shed heat is charged back exactly, so shedding cancels on the comparable scale. Third, the energy recovered at each step is at most the smaller of the braking electrical power and the 50 kW regeneration ceiling; the charge-current limit and the upper SOC limit can only lower it.
 
 Proposition. For a fixed cycle, starting SOC and ambient temperature, every policy in the class uses at least
 
 $$ E_{lb} = \sum_{k} \left[ P^{+}_{e,k} + P_{a,k} + \max\left(P^{-}_{e,k}, -\bar{P}_{r}\right) \right] \Delta t $$ {#eq:bound}
 
-on the comparable scale, where $P^{+}_{e,k}$ and $P^{-}_{e,k}$ are the motoring and braking electrical power of the common trajectory, $P_{a,k}$ is the full auxiliary load and $\bar{P}_{r}$ is the regeneration bound above. The constant policy that recovers as much braking energy as the pack accepts belongs to the class, so if it attains $E_{lb}$ it is optimal in the class.
+on the comparable scale, where $P^{+}_{e,k}$ and $P^{-}_{e,k}$ are the motoring and braking electrical power of the common trajectory, $P_{a,k}$ is the full auxiliary load and $\bar{P}_{r}$ = 50 kW is the regeneration ceiling. The constant policy that recovers as much braking energy as the pack accepts belongs to the class, so if it attains $E_{lb}$ it is optimal in the class.
 
 The bound is evaluated at a starting SOC of 0.80 and 12 °C without sensor noise on WLTC class 3b, UDDS, HWFET and US06. A dynamic-programming (DP) reference [@bellman1957] gives a second, feasible policy. It solves a narrower problem, with SOC as its only state, the slow branch of the battery model taken from a nominal forward run and the ceiling held at the motor maximum. A policy outside the class lowers its ceiling until it binds; a controller-free sweep of constant ceilings prices that choice in tracking.
 

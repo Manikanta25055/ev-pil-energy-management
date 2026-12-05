@@ -1,0 +1,39 @@
+control: 14 trips, 1 fail, 17s
+36 live mutants, 36 to run
+19 plant.py CRP False None [] 20s
+18 plant.py CRP False None [] 20s
+20 plant.py CRP False None [] 20s
+25 plant.py CRP False None [] 20s
+35 plant.py AOR False None [] 24s
+37 plant.py AOR False None [] 24s
+62 plant.py AOR False None [] 18s
+40 plant.py CRP False None [] 22s
+69 battery.py AOR False None [] 19s
+72 battery.py AOR False None [] 20s
+71 battery.py AOR False None [] 20s
+70 battery.py CRP False None [] 20s
+75 battery.py AOR False None [] 19s
+73 battery.py AOR False None [] 19s
+74 battery.py MMS False None [] 19s
+76 battery.py AOR False None [] 19s
+77 battery.py AOR False None [] 19s
+111 battery.py AOR False None [] 19s
+120 regen.py ROR False None [] 20s
+121 regen.py CRP False None [] 20s
+114 battery.py AOR False None [] 21s
+123 regen.py AOR True gate ['TripB03', 'TripB12', 'TripB14', 'TripB29', 'TripB05', 'TripB21', 'TripB27'] 19s
+131 longitudinal.py CRP False None [] 20s
+132 longitudinal.py CRP False None [] 19s
+148 longitudinal.py AOR True gate ['TripB12', 'TripB14'] 20s
+147 longitudinal.py AOR True gate ['TripB12', 'TripB14'] 21s
+149 longitudinal.py AOR True gate ['TripB12', 'TripB14'] 20s
+152 longitudinal.py AOR True gate ['TripB03', 'TripB12', 'TripB14', 'TripB29', 'TripB32', 'TripB35', 'TripB05', 'TripB21', 'TripB22', 'TripB23', 'TripB25', 'TripB27'] 19s
+151 longitudinal.py AOR True gate ['TripB03', 'TripB12', 'TripB14', 'TripB29', 'TripB32', 'TripB35', 'TripB05', 'TripB21', 'TripB22', 'TripB23', 'TripB25', 'TripB27'] 19s
+150 longitudinal.py CRP True gate ['TripB03', 'TripB12', 'TripB14', 'TripB29', 'TripB32', 'TripB35', 'TripB05', 'TripB21', 'TripB22', 'TripB23', 'TripB25', 'TripB27', 'TripB33'] 19s
+214 motor.py CRP False None [] 19s
+153 longitudinal.py AOR True gate ['TripB03', 'TripB12', 'TripB14', 'TripB29', 'TripB32', 'TripB35', 'TripB05', 'TripB21', 'TripB22', 'TripB23', 'TripB25', 'TripB27'] 19s
+218 motor.py CRP False None [] 18s
+233 auxiliary.py AOR False None [] 19s
+240 auxiliary.py AOR False None [] 19s
+231 auxiliary.py MMS False None [] 19s
+{"live_mutants": 36, "caught_by_g2": 8, "crash": 0, "by_part": {"A": 7, "B": 0, "C": 8}, "control_failing_trips": ["TripB08"], "provenance": "host-simulated; gate G2 unchanged, identified parameters unchanged, 7 validation and 7 test trips"}

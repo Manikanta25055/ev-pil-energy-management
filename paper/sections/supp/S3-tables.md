@@ -59,6 +59,7 @@ Table: tab:platform-revisions | Rules and revisions made after results were seen
 | Second fault detector | 10-08 | Logged acceleration did not match the first detector's assumption | Offset state added; criteria recorded with it |
 | Retraining sweep and fault injection | 12-04 | Review: was the policy badly tuned; does the audit catch faults | Sections @sec:sweep and @sec:fault-injection; no criterion, descriptive |
 | Second review round | 12-05 | Review: open the test trips; automatic mutants; reanalysis without retakes; equivalence test; refits | Test trips opened once; all results reported (Sections @sec:results and @sec:validation and the supplementary material); no criterion, descriptive |
+| Third review round | 12-05 | Review: battery energy undefined; a seed that may replay the original training; trip gate on the missed mutants | Bound class restated and proved (Section @sec:s-bound-proof); seed-3 learner counted as a replay; G2 run on 36 mutants, 8 caught; no criterion, descriptive |
 
 ## Parameters of the Vehicle Model
 
@@ -98,6 +99,30 @@ Table: tab:plant-validity | Validity of the vehicle model and its consequence fo
 | Drag fixed at the published 0.29 | Rolling coefficient 1.5 times coastdown; G2 fails on 1 validation and 1 test trip | Learned higher in all 21 runs, by 0.16% to 1.43% |
 | Test trips, opened once | G2 passes on 7 of 7; worst SOC error 1.19 pp | Final test passed; still winter trips only |
 
+## Proof of the Lower Bound {#sec:s-bound-proof}
+
+This section proves the three properties behind the lower bound of the main paper and then the bound itself. The notation is the model's. At step $k$ the speed loop asks for torque $\tau_{k}$, clamped to the motor envelope at machine speed $\omega_{k}$, and the motor map gives the electrical power $P_{e,k}$ of that torque. The manager sets the blend $b_{k}$ in [0, 1], the discharge ceiling $L_{k}$ and the shed fraction $s_{k}$. Braking splits as $P_{r,k} = \max(b_{k} P_{e,k}, -C_{k})$ to the machine and the rest to friction, where $C_{k}$ is the smaller of 50 kW and the charge-current limit times the present open-circuit voltage less the RC-branch drop; $P_{r,k} = 0$ at the upper SOC limit. The pack is asked for
+
+$$ P_{q,k} = P_{m,k} + (1 - s_{k}) P_{a,k} $$ {#eq:s-request}
+
+with $P_{m,k}$ equal to $P_{e,k}$ when the machine drives and to $P_{r,k}$ when it brakes, and the terminal power requested is $\min(P_{q,k}, L_{k})$.
+
+Property 1, the trajectory. Acceleration is wheel force less road load, divided by the effective mass, and wheel force depends on $\tau_{k}$ alone. In braking the model never changes $\tau_{k}$: friction absorbs $P_{e,k} - P_{r,k}$, so the blend moves energy between the pack and the brakes without moving the car. When the machine drives, the model reduces $\tau_{k}$ only if the pack delivers less than $P_{q,k}$, which is excluded in the class. The speed loop sees only speed and the reference, so by induction on $k$ every policy in the class produces the same $\tau_{k}$, speed and distance $D$, and therefore the same $P_{e,k}$.
+
+Property 2, the bill. The current is the lower root of
+
+$$ R_{0} i^{2} - V_{e} i + P = 0 $$ {#eq:s-current}
+
+where $V_{e}$ is the open-circuit voltage less the RC-branch drop and $P$ the requested terminal power. The terminal voltage is $V_{e} - R_{0} i$, so the billed power $(V_{e} - R_{0} i)\, i$ equals $P$ exactly. If the charge-current limit or the upper SOC limit then shrinks a charging current towards zero, the billed power rises, because $V_{e} i - R_{0} i^{2}$ increases with $i$ for every $i < 0$. The billed energy of a step is therefore at least $P_{q,k} \Delta t$. Shed heat is charged back at $s_{k} P_{a,k} \Delta t$, so on the comparable scale a step costs at least $(P_{m,k} + P_{a,k}) \Delta t$, whatever $s_{k}$ is.
+
+Property 3, the recovery. When the machine brakes, $b_{k} \le 1$ and $P_{e,k} < 0$ give $b_{k} P_{e,k} \ge P_{e,k}$, and $C_{k} \le \bar{P}_{r}$ = 50 kW gives $-C_{k} \ge -\bar{P}_{r}$. Hence
+
+$$ P_{m,k} = P_{r,k} \ge \max\left(P^{-}_{e,k}, -\bar{P}_{r}\right) $$ {#eq:s-recovery}
+
+and the same holds with $P_{r,k} = 0$ at the upper SOC limit.
+
+The bound. Adding Property 3 to Property 2 step by step gives a comparable energy of at least $[P^{+}_{e,k} + P_{a,k} + \max(P^{-}_{e,k}, -\bar{P}_{r})] \Delta t$ at every step. By Property 1 every term is the same for every policy in the class, and so is $D$, so the sum divided by $D$ bounds the comparable energy of the whole class from below. Equality needs $b_{k} = 1$, $C_{k}$ not below the braking power and no current clamp, which the constant maximum-recovery policy meets on the four cycles used, since it attains the bound to within $10^{-12}$% (host-simulated). The script that evaluates the bound also compares the speed and torque traces of the rule arm and that policy bit for bit, as a check on Property 1. The rules and the bound give 153.90 and 153.89 Wh/km on HWFET, 167.93 and 167.67 on UDDS, 190.47 and 190.39 on US06, and 175.99 and 175.94 on WLTC class 3b.
+
 ## The Audit Checks {#sec:s-checks}
 
 Table @tab:plant-checks gives, for each check of the physical-consistency audit, the actuator path it exercised, what it showed and what it leaves untested. Faulty means the pre-fix model loaded from the version history; every entry is host-simulated.
@@ -110,11 +135,11 @@ Table: tab:plant-checks | The physical-consistency audit: purpose, path exercise
 | (ii) Controller-free sweep | Constant ceiling held over US06; energy and distance must fall together | A saving must carry a physical cost | Discharge-power ceiling, 5 to 250 kW | Faulty: 8.05 Wh/km at 5 kW, distance unchanged. Corrected: 156.16 Wh/km over 4.453 km | Tested |
 | (ii) Controller-free sweep | Same sweep for the regeneration blend and the heater derate | As above | Blend 0 to 1; shed 0 to 0.3 | Silent on the corrected model; flags the planted blend and shed faults | Tested under fault injection |
 | (iii) Non-binding invariance | A limit that does not bind leaves every output unchanged | A fix must not move unaffected arms | 250 kW against open ceiling; rule arm; DP reference | Bit-identical; rule arm +0.07% on the target; all 28 stored results reproduced | Tested |
-| (iv) Reference anomaly | A learned result well past a feasible reference on the same model opens an audit | Flag results the action space should not allow | All three actions together | Triggered: 176.71 against 190.39 Wh/km; under F01 at full budget, 3 of 5 seeds | Applied once after the fact; weakest group |
+| (iv) Reference anomaly | A learned result well past a feasible reference on the same model opens an audit | Flag results the action space should not allow | All three actions together | Triggered: 176.71 against 190.39 Wh/km; under F01 at full budget, 2 of 4 independent seeds | Applied once after the fact; weakest group |
 
 ## The Reference Trigger at Full Budget {#sec:s-groupiv}
 
-The half budget was then removed, for the original fault. Replayed on the corrected model with only F01 planted, the policy deployed in the first campaign used 7.22% less than the rules on US06 at a tracking error of 0.001 m/s, and 0.13% more on the clean model, so the planted fault reproduces the original exploit. Five learners trained under F01 at the full 200,000 steps used 7.22%, 2.50% and 2.24% less than the rules on US06 for three seeds, which fires the trigger, and 0.48% less and 0.81% more for the other two; seed 3, the seed of the deployed policy, found the original exploit again to two decimals. The same seed trained on the clean model used 0.36% more than the rules, so the trigger did not fire falsely (host-simulated). A trigger is only as sensitive as the learner that has to find the fault: at full budget it caught the original fault in three of five seeds, and on faults the training cycles never exercise (F02, F05, F06 and F13) the learner was bit-identical to the one trained on the clean model.
+The half budget was then removed, for the original fault. Replayed on the corrected model with only F01 planted, the policy deployed in the first campaign used 7.22% less than the rules on US06 at a tracking error of 0.001 m/s, and 0.13% more on the clean model, so the planted fault reproduces the original exploit. Five learners trained under F01 at the full 200,000 steps used 7.22%, 2.50% and 2.24% less than the rules on US06 for three seeds, which fires the trigger, and 0.48% less and 0.81% more for the other two. Seed 3, the seed of the deployed policy, gave 176.7133704505 Wh/km on US06 and 154.0674253413 on HWFET, equal to every digit to the policy of the first campaign replayed under F01. Same seed, same settings and a fault that restores the old model's behaviour mean the run almost certainly repeated the original training, so it is a replay, not an independent finding; its weights were not kept, and the identity rests on these two scores. Two of the four independent seeds fired the trigger. The same seed trained on the clean model used 0.36% more than the rules, so the trigger did not fire falsely (host-simulated). A trigger is only as sensitive as the learner that has to find the fault: at full budget it caught the original fault in two of four independent seeds, three of five counting the replay, and on faults the training cycles never exercise (F02, F05, F06 and F13) the learner was bit-identical to the one trained on the clean model.
 
 ## The Audit on LearningEMS {#sec:s-learningems}
 
