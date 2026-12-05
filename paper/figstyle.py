@@ -45,7 +45,9 @@ plt.rcParams.update({
     "axes.spines.right": False,
     "legend.frameon": False,
     "legend.handlelength": 1.8,
-    "savefig.dpi": 300,
+    "savefig.dpi": 600,
+    "pdf.fonttype": 42,
+    "svg.fonttype": "none",
     "figure.dpi": 150,
 })
 
@@ -79,6 +81,8 @@ def panel_label(ax, text):
 def save(fig, name):
     out = Path(__file__).resolve().parent / "figures" / f"{name}.png"
     out.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out)
+    fig.savefig(out, dpi=600)
+    fig.savefig(out.with_suffix(".svg"))   # vector source
+    fig.savefig(out.with_suffix(".pdf"))   # vector, embedded by pdflatex
     plt.close(fig)
     print(out)

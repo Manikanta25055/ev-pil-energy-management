@@ -1,47 +1,43 @@
 {
- "title": "A Plant-Model Artefact Behind an 8% Learned Electric-Vehicle Energy Saving: A Processor-in-the-Loop Audit",
- "running_head": "G.V. Manikanta et al.: A Plant-Model Artefact Behind an 8% Learned Energy Saving",
- "authors": [
-  {
-   "name": "Gonugondla Veera Manikanta",
-   "mark": "1",
-   "membership": ""
-  },
-  {
-   "name": "Swathi Tangi",
-   "mark": "1",
-   "membership": ""
-  }
- ],
- "affiliations": [
-  "1Manipal Institute of Technology, Manipal Academy of Higher Education, Manipal, India"
- ],
- "notes": [
-  "Corresponding author: Swathi Tangi"
- ],
- "abstract": "A learned electric-vehicle energy manager is trained and scored against a simulated vehicle, so a physical inconsistency in that model can be read as a gain. This paper reports one such case, the audit it led to and tests of that audit. A rule-based energy manager and a Soft Actor-Critic (SAC) policy ran at 10 Hz on an ESP32-S3 microcontroller in the loop against a vehicle model identified from logged trips. In a first campaign the policy appeared to cut model-computed energy by 8.28%, and a repeat reproduced it. The model billed battery power at the policy's ceiling but computed acceleration from the uncapped torque; at a 5 kW ceiling it drove the US06 cycle on 8.05 Wh/km. The 8.28% result is withdrawn. The audit combines limit and conservation tests, controller-free command sweeps, invariance under limits that do not bind, and a trigger against a reference policy. Of 17 planted faults of the same family it caught 14 on the standard cycles and all 17 with an added launch-and-stop probe, while the earlier safeguards missed 4. Of 176 automatically generated mutants that changed any output, it caught 140. On an open benchmark's hybrid model it found a state-of-charge clamp that supplies unbilled energy. On the corrected model, a lower bound on the energy of any policy that keeps the tracked speed placed the rules within 0.16% of it, so the comparison is a sanity check: retrained SAC used more energy than the rules in all 12 distinct conditions (median +0.50%).",
- "index_terms": "Electric vehicles, energy management, fault detection, fault injection, Kalman filters, microcontrollers, mutation testing, processor-in-the-loop, reinforcement learning, simulation validation, time series forecasting.",
- "back": [
-  [
-   "DATA AND CODE AVAILABILITY",
-   "The vehicle-model code, firmware sources, run records and analysis scripts are in the public repository https://github.com/Manikanta25055/ev-pil-energy-management. The file docs/reproducibility-manifest.md in that repository names the commit, the firmware image checksums, the deployed policy, the data splits and one command for each headline table. The BMW i3 trips and the Vehicle Energy Dataset are published datasets, cited in Section @sec:plant."
+  "title": "Why Rule-Based Energy Management Outperforms a Learned Policy in an Electric Vehicle: A Processor-in-the-Loop Audit",
+  "running_head": "G.V. Manikanta et al.: Why Rule-Based Energy Management Outperforms a Learned Policy",
+  "authors": [
+    {
+      "name": "Gonugondla Veera Manikanta",
+      "mark": "1",
+      "membership": ""
+    },
+    {
+      "name": "Swathi Tangi",
+      "mark": "1",
+      "membership": ""
+    }
   ],
-  [
-   "ACKNOWLEDGMENT",
-   "In line with the IEEE Access policy on AI-generated content, the authors disclose that Anthropic's Claude, a large language model [@anthropic2026claude], was used at the following levels. It drafted and edited the text of every section, from the authors' experiment records and outlines; it wrote and debugged the analysis scripts, the fault-injection and retraining scripts and the firmware build scripts; it generated every figure from the run records; and it audited the reported numbers against those records. The authors specified the experiments, ran the hardware, checked each result and every reference against its source, and take full responsibility for the content."
-  ]
- ],
- "bios": [
-  {
-   "name": "Gonugondla Veera Manikanta",
-   "photo": "paper/figures/Author1.pdf",
-   "text_tex": "is pursuing the B.Tech. degree in electrical and electronics engineering at the Manipal Institute of Technology, Manipal Academy of Higher Education, Manipal, India, and is concurrently pursuing the B.S. degree in electronic systems at the Indian Institute of Technology (IIT) Madras through its online B.S. programme. His research interests are in artificial intelligence, machine learning, and embedded systems, in particular privacy-preserving edge-AI platforms, neural-processing-unit deployment of vision models, and real-time single-board-computer systems. He has worked on FPGA-based digital design, RISC-V processor implementations, Raspberry Pi and ESP32-class embedded builds, and the integration of deep-learning inference with hardware-accelerated pipelines. His broader interests include practical, self-hosted alternatives to cloud-dependent consumer electronics, with an emphasis on measurable system-level behaviour under concurrent load."
-  },
-  {
-   "name": "Swathi Tangi",
-   "photo": "paper/figures/Author2.pdf",
-   "text_tex": "obtained her B.Tech. in electrical and electronics engineering, followed by her M.Tech. and Ph.D. from the National Institute of Technology Karnataka, Surathkal, India. She is currently serving as a faculty member in the School of Electrical Engineering at Manipal Institute of Technology, Manipal Academy of Higher Education, Manipal. She has guided several student projects and has also mentored multiple global internship projects under IAESTE and AIESEC. Additionally, she serves as a Doctoral Advisory Committee member for Ph.D. research scholars. Her research interests include smart grids, distributed generation, electric vehicles, power systems, power system protection, embedded systems, and cybersecurity."
-  }
- ],
- "corresp_email": "swathi.tangi@manipal.edu"
+  "affiliations": [
+    "1Manipal Institute of Technology, Manipal Academy of Higher Education, Manipal, India"
+  ],
+  "notes": [
+    "Corresponding author: Swathi Tangi"
+  ],
+  "abstract": "Learned energy managers for electric vehicles are trained and scored against a simulated vehicle, so a fault in that model can be read as a gain over rules. This paper compares a rule-based energy manager with a Soft Actor-Critic (SAC) policy, both running at 10 Hz on an ESP32-S3 microcontroller in the loop against a vehicle model identified from logged trips, and explains why the rules win. A first campaign showed an apparent 8.28% saving for the policy, reproduced by a repeat. The model billed battery power at the policy's ceiling but computed acceleration from the uncapped torque. The result is withdrawn. On the corrected model the retrained policy used more energy than the rules in all 12 distinct conditions over three paired noise draws (median +0.50%, Wilcoxon p = 0.0005). A lower bound on the energy of any policy that keeps the tracked speed places the rules within 0.16% of it, so the task leaves little headroom. A retraining sweep narrowed the gap without reversing it, and the same learner found 7.22% when the original fault was planted again. The audit that exposed the fault combines limit and conservation tests, controller-free command sweeps, invariance under limits that do not bind, and a trigger against a reference policy. With a launch-and-stop probe it caught all 17 planted faults, where the earlier safeguards missed 4, and 140 of 176 automatically generated mutants that changed any output. On an open benchmark's hybrid model it found a state-of-charge clamp that supplies unbilled energy.",
+  "index_terms": "Electric vehicles, energy management, fault detection, fault injection, Kalman filters, microcontrollers, mutation testing, processor-in-the-loop, reinforcement learning, simulation validation, time series forecasting.",
+  "back": [
+    [
+      "DATA AND CODE AVAILABILITY",
+      "The vehicle-model code, firmware sources, run records and analysis scripts are in the public repository https://github.com/Manikanta25055/ev-pil-energy-management. The file docs/reproducibility-manifest.md in that repository names the commit, the firmware image checksums, the deployed policy, the data splits and one command for each headline table. The BMW i3 trips and the Vehicle Energy Dataset are published datasets, cited in Section @sec:plant."
+    ]
+  ],
+  "bios": [
+    {
+      "name": "Gonugondla Veera Manikanta",
+      "photo": "paper/figures/Author1.pdf",
+      "text_tex": "is pursuing the B.Tech. degree in electrical and electronics engineering at the Manipal Institute of Technology, Manipal Academy of Higher Education, Manipal, India, and is concurrently pursuing the B.S. degree in electronic systems at the Indian Institute of Technology (IIT) Madras through its online B.S. programme. His research interests are in artificial intelligence, machine learning, and embedded systems, in particular privacy-preserving edge-AI platforms, neural-processing-unit deployment of vision models, and real-time single-board-computer systems. He has worked on FPGA-based digital design, RISC-V processor implementations, Raspberry Pi and ESP32-class embedded builds, and the integration of deep-learning inference with hardware-accelerated pipelines. His broader interests include practical, self-hosted alternatives to cloud-dependent consumer electronics, with an emphasis on measurable system-level behaviour under concurrent load."
+    },
+    {
+      "name": "Swathi Tangi",
+      "photo": "paper/figures/Author2.pdf",
+      "text_tex": "obtained her B.Tech. in electrical and electronics engineering, followed by her M.Tech. and Ph.D. from the National Institute of Technology Karnataka, Surathkal, India. She is currently serving as a faculty member in the School of Electrical Engineering at Manipal Institute of Technology, Manipal Academy of Higher Education, Manipal. She has guided several student projects and has also mentored multiple global internship projects under IAESTE and AIESEC. Additionally, she serves as a Doctoral Advisory Committee member for Ph.D. research scholars. Her research interests include smart grids, distributed generation, electric vehicles, power systems, power system protection, embedded systems, and cybersecurity."
+    }
+  ],
+  "corresp_email": "swathi.tangi@manipal.edu"
 }

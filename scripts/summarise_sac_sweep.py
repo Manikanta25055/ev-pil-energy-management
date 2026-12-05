@@ -27,6 +27,7 @@ ORDER = ("base", "long", "lr1e-4", "gamma0.9", "ent0.01", "wide", "comfort2")
 def main() -> int:
     runs = [json.loads(Path(f).read_text())
             for f in sorted(glob.glob(str(D / "*-seed*.json")))]
+    runs = [r for r in runs if "evals" in r]   # skip the board-run record
     # Early runs stored the gap on total Wh; recompute every gap on Wh/km of
     # the comparable scale, the paper's measure, from the stored values.
     for r in runs:
@@ -81,7 +82,8 @@ def main() -> int:
     }
     (D / "summary.json").write_text(json.dumps(out, indent=1, default=float))
 
-    fig, ax = plt.subplots(figsize=(3.5, 2.6), dpi=300)
+    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Times", "DejaVu Serif"], "pdf.fonttype": 42, "svg.fonttype": "none"})
+    fig, ax = plt.subplots(figsize=(3.5, 3.0), dpi=300)
     cfgs = [c for c in ORDER if c in by_cfg]
     for i, cfg in enumerate(cfgs):
         for r in by_cfg[cfg]:
@@ -93,12 +95,14 @@ def main() -> int:
                            else None)
     ax.axhline(0.0, color="black", lw=0.7)
     ax.set_xticks(range(len(cfgs)))
-    ax.set_xticklabels(cfgs, rotation=35, ha="right", fontsize=6)
-    ax.set_ylabel("Learned minus rules (%)", fontsize=7)
-    ax.tick_params(labelsize=6)
-    ax.legend(fontsize=5, ncol=4, loc="upper right")
+    ax.set_xticklabels(cfgs, rotation=35, ha="right", fontsize=8)
+    ax.set_ylabel("Learned minus rules (%)", fontsize=8)
+    ax.tick_params(labelsize=8)
+    ax.legend(fontsize=8, ncol=2, loc="upper right")
     fig.tight_layout()
-    fig.savefig("paper/figures/fig-sac-sweep.png")
+    fig.savefig("paper/figures/fig-sac-sweep.png", dpi=600)
+    fig.savefig("paper/figures/fig-sac-sweep.svg")
+    fig.savefig("paper/figures/fig-sac-sweep.pdf")
     print(json.dumps({k: out[k] for k in (
         "n_runs", "n_cycle_scores", "n_cycle_scores_below_rules",
         "median_gap_pct", "runs_better_than_rules_on_any_cycle")}, indent=1))

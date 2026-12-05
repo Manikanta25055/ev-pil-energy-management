@@ -21,7 +21,7 @@ OUT_DIR = PAPER / "ieee-access-tex"
 OUT = OUT_DIR / "access.tex"
 
 UNICODE = {
-    "µ": r"\textmu{}", "°": r"\textdegree{}", "²": r"\textsuperscript{2}",
+    "Ω": r"\ensuremath{\Omega}", "µ": r"\textmu{}", "°": r"\textdegree{}", "²": r"\textsuperscript{2}",
     "±": r"$\pm$", "é": r"\'{e}", "–": "--", "—": "---", "’": "'",
     "×": r"$\times$", "≤": r"$\le$", "≥": r"$\ge$", "→": r"$\to$",
 }
@@ -76,6 +76,18 @@ def load_blocks(files=None):
                     i += 1
                 blocks.append({"t": "fig", "id": m.group(1), "path": m.group(2),
                                "width": m.group(4) or "col", "cap": cap})
+            elif s.startswith("Algorithm:"):
+                flush()
+                parts = [x.strip() for x in s[len("Algorithm:"):].split("|")]
+                steps = []
+                i += 1
+                while i < len(lines) and lines[i].strip().startswith(">"):
+                    r = lines[i].strip()
+                    depth = len(r) - len(r.lstrip(">"))
+                    steps.append((depth, r.lstrip(">").strip()))
+                    i += 1
+                i -= 1
+                blocks.append({"t": "alg", "id": parts[0], "cap": parts[1], "steps": steps})
             elif s.startswith("Table:"):
                 flush()
                 parts = [x.strip() for x in s[len("Table:"):].split("|")]
@@ -121,15 +133,20 @@ EXTERNAL = {}
 
 
 def numbering(blocks, supp=False):
-    nums, sec, sub, tab, fig, eq = {}, 0, 0, 0, 0, 0
+    nums, sec, sub, subsub, tab, fig, eq, alg = {}, 0, 0, 0, 0, 0, 0, 0
     for b in blocks:
         t = b["t"]
         if t == "h" and b["level"] == 1:
             sec += 1; sub = 0
             if b["id"]:
                 nums[b["id"]] = f"S{sec}" if supp else ROMAN[sec - 1]
+        elif t == "h" and b["level"] == 3:
+            subsub += 1
+            if b["id"]:
+                head = f"S{sec}" if supp else ROMAN[sec - 1]
+                nums[b["id"]] = f"{head}-{chr(64 + sub)}{subsub}"
         elif t == "h" and b["level"] == 2:
-            sub += 1
+            sub += 1; subsub = 0
             if b["id"]:
                 head = f"S{sec}" if supp else ROMAN[sec - 1]
                 nums[b["id"]] = f"{head}-{chr(64 + sub)}"
@@ -137,6 +154,8 @@ def numbering(blocks, supp=False):
             tab += 1; nums[b["id"]] = f"S{tab}" if supp else str(tab)
         elif t == "fig":
             fig += 1; nums[b["id"]] = f"S{fig}" if supp else str(fig)
+        elif t == "alg":
+            alg += 1; nums[b["id"]] = f"S{alg}" if supp else str(alg)
         elif t == "eq" and True:
             eq += 1
             if b["id"]:
@@ -179,7 +198,7 @@ def inline(text):
             refs.append(m.group(1))
             return f"\x00R{len(refs)-1}\x00"
         piece = re.sub(r"\(@(eq:[\w-]+)\)", lambda m: f"\x00E{m.group(1)}\x00", piece)
-        piece = re.sub(r"@((?:fig|tab|eq|sec):[\w-]+)", keep_ref, piece)
+        piece = re.sub(r"@((?:fig|tab|eq|sec|alg):[\w-]+)", keep_ref, piece)
         urls = []
 
         def keep_url(m):
@@ -199,7 +218,7 @@ def inline(text):
             EXTERNAL[refs[int(m.group(1))]] if refs[int(m.group(1))] in EXTERNAL
             else r"\ref{" + refs[int(m.group(1))] + "}"), piece)
         # tie Fig./Table/Section to their number
-        piece = re.sub(r"(Fig\.|Figs\.|Table|Tables|Section|Sections) \\ref",
+        piece = re.sub(r"(Fig\.|Figs\.|Table|Tables|Section|Sections|Algorithm|Algorithms) \\ref",
                        r"\1~\\ref", piece)
         piece = piece.replace(" ~\\cite", "~\\cite")
         out.append(piece)
@@ -244,6 +263,8 @@ def table(b):
 
 def figure(b, used):
     src = ROOT / b["path"]
+    if src.with_suffix(".pdf").exists():
+        src = src.with_suffix(".pdf")
     name = src.name
     used.append(src)
     star = "*" if b["width"] == "page" else ""
@@ -295,6 +316,16 @@ def body(blocks, used):
                 tex = r"\begin{gathered}" + r" \\ ".join(parts) + r"\end{gathered}"
             out.append(tex)
             out.append(r"\end{equation}" + "\n")
+        elif t == "alg":
+            out.append(r"\begin{algorithm}[!t]")
+            out.append(rf"\caption{{{inline(b['cap'])}}}")
+            out.append(rf"\label{{{b['id']}}}")
+            out.append(r"\begin{algorithmic}[1]\small")
+            for depth, txt in b["steps"]:
+                ind = rf"\hspace*{{{depth - 1}em}}" if depth > 1 else ""
+                out.append(r"\State " + ind + inline(txt))
+            out.append(r"\end{algorithmic}")
+            out.append(r"\end{algorithm}" + "\n")
         elif t == "fig":
             out.append(figure(b, used))
         elif t == "tab":
@@ -474,7 +505,8 @@ def main():
 % not this file, or your edits are lost on the next build.
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
-% \usepackage{algorithmic}  % not used; not in every TeX install
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{tabularx}
@@ -619,7 +651,7 @@ def build_supp(front, sblocks, refs, main_nums, supp_nums):
 {\large """ + esc_plain(front["title"]) + r"""}\\[6pt]
 """ + authors + r"""
 \end{center}
-\noindent Sections S1 and S2 give the full account of the two supporting results that Section~""" + main_nums.get("sec:supporting", "") + r""" of the main paper summarises, and Section S3 holds tables and detail that support Sections III to VII of the main paper. Tables, figures and equations here are numbered with the prefix S; references to the main paper are written out. References are numbered separately for this document.
+\noindent Sections S1 and S2 give the full account of the two supporting results that Section~""" + main_nums.get("sec:supporting", "") + r""" of the main paper summarises, and Section S3 holds tables and detail that support Sections III to V of the main paper. Tables, figures and equations here are numbered with the prefix S; references to the main paper are written out. References are numbered separately for this document.
 """,
            text, "\n".join(bib), r"\end{document}", ""]
     for src in used:

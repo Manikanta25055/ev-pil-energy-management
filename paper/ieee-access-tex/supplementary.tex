@@ -19,15 +19,15 @@
 \begin{document}
 \begin{center}
 {\Large Supplementary Material}\\[4pt]
-{\large A Plant-Model Artefact Behind an 8\% Learned Electric-Vehicle Energy Saving: A Processor-in-the-Loop Audit}\\[6pt]
+{\large Why Rule-Based Energy Management Outperforms a Learned Policy in an Electric Vehicle: A Processor-in-the-Loop Audit}\\[6pt]
 Gonugondla Veera Manikanta, Swathi Tangi
 \end{center}
-\noindent Sections S1 and S2 give the full account of the two supporting results that Section~VI of the main paper summarises, and Section S3 holds tables and detail that support Sections III to VII of the main paper. Tables, figures and equations here are numbered with the prefix S; references to the main paper are written out. References are numbered separately for this document.
+\noindent Sections S1 and S2 give the full account of the two supporting results that Section~IV-G of the main paper summarises, and Section S3 holds tables and detail that support Sections III to V of the main paper. Tables, figures and equations here are numbered with the prefix S; references to the main paper are written out. References are numbered separately for this document.
 
 \section{ON-DEVICE FORECASTING: ACCURACY AGAINST COST}
 \label{sec:s-forecast}
 
-\PARstart{T}{his} section gives the full forecasting results summarised in Section VI-A of the main paper. A forecast of battery power for the next few seconds has to run on the same microcontroller as the control loop, so the question here is how accurate such a forecast can be and what each model costs on the ESP32-S3. The energy manager of Section V of the main paper did not use any of these forecasters. Accuracy was computed on the host from validation trips (host-simulated); timings marked target-measured were taken on the target. Models were chosen on the validation trips; the seven test trips were opened once, after that choice, and scored without refitting.
+\PARstart{T}{his} section gives the full forecasting results summarised in Section IV-G1 of the main paper. A forecast of battery power for the next few seconds has to run on the same microcontroller as the control loop, so the question here is how accurate such a forecast can be and what each model costs on the ESP32-S3. The energy manager of Section IV-C of the main paper did not use any of these forecasters. Accuracy was computed on the host from validation trips (host-simulated); timings marked target-measured were taken on the target. Models were chosen on the validation trips; the seven test trips were opened once, after that choice, and scored without refitting.
 
 \subsection{Task and Safeguards}
 
@@ -72,11 +72,11 @@ A physics-informed loss~\cite{raissi2019} and distillation from a larger teacher
 \section{SPEED ESTIMATION AND SENSOR-FAULT DETECTION}
 \label{sec:s-estimation}
 
-This section gives the full speed-loop results summarised in Section VI-B of the main paper. The one energy gain found in the study sits in the speed loop, a level below the energy manager of Section V of the main paper. Results are PIL-evaluated when the code ran on the ESP32-S3 in the processor-in-the-loop (PIL) arrangement, with computation times target-measured, and host-simulated when they ran on the host only. Faults were injected in software, and no physical accelerometer was used. The detector and fallback are evaluated as monitoring functions only; no ISO 26262 or safety-of-the-intended-functionality claim is made.
+This section gives the full speed-loop results summarised in Section IV-G2 of the main paper. The one energy gain found in the study sits in the speed loop, a level below the energy manager of Section IV-C of the main paper. Results are PIL-evaluated when the code ran on the ESP32-S3 in the processor-in-the-loop (PIL) arrangement, with computation times target-measured, and host-simulated when they ran on the host only. Faults were injected in software, and no physical accelerometer was used. The detector and fallback are evaluated as monitoring functions only; no ISO 26262 or safety-of-the-intended-functionality claim is made.
 
 \subsection{Where the Noise Loss Sits}
 
-Sensor noise raises the energy used under the rule-based manager. On US06 the energy, on the comparable scale of Section III of the main paper, rose from 190.98 Wh/km at the noise floor to 200.42 Wh/km at ten times the floor (PIL-evaluated). The speed loop turns the reading into a torque command at 100 Hz, so noise becomes alternating drive and brake commands. Either the manager decides worse on a noisy state, or the loop wastes energy on the reversals.
+Sensor noise raises the energy used under the rule-based manager. On US06 the energy, on the comparable scale of Section III-B of the main paper, rose from 190.98 Wh/km at the noise floor to 200.42 Wh/km at ten times the floor (PIL-evaluated). The speed loop turns the reading into a torque command at 100 Hz, so noise becomes alternating drive and brake commands. Either the manager decides worse on a noisy state, or the loop wastes energy on the reversals.
 
 Simulation supports the second reading: with the manager fixed, replacing only the speed estimate cut 200.3 to 190.6 Wh/km at ten times the noise and torque reversals from 1,342 to 83 per km (host-simulated, five seeds).
 
@@ -223,9 +223,9 @@ All & 120 of 120 & 0.83 \\
 \end{tabularx}
 \end{table}
 
-In the first campaign the bias-aware detector caught 40 of 40 faults within 0.32 s; the earlier detector caught 33 of 40 and raised 162 false alarms on one clean cycle. The 120 of 120 is these 40 faults repeated over three noise draws, so it counts software faults on a simulated sensor, not independent events. The flag dropped while the fault persisted in 47 of the 120 runs. No false alarm occurred in the one clean hour, which bounds the false-alarm rate below about 3 per hour at 95\% confidence; the criterion of under one per hour is therefore not demonstrated, and Table 2 of the main paper records it so. No step was late; the worst control computation was 74 \textmu{}s (target-measured).
+In the first campaign the bias-aware detector caught 40 of 40 faults within 0.32 s; the earlier detector caught 33 of 40 and raised 162 false alarms on one clean cycle. The 120 of 120 is these 40 faults repeated over three noise draws, so it counts software faults on a simulated sensor, not independent events. The flag dropped while the fault persisted in 47 of the 120 runs. No false alarm occurred in the one clean hour, which bounds the false-alarm rate below about 3 per hour at 95\% confidence; the criterion of under one per hour is therefore not demonstrated, and Table 4 of the main paper records it so. No step was late; the worst control computation was 74 \textmu{}s (target-measured).
 
-\section{ADDITIONAL DETAIL FOR SECTIONS III TO VII}
+\section{ADDITIONAL DETAIL FOR SECTIONS III TO V}
 \label{sec:s-tables}
 
 This section holds tables and detail that support the main paper but are not needed to follow it, in the order of the main paper. Each item is cited at its place there.
@@ -272,7 +272,7 @@ In the first corrected campaign seed 0, 1 or 2 is paired with the three levels o
 \subsection{Criteria Written With Data in Hand}
 \label{sec:s-criteria}
 
-Table~\ref{tab:supp-gates} lists the criteria fixed in advance for the speed estimator and the fault detectors of Section VI-B of the main paper, in the format of Table 2 of the main paper; H, P and T mark host-simulated, PIL-evaluated and target-measured outcomes.
+Table~\ref{tab:supp-gates} lists the criteria fixed in advance for the speed estimator and the fault detectors of Section IV-G2 of the main paper, in the format of Table 4 of the main paper; H, P and T mark host-simulated, PIL-evaluated and target-measured outcomes.
 
 \begin{table}[!t]
 \centering
@@ -315,10 +315,10 @@ G2 split into three parts & 08-30 & Pooled form failed all 7 trips & Thresholds 
 Delay settings excluded & 09-21 & Neither arm followed the cycle (25.7 to 43.4 m/s) & Rule: tracking error 1 m/s or more; 4 of 36 runs dropped \\
 Re-run above 16 dropped frames & 10-07 & Four rule cells run beside other jobs & 17 energy and 8 fault runs retaken (Table~\ref{tab:platform-ledger}) \\
 Deployed policy seed & 10-06 & Five retrained seeds & Lowest HWFET energy, seed 3; US06 not used \\
-Plant fix and added checks & 10-06 & Anomalies in campaign tables & 8.28\% gain withdrawn; audit of Section IV-H of the main paper added \\
+Plant fix and added checks & 10-06 & Anomalies in campaign tables & 8.28\% gain withdrawn; audit of Section III-F of the main paper added \\
 Second fault detector & 10-08 & Logged acceleration did not match the first detector's assumption & Offset state added; criteria recorded with it \\
-Retraining sweep and fault injection & 12-04 & Review: was the policy badly tuned; does the audit catch faults & Sections IV-H of the main paper and V of the main paper; no criterion, descriptive \\
-Second review round & 12-05 & Review: open the test trips; automatic mutants; reanalysis without retakes; equivalence test; refits & Test trips opened once; all results reported (Sections IV of the main paper to VI-B of the main paper and the supplementary material); no criterion, descriptive \\
+Retraining sweep and fault injection & 12-04 & Review: was the policy badly tuned; does the audit catch faults & Sections IV-E of the main paper and V-D of the main paper; no criterion, descriptive \\
+Second review round & 12-05 & Review: open the test trips; automatic mutants; reanalysis without retakes; equivalence test; refits & Test trips opened once; all results reported (Sections IV of the main paper and V of the main paper and the supplementary material); no criterion, descriptive \\
 \hline
 \end{tabularx}
 \end{table*}
@@ -384,6 +384,32 @@ Test trips, opened once & G2 passes on 7 of 7; worst SOC error 1.19 pp & Final t
 \end{tabularx}
 \end{table}
 
+\subsection{The Audit Checks}
+\label{sec:s-checks}
+
+Table~\ref{tab:plant-checks} gives, for each check of the physical-consistency audit, the actuator path it exercised, what it showed and what it leaves untested. Faulty means the pre-fix model loaded from the version history; every entry is host-simulated.
+
+\begin{table*}[!t]
+\centering
+\caption{The physical-consistency audit: purpose, path exercised, result and coverage of each check.}
+\label{tab:plant-checks}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}XXXXXX@{}}
+\hline
+\textbf{Group} & \textbf{Check} & \textbf{Purpose} & \textbf{Path exercised} & \textbf{Observed} & \textbf{Coverage} \\
+\hline
+(i) Limits and conservation & Traction never exceeds what the battery supplied; a binding limit removes torque & Billed and delivered power must agree & Discharge-power ceiling; pack current limit & Faulty fails; corrected passes four unit tests and one cycle test & Tested \\
+(i) Limits and conservation & Regeneration boundary against an oracle that does not call the plant helpers & Braking split, charge-current and SOC limits, terminal-port energy & Regeneration and charging & Seven cases pass on the corrected model & Tested, corrected model only \\
+(ii) Controller-free sweep & Constant ceiling held over US06; energy and distance must fall together & A saving must carry a physical cost & Discharge-power ceiling, 5 to 250 kW & Faulty: 8.05 Wh/km at 5 kW, distance unchanged. Corrected: 156.16 Wh/km over 4.453 km & Tested \\
+(ii) Controller-free sweep & Same sweep for the regeneration blend and the heater derate & As above & Blend 0 to 1; shed 0 to 0.3 & Silent on the corrected model; flags the planted blend and shed faults & Tested under fault injection \\
+(iii) Non-binding invariance & A limit that does not bind leaves every output unchanged & A fix must not move unaffected arms & 250 kW against open ceiling; rule arm; DP reference & Bit-identical; rule arm +0.07\% on the target; all 28 stored results reproduced & Tested \\
+(iv) Reference anomaly & A learned result well past a feasible reference on the same model opens an audit & Flag results the action space should not allow & All three actions together & Triggered: 176.71 against 190.39 Wh/km; under F01 at full budget, 3 of 5 seeds & Applied once after the fact; weakest group \\
+\hline
+\end{tabularx}
+\end{table*}
+
 \subsection{The Reference Trigger at Full Budget}
 \label{sec:s-groupiv}
 
@@ -394,9 +420,9 @@ The half budget was then removed, for the original fault. Replayed on the correc
 
 The code was changed only where it cannot run as published: placeholder data paths were filled in, and an interpolation routine that current SciPy has removed was replaced by bilinear interpolation clamped at the grid edge.
 
-Group (i) found three limits that are computed but not enforced. The model flags operation beyond the pack current limit and the engine torque limit, but the flag enters neither the dynamics nor the reward. The SOC update is clamped at 0 and 1, so a pack driven empty keeps delivering power without changing its charge. And the battery current is computed with a fixed 0.8 Ω in place of twice the internal resistance, which understates current, and so the SOC change, by 2.1\% to 10.7\% over SOC 0.4 to 0.9.
+Group (i) found three limits that are computed but not enforced. The model flags operation beyond the pack current limit and the engine torque limit, but the flag enters neither the dynamics nor the reward. The SOC update is clamped at 0 and 1, so a pack driven empty keeps delivering power without changing its charge. And the battery current is computed with a fixed 0.8 \ensuremath{\Omega} in place of twice the internal resistance, which understates current, and so the SOC change, by 2.1\% to 10.7\% over SOC 0.4 to 0.9.
 
-Group (ii) shows what the clamp is worth. Table~\ref{tab:plant-learningems} compares a constant engine command of zero, with no controller in the loop, with the SAC actor the benchmark publishes for each cycle. The all-electric command emptied the pack and drove the rest of each cycle with SOC pinned at zero, drawing up to 1.40 kWh that was never billed, and on the benchmark's own score it beat the published policy on every cycle. This is the fault family of Section IV-D of the main paper: a limit that stops the bill but not the motion.
+Group (ii) shows what the clamp is worth. Table~\ref{tab:plant-learningems} compares a constant engine command of zero, with no controller in the loop, with the SAC actor the benchmark publishes for each cycle. The all-electric command emptied the pack and drove the rest of each cycle with SOC pinned at zero, drawing up to 1.40 kWh that was never billed, and on the benchmark's own score it beat the published policy on every cycle. This is the fault family of Section IV-A of the main paper: a limit that stops the bill but not the motion.
 
 \begin{table}[!t]
 \centering
@@ -454,16 +480,16 @@ Rule thresholds & see text & judgement; two equal plant limits \\
 
 Three qualifications bound what the test shows. The 12 conditions are one-factor-at-a-time variations around US06, chosen by design, not sampled from a population of driving conditions, so the inference covers these 12 conditions and does not generalise to others. With n = 12, p = 0.0005 is the smallest value the exact test can return: it says that every condition mean was positive, not that the effect is large. And the effect is about the size of the platform's run-to-run spread: the median paired difference of 0.50\% compares with a median of 0.29\% and a largest value of 0.67\% for the rule arm's own spread across the three draws of a condition, and the mean difference exceeds that spread in 8 of the 12 conditions. An exact Wilcoxon version of the two one-sided tests (TOST) procedure~\cite{schuirmann1987} asks the converse question, whether the arms are equivalent. At margins of $\pm$0.5\% and $\pm$1\% equivalence is not shown (upper one-sided p = 0.66 and 0.12), because of the downhill and 10x-noise conditions. Without those two the median falls to 0.42\%, the learned arm is still higher in 10 of 10 (p = 0.002), and equivalence within $\pm$1\% is shown (p = 0.001) but not within $\pm$0.5\% (PIL-evaluated). On the ten ordinary conditions, then, the learned policy is within 1\% of the rules and measurably worse; on the two stressed conditions it is several percent worse.
 
-The retake rule and the delay exclusion were both set after results were seen, and the learned arm needed more retakes among the 24 new runs. The test was therefore repeated with neither. Using the first attempt of every cell, whatever its dropped frames, the learned policy is higher in 12 of 12 conditions (median +0.57\%, p = 0.0005) and in 31 of 36 paired runs. Adding the two delay conditions of the single-draw campaign, where neither arm followed the cycle (tracking errors of 25.7 to 43.4 m/s) and the differences were +8.2\% and -5.7\%, gives 13 of 14 (p = 0.009). Over all three draws, first attempts above 16 dropped frames were equally frequent in the two arms, 8 of 36 each, and the median count was lower for the learned arm (4 against 10); four of the rule arm's eight were runs made beside other host jobs. The 8 against 4 among the new runs is therefore not an arm effect that the records support, and frames are unrelated to the energy difference (r = -0.03). The policy acts deterministically at evaluation (the mean action of the trained actor), so no evaluation-time action noise enters the comparison. Table 4 of the main paper gives means of three seeds per arm; the range is (max - min)/min of the learned arm, and Nominal is the mixed setting.
+The retake rule and the delay exclusion were both set after results were seen, and the learned arm needed more retakes among the 24 new runs. The test was therefore repeated with neither. Using the first attempt of every cell, whatever its dropped frames, the learned policy is higher in 12 of 12 conditions (median +0.57\%, p = 0.0005) and in 31 of 36 paired runs. Adding the two delay conditions of the single-draw campaign, where neither arm followed the cycle (tracking errors of 25.7 to 43.4 m/s) and the differences were +8.2\% and -5.7\%, gives 13 of 14 (p = 0.009). Over all three draws, first attempts above 16 dropped frames were equally frequent in the two arms, 8 of 36 each, and the median count was lower for the learned arm (4 against 10); four of the rule arm's eight were runs made beside other host jobs. The 8 against 4 among the new runs is therefore not an arm effect that the records support, and frames are unrelated to the energy difference (r = -0.03). The policy acts deterministically at evaluation (the mean action of the trained actor), so no evaluation-time action noise enters the comparison. Table 2 of the main paper gives means of three seeds per arm; the range is (max - min)/min of the learned arm, and Nominal is the mixed setting.
 
 \subsection{Retraining Sweep on the Target, and Link Loss}
 \label{sec:s-sweep}
 
-The retraining sweep of Section V-G of the main paper is shown in Fig.~\ref{fig:sac-sweep}; each point is one seed, and a positive value means the learned policy used more energy (host-simulated, corrected model).
+The retraining sweep of Section IV-E of the main paper is shown in Fig.~\ref{fig:sac-sweep}; each point is one seed, and a positive value means the learned policy used more energy (host-simulated, corrected model).
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig-sac-sweep.png}
+\includegraphics[width=\columnwidth]{figures/fig-sac-sweep.pdf}
 \caption{Learned minus rule-based energy for 23 retrained policies on four cycles.}
 \label{fig:sac-sweep}
 \end{figure}

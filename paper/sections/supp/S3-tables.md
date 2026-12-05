@@ -1,4 +1,4 @@
-# ADDITIONAL DETAIL FOR SECTIONS III TO VII {#sec:s-tables}
+# ADDITIONAL DETAIL FOR SECTIONS III TO V {#sec:s-tables}
 
 This section holds tables and detail that support the main paper but are not needed to follow it, in the order of the main paper. Each item is cited at its place there.
 
@@ -57,8 +57,8 @@ Table: tab:platform-revisions | Rules and revisions made after results were seen
 | Deployed policy seed | 10-06 | Five retrained seeds | Lowest HWFET energy, seed 3; US06 not used |
 | Plant fix and added checks | 10-06 | Anomalies in campaign tables | 8.28% gain withdrawn; audit of Section @sec:checks added |
 | Second fault detector | 10-08 | Logged acceleration did not match the first detector's assumption | Offset state added; criteria recorded with it |
-| Retraining sweep and fault injection | 12-04 | Review: was the policy badly tuned; does the audit catch faults | Sections @sec:checks and @sec:ems; no criterion, descriptive |
-| Second review round | 12-05 | Review: open the test trips; automatic mutants; reanalysis without retakes; equivalence test; refits | Test trips opened once; all results reported (Sections @sec:plant to @sec:estimation and the supplementary material); no criterion, descriptive |
+| Retraining sweep and fault injection | 12-04 | Review: was the policy badly tuned; does the audit catch faults | Sections @sec:sweep and @sec:fault-injection; no criterion, descriptive |
+| Second review round | 12-05 | Review: open the test trips; automatic mutants; reanalysis without retakes; equivalence test; refits | Test trips opened once; all results reported (Sections @sec:results and @sec:validation and the supplementary material); no criterion, descriptive |
 
 ## Parameters of the Vehicle Model
 
@@ -97,6 +97,20 @@ Table: tab:plant-validity | Validity of the vehicle model and its consequence fo
 | One-at-a-time sensitivity, 6 variants on 2 cycles plus nominal | Learned higher in all 14 runs, by 0.12% to 0.81% | Paired ranking held; interactions untested |
 | Drag fixed at the published 0.29 | Rolling coefficient 1.5 times coastdown; G2 fails on 1 validation and 1 test trip | Learned higher in all 21 runs, by 0.16% to 1.43% |
 | Test trips, opened once | G2 passes on 7 of 7; worst SOC error 1.19 pp | Final test passed; still winter trips only |
+
+## The Audit Checks {#sec:s-checks}
+
+Table @tab:plant-checks gives, for each check of the physical-consistency audit, the actuator path it exercised, what it showed and what it leaves untested. Faulty means the pre-fix model loaded from the version history; every entry is host-simulated.
+
+Table: tab:plant-checks | The physical-consistency audit: purpose, path exercised, result and coverage of each check. | width=page
+| Group | Check | Purpose | Path exercised | Observed | Coverage |
+|---|---|---|---|---|---|
+| (i) Limits and conservation | Traction never exceeds what the battery supplied; a binding limit removes torque | Billed and delivered power must agree | Discharge-power ceiling; pack current limit | Faulty fails; corrected passes four unit tests and one cycle test | Tested |
+| (i) Limits and conservation | Regeneration boundary against an oracle that does not call the plant helpers | Braking split, charge-current and SOC limits, terminal-port energy | Regeneration and charging | Seven cases pass on the corrected model | Tested, corrected model only |
+| (ii) Controller-free sweep | Constant ceiling held over US06; energy and distance must fall together | A saving must carry a physical cost | Discharge-power ceiling, 5 to 250 kW | Faulty: 8.05 Wh/km at 5 kW, distance unchanged. Corrected: 156.16 Wh/km over 4.453 km | Tested |
+| (ii) Controller-free sweep | Same sweep for the regeneration blend and the heater derate | As above | Blend 0 to 1; shed 0 to 0.3 | Silent on the corrected model; flags the planted blend and shed faults | Tested under fault injection |
+| (iii) Non-binding invariance | A limit that does not bind leaves every output unchanged | A fix must not move unaffected arms | 250 kW against open ceiling; rule arm; DP reference | Bit-identical; rule arm +0.07% on the target; all 28 stored results reproduced | Tested |
+| (iv) Reference anomaly | A learned result well past a feasible reference on the same model opens an audit | Flag results the action space should not allow | All three actions together | Triggered: 176.71 against 190.39 Wh/km; under F01 at full budget, 3 of 5 seeds | Applied once after the fact; weakest group |
 
 ## The Reference Trigger at Full Budget {#sec:s-groupiv}
 

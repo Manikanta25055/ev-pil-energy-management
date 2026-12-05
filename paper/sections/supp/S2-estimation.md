@@ -4,7 +4,7 @@ This section gives the full speed-loop results summarised in Section @sec:estima
 
 ## Where the Noise Loss Sits
 
-Sensor noise raises the energy used under the rule-based manager. On US06 the energy, on the comparable scale of Section @sec:platform, rose from 190.98 Wh/km at the noise floor to 200.42 Wh/km at ten times the floor (PIL-evaluated). The speed loop turns the reading into a torque command at 100 Hz, so noise becomes alternating drive and brake commands. Either the manager decides worse on a noisy state, or the loop wastes energy on the reversals.
+Sensor noise raises the energy used under the rule-based manager. On US06 the energy, on the comparable scale of Section @sec:controllers, rose from 190.98 Wh/km at the noise floor to 200.42 Wh/km at ten times the floor (PIL-evaluated). The speed loop turns the reading into a torque command at 100 Hz, so noise becomes alternating drive and brake commands. Either the manager decides worse on a noisy state, or the loop wastes energy on the reversals.
 
 Simulation supports the second reading: with the manager fixed, replacing only the speed estimate cut 200.3 to 190.6 Wh/km at ten times the noise and torque reversals from 1,342 to 83 per km (host-simulated, five seeds).
 
