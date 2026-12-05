@@ -52,6 +52,18 @@ ONSET_INDEX = (2, 5)            # of the eight registered test onsets
 DIAG_PERIOD_S = 0.5
 
 
+def clean_only_cases(n: int, seed_offset: int) -> list[se.Case]:
+    """Plan item B3 (2026-10-14 measurement plan, run 2026-12-05): extra clean
+    runs, no fault, the wander and white acceleration cases alternating, each
+    with its own noise draw, to tighten the false-alarm bound."""
+    base = [c for c in cases() if not c.fault]
+    out = []
+    for k in range(n):
+        c = base[k % len(base)]
+        out.append(replace(c, seed=c.seed + seed_offset + k))
+    return out
+
+
 def cases(seed_offset: int = 0) -> list[se.Case]:
     """The fault runs, then the clean cycles. `seed_offset` gives the same
     cases other draws of noise and of acceleration wander: a repeat."""
@@ -224,6 +236,8 @@ def main() -> int:
                          "registered test, train and validation seeds only "
                          "below 400")
     ap.add_argument("--no-reset", action="store_true")
+    ap.add_argument("--clean-only", type=int, default=0,
+                    help="run this many clean cases only (plan item B3)")
     ap.add_argument("--probe", action="store_true",
                     help="run five seconds and print what image the board "
                          "holds; writes nothing")
@@ -244,7 +258,8 @@ def main() -> int:
                           "steps": r["steps"]}), flush=True)
         return 0
 
-    todo = cases(args.seed_offset)
+    todo = (clean_only_cases(args.clean_only, args.seed_offset)
+            if args.clean_only else cases(args.seed_offset))
     path = Path(args.out_json)
     runs = json.loads(path.read_text())["runs"] if path.exists() else []
     done = {key_of(r) for r in runs}

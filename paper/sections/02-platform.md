@@ -31,24 +31,34 @@ Five repeats of the shipped image gave 16, 4, 6, 9 and 9 dropped frames, or 8.8 
 
 ## Terms and Repetition
 
-An arm is a controller under test, and a setting (or cell) is one scenario level; the campaign sweeps six factors one at a time from a US06 baseline, at three levels each, for 36 runs across two arms. The two nonzero communication-delay settings, four runs, were excluded afterwards (Table @tab:platform-revisions), leaving 32 runs in 16 valid settings. Five of the 16 are the same nominal US06 condition reached from different factors; the valid set holds 12 distinct conditions.
+Table @tab:platform-terms defines the terms the paper uses for its experiments. The campaign sweeps six factors one at a time from a US06 baseline, at three levels each, for 36 runs across two arms. The two nonzero communication-delay settings, four runs, were excluded afterwards (Table @tab:platform-revisions), leaving 32 runs in 16 valid settings. Five of the 16 are the same nominal US06 condition reached from different factors, so the valid set holds 12 distinct conditions. Sensor noise is Gaussian; at the floor its standard deviation is 0.02 m/s on the speed reading and 0.05 m/s² on acceleration, so ten times the floor is 0.2 m/s on speed.
 
-Energy is reported on the comparable scale: cabin heating that a controller sheds is added back at the energy it saved, and arms are ranked on the sum in Wh/km. Raw consumption would reward switching the heating off.
+Table: tab:platform-terms | Terms used for the experiments. | width=col
+| Term | Meaning |
+|---|---|
+| Arm | One controller under test (rule-based or learned energy manager; baseline loop, low-pass filter or Kalman estimator) |
+| Setting, cell | One factor at one level, run once per arm in a campaign |
+| Condition | A distinct physical scenario; several settings can be the same condition |
+| Draw | One noise realisation, set by a seed; draws 0, 100 and 200 are paired across arms |
+| Block | The runs of the estimator study that share one pair of noise seeds |
+| Campaign | One pass over all cells on the target with one firmware image per arm |
+| Retake | A run repeated because the first attempt exceeded 16 dropped frames |
+| Comparable scale | Battery energy plus shed cabin heat charged back at the energy it saved, in Wh/km |
 
 In the first corrected campaign seed 0, 1 or 2 is paired with the three levels of each factor, so within a factor the noise level is confounded with the seed, and since the plant and both controllers are deterministic, a repeat with the same seed replays the same noise. The later repeats add seed offsets of 100 and 200, giving three independent draws per condition.
 
-Table @tab:platform-ledger counts every energy-comparison run on the target and the reason any run left the analysed set; the run-level list, with source file and seed, is in the repository (Data and Code Availability). Analysed runs include two offset-100 retakes that exceeded 16 dropped frames again and stand, since the rule allows one retake; the earlier campaigns predate the frame rule, and one sweep-pick run was cut off by a host restart and taken again.
+Table @tab:platform-ledger counts every energy-comparison run on the target and the reason any run left the analysed set; the run-level list, with source file and seed, is in the repository (Data and Code Availability). Analysed runs include two offset-100 retakes that exceeded 16 dropped frames again and stand, since the rule allows one retake. The earlier campaigns predate the frame rule. One sweep-pick run was cut off by a host restart and taken again; it is the only run in the Other column.
 
 Table: tab:platform-ledger | Energy-comparison runs on the target and the reason any run left the analysed set. | width=col
-| Campaign | Attempted | Delay excluded | Set aside, frames | Analysed |
-|---|---|---|---|---|
-| Earlier, faulty model | 36 | 4 | 0 | 32 |
-| Earlier repeat, faulty model | 36 | 4 | 0 | 32 |
-| Corrected, seed offset 0 | 40 | 4 | 4 | 32 |
-| Corrected, seed offset 100 | 31 | 0 | 7 | 24 |
-| Corrected, seed offset 200 | 29 | 0 | 5 | 24 |
-| Speed-estimator blocks | 13 | 0 | 1 | 12 |
-| Sweep pick, seed offset 100 | 13 | 0 | 0 | 12 |
+| Campaign | Attempted | Delay excluded | Set aside, frames | Other | Analysed |
+|---|---|---|---|---|---|
+| Earlier, faulty model | 36 | 4 | 0 | 0 | 32 |
+| Earlier repeat, faulty model | 36 | 4 | 0 | 0 | 32 |
+| Corrected, seed offset 0 | 40 | 4 | 4 | 0 | 32 |
+| Corrected, seed offset 100 | 31 | 0 | 7 | 0 | 24 |
+| Corrected, seed offset 200 | 29 | 0 | 5 | 0 | 24 |
+| Speed-estimator blocks | 13 | 0 | 1 | 0 | 12 |
+| Sweep pick, seed offset 100 | 13 | 0 | 0 | 1 | 12 |
 
 Anything written twice, in Python and in C, has a parity test; a policy network of the deployed shape matches its NumPy original to 2.12e-06. The host is kept idle during a campaign.
 
@@ -56,35 +66,38 @@ Anything written twice, in Python and in C, has a parity test; a policy network 
 
 A criterion is written down before the experiment it governs. A result that misses it is reported as a miss. The five gate criteria were committed on 2026-08-30 with the design specification, before the commit that records the first gate measurement later that day. The criteria for the speed estimator and the first fault detector were committed on 2026-10-06, before any arm was run. Those for the bias-aware detector were committed on 2026-10-08 in the same commit as its code, so they did not precede the detector itself, whose step threshold was tuned on training data only. The 2026-10-14 measurement round was planned and committed before its runs.
 
-Table @tab:platform-gates holds every such criterion in the paper, with dates in 2026; six are missed. The comparison of the two energy managers had no outcome criterion; its acceptance rule, dated 2026-09-21, required only that the 36 runs be recorded, and no later record adds one, so the comparison is descriptive (Section @sec:ems). A ridge regression passed G4 before any proposed forecaster existed. In Table @tab:platform-gates, H marks a host-simulated outcome, P a PIL-evaluated one and T a target-measured one.
+Table @tab:platform-gates holds every such criterion in the paper, with dates in 2026; six are missed and one is met only in part. A date before the experiment does not mean that no related data existed. The Data seen column records, from the repository history, whether results bearing on the criterion had been seen when it was written. Three later criteria were written with related data in hand. The headroom gaps of the rules on the earlier model were known from week 7, and the rules' ceiling never bound, so the corrected gaps were expected to match. The three-draw test pools the seed-0 draw, which had already shown 11 of 12. The low-pass rule was written after the Kalman estimator had run on the target. For G2, Part A's 50% torque bound was committed in the same commit as the per-trip torque results, including the worst case of 48.6%, and the record does not show that the bound came first (Table @tab:platform-revisions). These criteria are therefore weaker evidence than those fixed blind, and the Data seen column says so.
 
-Table: tab:platform-gates | Criteria fixed in advance, with the date of each record and its outcome. | width=page
-| Id | Criterion fixed in advance | Fixed | Outcome |
-|---|---|---|---|
-| G1 | 0.1 M multiply-accumulates in 20 ms or less | 08-30 | Pass: 3.30 ms (T) |
-| G2 | Power RMSE within 10% of mean; final SOC within 2 points | 08-30 | Fail on 1 of 7 trips: SOC 2.45 (H) |
-| G3 | Period jitter at the 99th percentile 1 ms or less; zero dropped frames in 10 min | 08-30 | Jitter pass, 25 µs; frames fail, 4 to 16 per run (T) |
-| G4 | RMSE at 3 s 10% below persistence | 08-30 | Pass: 14.5% for the weakest model (H) |
-| G5 | 40 ms or less; model plus arena 300 KB or less | 08-30 | Pass: 36.46 ms, 28,894 B; converted model not run on target (T) |
-| Ablations | Null result accepted for physics loss and forecast inputs | 08-30 | Both null (H) |
-| Headroom | Rules within 0.5% of the DP reference, corrected plant | 10-14 | Met: 0.01% to 0.16% (H) |
-| Sensitivity | Sign of learned minus rules unchanged in every plant variant | 10-14 | Met: learned worse in 14 of 14 (H) |
-| Three draws | Learned higher if exact Wilcoxon p < 0.05 over 12 conditions | 10-14 | Met: 12 of 12, p = 0.0005 (P) |
-| Estimator | Clean energy within 0.2%; clean tracking within 0.005 m/s; half of 10x loss recovered; tracking below 0.1 m/s | 10-06 | Pass, fail (0.0193 against 0.0104 m/s on UDDS), pass, pass (P) |
-| Low-pass | Credit filtering in general if low-pass recovers at least as much as Kalman | 10-14 | Not met by 0.47 and 0.07 Wh/km, within run spread (P) |
-| Detector 1 | No false alarm on a healthy sensor | 10-06 | Fail: 1 on the target (P) |
-| Detector 2 | Every named fault within 0.5 s; under 1 false alarm per clean hour | 10-08 | Host not met, 551 and 533 of 560 (H); target met, 120 of 120 (P) |
-| Detector 2, logs | Same alarm limit on 70 logged trips | 10-14 | 10 Hz met, 0.99 per hour, flag up 59%; 100 Hz interpolated fail, 16.2 per hour (H) |
+The comparison of the two energy managers had no outcome criterion; its acceptance rule, dated 2026-09-21, required only that the 36 runs be recorded, and no later record adds one, so the comparison is descriptive (Section @sec:ems). A ridge regression passed G4 before any proposed forecaster existed. In Table @tab:platform-gates, H marks a host-simulated outcome, P a PIL-evaluated one and T a target-measured one.
 
-Table @tab:platform-revisions records each rule or revision made after results were seen. The re-run rule and the delay exclusion are judgement calls. The origin of the 16-frame threshold is not recorded; it equals the largest count among the five G3 repeats, but the record does not say it came from them.
+Table: tab:platform-gates | Criteria fixed in advance, with the date of each record, whether related data had been seen, and the outcome. | width=page
+| Id | Criterion fixed in advance | Fixed | Data seen | Outcome |
+|---|---|---|---|---|
+| G1 | 0.1 M multiply-accumulates in 20 ms or less | 08-30 | No | Pass: 3.30 ms (T) |
+| G2 | Power RMSE within 10% of mean; final SOC within 2 points | 08-30 | Part A bound: yes | Validation: fail on 1 of 7 trips, SOC 2.45 (H). Test, opened 12-05: pass on 7 of 7 (H) |
+| G3 | Period jitter at the 99th percentile 1 ms or less; zero dropped frames in 10 min | 08-30 | No | Jitter pass, 25 µs; frames fail, 4 to 16 per run (T) |
+| G4 | RMSE at 3 s 10% below persistence | 08-30 | No | Pass: 14.5% for the weakest model (H) |
+| G5 | 40 ms or less; model plus arena 300 KB or less | 08-30 | No | Partial: 36.46 ms and 28,894 B pass; converted model not run on target (T) |
+| Ablations | Null result accepted for physics loss and forecast inputs | 08-30 | No | Both null (H) |
+| Headroom | Rules within 0.5% of the DP reference, corrected plant | 10-14 | Yes, earlier model | Met: 0.01% to 0.16% (H); the same gaps hold against the lower bound of Section @sec:ems (H) |
+| Sensitivity | Sign of learned minus rules unchanged in every plant variant | 10-14 | Nominal model only | Met: learned worse in 14 of 14 runs (H) |
+| Three draws | Learned higher if exact Wilcoxon p < 0.05 over 12 conditions | 10-14 | Yes, seed-0 draw | Met: 12 of 12, p = 0.0005 (P) |
+| Estimator | Clean energy within 0.2%; clean tracking within 0.005 m/s; half of 10x loss recovered; tracking below 0.1 m/s | 10-06 | No | Pass, fail (0.0193 against 0.0104 m/s on UDDS), pass, pass (P) |
+| Low-pass | Credit filtering in general if low-pass recovers at least as much as Kalman | 10-14 | Kalman arm only | Not met by 0.47 and 0.07 Wh/km, within run spread (P) |
+| Detector 1 | No false alarm on a healthy sensor | 10-06 | No | Fail: 1 in 1.26 h with white acceleration noise (P); 162 in one clean cycle with a wandering channel (P) |
+| Detector 2 | Every named fault within 0.5 s; under 1 false alarm per clean hour | 10-08 | Training data | Host not met, 551 and 533 of 560 (H); target faults 120 of 120 (P); false alarms not demonstrated: 0 in 1 clean hour bounds the rate below about 3 per hour (P) |
+| Detector 2, logs | Same alarm limit on 70 logged trips | 10-14 | First detector only | 10 Hz met, 0.99 per hour, flag up 59%; 100 Hz interpolated fail, 16.2 per hour (H) |
+
+Table @tab:platform-revisions records each rule or revision made after results were seen, and the opening of the sealed test trips. The re-run rule and the delay exclusion are judgement calls; Section @sec:ems repeats the main test without either. The origin of the 16-frame threshold is not recorded; it equals the largest count among the five G3 repeats, but the record does not say it came from them.
 
 Table: tab:platform-revisions | Rules and revisions made after results were seen. | width=page
 | Change | Recorded | Prompt | Effect |
 |---|---|---|---|
-| G2 split into three parts | 08-30 | Pooled form failed all 7 trips | Thresholds kept, torque bound added; 1 of 7 fails |
+| G2 split into three parts | 08-30 | Pooled form failed all 7 trips | Thresholds kept; torque bound of 50% added in the commit that holds the torque results (worst 48.6%); 1 of 7 fails |
 | Delay settings excluded | 09-21 | Neither arm followed the cycle (25.7 to 43.4 m/s) | Rule: tracking error 1 m/s or more; 4 of 36 runs dropped |
 | Re-run above 16 dropped frames | 10-07 | Four rule cells run beside other jobs | 17 energy and 8 fault runs retaken (Table @tab:platform-ledger) |
 | Deployed policy seed | 10-06 | Five retrained seeds | Lowest HWFET energy, seed 3; US06 not used |
 | Plant fix and added checks | 10-06 | Anomalies in campaign tables | 8.28% gain withdrawn; audit of Section @sec:checks added |
 | Second fault detector | 10-08 | Logged acceleration did not match the first detector's assumption | Offset state added; criteria recorded with it |
 | Retraining sweep and fault injection | 12-04 | Review: was the policy badly tuned; does the audit catch faults | Sections @sec:checks and @sec:ems; no criterion, descriptive |
+| Second review round | 12-05 | Review: open the test trips; automatic mutants; reanalysis without retakes; equivalence test; refits | Test trips opened once; all results reported (Sections @sec:plant to @sec:estimation and the supplementary material); no criterion, descriptive |

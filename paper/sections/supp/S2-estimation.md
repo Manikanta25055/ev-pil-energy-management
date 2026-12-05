@@ -1,6 +1,6 @@
-# SPEED ESTIMATION AND SENSOR-FAULT DETECTION {#sec:estimation}
+# SPEED ESTIMATION AND SENSOR-FAULT DETECTION {#sec:s-estimation}
 
-This section is a supporting result. The one energy gain found in the study sits in the speed loop, a level below the energy manager of Section @sec:ems. Results are PIL-evaluated when the code ran on the ESP32-S3 in the processor-in-the-loop (PIL) arrangement, with computation times target-measured, and host-simulated when they ran on the host only. Faults were injected in software, and no physical accelerometer was used. The detector and fallback are evaluated as monitoring functions only; no ISO 26262 or safety-of-the-intended-functionality claim is made.
+This section gives the full speed-loop results summarised in Section @sec:estimation. The one energy gain found in the study sits in the speed loop, a level below the energy manager of Section @sec:ems. Results are PIL-evaluated when the code ran on the ESP32-S3 in the processor-in-the-loop (PIL) arrangement, with computation times target-measured, and host-simulated when they ran on the host only. Faults were injected in software, and no physical accelerometer was used. The detector and fallback are evaluated as monitoring functions only; no ISO 26262 or safety-of-the-intended-functionality claim is made.
 
 ## Where the Noise Loss Sits
 
@@ -14,7 +14,11 @@ The estimator is a Kalman filter [@kalman1960] over the speed $v$ and an unknown
 
 $$ \hat{v}^{-}_{k} = \hat{v}_{k-1} + \left[ a_{m}(\hat{v}_{k-1}, \tau_{k-j}) + \hat{d}_{k-1} \right] \Delta t, \qquad \hat{d}^{-}_{k} = \hat{d}_{k-1} $$ {#eq:estimation-predict}
 
-Here $j = 1$ in the host loop, $j = 2$ on the target, and $\Delta t$ is 10 ms. Process allowances of $q = 0.002$ m/s and $q_{d} = 0.02$ m/s² were set on the first 600 s of the urban training cycle. The measurement $z_{k}$ corrects both states, with a variance $r^{2}$ re-estimated from the jitter of the reading.
+Here $j = 1$ in the host loop, $j = 2$ on the target, and $\Delta t$ is 10 ms. The covariance $P$ of the two states is carried forward with the transition matrix of a speed driven by a constant acceleration, and the process noise is diagonal.
+
+$$ P^{-}_{k} = F P_{k-1} F^{\top} + Q, \qquad F = \begin{bmatrix} 1 & \Delta t \\ 0 & 1 \end{bmatrix}, \qquad Q = \begin{bmatrix} q^{2} & 0 \\ 0 & q_{d}^{2} \end{bmatrix} $$ {#eq:estimation-cov}
+
+The process allowances $q = 0.002$ m/s and $q_{d} = 0.02$ m/s² are per step and were set on the first 600 s of the urban training cycle. The measurement $z_{k}$ corrects both states, with a variance $r^{2}$ re-estimated from the jitter of the reading, and the covariance is then updated as $P_{k} = (I - K_{k} H) P^{-}_{k}$ with $H = [1 \; 0]$ and gain $K_{k} = P^{-}_{k} H^{\top} / S_{k}$.
 
 $$ \nu_{k} = z_{k} - \hat{v}^{-}_{k}, \quad S_{k} = P^{-}_{vv} + r^{2}, \quad \hat{v}_{k} = \hat{v}^{-}_{k} + \frac{P^{-}_{vv}}{S_{k}} \nu_{k}, \quad \hat{d}_{k} = \hat{d}^{-}_{k} + \frac{P^{-}_{vd}}{S_{k}} \nu_{k} $$ {#eq:estimation-update}
 
@@ -46,6 +50,25 @@ Table: tab:estimation-lowpass | Baseline loop, low-pass filter and Kalman estima
 
 Most of the recovery belongs to filtering as such. Against the baseline of the same block the low-pass filter recovered 9.53 and 10.14 Wh/km and the estimator 10.01 and 10.21. The estimator's extra 0.47 and 0.07 Wh/km is of the order of run-to-run spread; the baseline's floor moved 0.26 Wh/km between blocks. The rule fixed beforehand would have credited filtering in general only if the low-pass filter recovered at least as much, so it is formally not met, but the margin does not justify crediting the energy recovery to the Kalman structure. The difference shows at the floor. The low-pass filter's clean energy was 0.38% and 0.53% above the baseline floor, and its clean tracking error was about three times higher, 0.107 against 0.023 to 0.045 m/s. What the estimator adds, on this evidence, is filtering without that clean-condition cost, on US06 and the seeds tested.
 
+Two further questions were put to the host, on US06 under the rule-based manager with five noise seeds per cell (host-simulated). The noise floor is white noise of standard deviation 0.02 m/s on the speed reading. The first question is whether the loss belongs to the tuning of the speed controller. The shipped loop is a proportional-integral-derivative (PID) controller whose derivative term is already low-passed with a 0.05 s time constant, and on the host it lost 9.74 Wh/km at ten times the floor, close to the 9.44 to 9.73 Wh/km measured on the target. Removing the derivative cut the loss to 5.71 Wh/km. Cutting the proportional gain to a third of its shipped 120 N·m per m/s cut it to 1.95 Wh/km, with the floor tracking error unchanged at 0.003 m/s on this cycle. Part of the loss is therefore a tuning choice, and a retuned controller is a cheaper partial remedy than an estimator; its effect on disturbance rejection and on other cycles was not tested.
+
+The second question is whether a better-tuned low-pass filter closes the gap to the estimator. No smoothing constant does both jobs. A heavy filter (0.05 to 0.1) held the loss to 0.20 to 0.32 Wh/km but raised the floor energy by 0.20% to 0.59% and the floor tracking error 30 to 65 times; a light one (0.3 to 0.5) kept the floor but lost 1.26 to 2.75 Wh/km. The Kalman estimator lost 0.10 Wh/km, and 0.03 Wh/km with the lower proportional gain, from floor energies within 0.01 Wh/km of the lowest in the table. Table @tab:estimation-tuning gives every arm.
+
+Table: tab:estimation-tuning | Speed-loop tuning variants and low-pass constants against the Kalman estimator on US06. | width=col
+| Arm | Floor, Wh/km | 10x, Wh/km | Loss, Wh/km | Floor RMSE, m/s |
+|---|---|---|---|---|
+| PID as shipped, raw reading | 190.52 | 200.26 | +9.74 | 0.003 |
+| PID, no derivative | 190.50 | 196.21 | +5.71 | 0.003 |
+| PID, derivative filter 0.2 s | 190.51 | 197.24 | +6.74 | 0.003 |
+| PID, proportional gain 40 | 190.48 | 192.42 | +1.95 | 0.003 |
+| Low-pass 0.05 | 191.65 | 191.85 | +0.20 | 0.195 |
+| Low-pass 0.1 | 190.91 | 191.23 | +0.32 | 0.092 |
+| Low-pass 0.2 | 190.65 | 191.37 | +0.72 | 0.041 |
+| Low-pass 0.3 | 190.58 | 191.84 | +1.26 | 0.024 |
+| Low-pass 0.5 | 190.53 | 193.27 | +2.75 | 0.011 |
+| Kalman | 190.47 | 190.58 | +0.10 | 0.003 |
+| Kalman, proportional gain 40 | 190.46 | 190.49 | +0.03 | 0.003 |
+
 One criterion fixed before the run failed: clean tracking on UDDS missed its 0.005 m/s bound by 0.004 m/s, within the 0.011 m/s spread of two baseline floor runs; it stays a failure because the bound was set first.
 
 ## Bias-Aware Fault Detector
@@ -72,4 +95,4 @@ Table: tab:estimation-faults | Injected faults caught within 0.5 s on the target
 | Offset +3.0 m/s | 24 of 24 | 0.66 |
 | All | 120 of 120 | 0.83 |
 
-In the first campaign the bias-aware detector caught 40 of 40 faults within 0.32 s; the earlier detector caught 33 of 40 and raised 162 false alarms on one clean cycle. The 120 of 120 is these 40 faults repeated over three noise draws, so it counts software faults on a simulated sensor, not independent events. The flag dropped while the fault persisted in 47 of the 120 runs. No false alarm occurred in the one clean hour, which bounds the false-alarm rate below about 3 per hour at 95% confidence. No step was late; the worst control computation was 74 µs (target-measured).
+In the first campaign the bias-aware detector caught 40 of 40 faults within 0.32 s; the earlier detector caught 33 of 40 and raised 162 false alarms on one clean cycle. The 120 of 120 is these 40 faults repeated over three noise draws, so it counts software faults on a simulated sensor, not independent events. The flag dropped while the fault persisted in 47 of the 120 runs. No false alarm occurred in the one clean hour, which bounds the false-alarm rate below about 3 per hour at 95% confidence; the criterion of under one per hour is therefore not demonstrated, and Table @tab:platform-gates records it so. No step was late; the worst control computation was 74 µs (target-measured).

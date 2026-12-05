@@ -1,0 +1,29 @@
+243 mutants, 242 to run
+3 plant.py CRP [56, 15] ok {'I_std': False, 'I_probe': False, 'II': False, 'III': False, 'changed': False} 396s
+4 plant.py CRP [55, 20] ok {'I_std': False, 'I_probe': False, 'II': False, 'III': False, 'changed': False} 400s
+2 plant.py ROR [55, 27] ok {'I_std': False, 'I_probe': False, 'II': False, 'III': False, 'changed': False} 400s
+1 plant.py ROR [55, 7] ok {'I_std': False, 'I_probe': False, 'II': False, 'III': False, 'changed': False} 401s
+7 plant.py MMS [59, 14] ok {'I_std': True, 'I_probe': False, 'II': False, 'III': False, 'changed': True} 786s
+5 plant.py CRP [55, 42] ok {'I_std': False, 'I_probe': False, 'II': False, 'III': False, 'changed': False} 845s
+8 plant.py ROR [61, 11] ok {'I_std': False, 'I_probe': False, 'II': False, 'III': False, 'changed': False} 855s
+6 plant.py CRP [58, 19] ok {'I_std': False, 'I_probe': False, 'II': False, 'III': False, 'changed': False} 858s
+243 mutants, 234 to run
+11 plant.py AOR [60, 18] ok {'I_std': True, 'I_probe': False, 'II': False, 'III': False, 'changed': True} 156s
+9 plant.py AOR [60, 18] ok {'I_std': True, 'I_probe': False, 'II': False, 'III': False, 'changed': True} 157s
+13 plant.py CRP [61, 32] ok {'I_std': True, 'I_probe': False, 'II': False, 'III': False, 'changed': True} 149s
+243 mutants, 231 to run
+14 plant.py MMS [61, 39] ok {'I_std': False, 'I_probe': False, 'II': False, 'III': False, 'changed': False} 213s
+10 plant.py AOR [61, 32] ok {'I_std': False, 'I_probe': False, 'II': False, 'III': False, 'changed': False} 216s
+243 mutants, 229 to run
+17 plant.py AOR [67, 18] CRASH {'I_std': None, 'I_probe': None, 'II': None, 'III': None, 'changed': None} 14s
+19 plant.py CRP [78, 18] ok {'I_std': False, 'I_probe': False, 'II': False, 'III': False, 'changed': True} 222s
+16 plant.py ROR [66, 7] ok {'I_std': False, 'I_probe': False, 'II': False, 'III': False, 'changed': False} 222s
+18 plant.py CRP [76, 50] ok {'I_std': False, 'I_probe': False, 'II': False, 'III': False, 'changed': True} 222s
+15 plant.py CRP [61, 43] ok {'I_std': False, 'I_probe': False, 'II': False, 'III': False, 'changed': False} 223s
+22 plant.py AOR [107, 16] ok {'I_std': True, 'I_probe': False, 'II': False, 'III': False, 'changed': True} 10s
+23 plant.py AOR [107, 17] ok {'I_std': True, 'I_probe': False, 'II': False, 'III': False, 'changed': True} 10s
+20 plant.py CRP [80, 23] ok {'I_std': False, 'I_probe': False, 'II': False, 'III': False, 'changed': True} 224s
+12 plant.py AOR [61, 15] ok {'I_std': False, 'I_probe': False, 'II': False, 'III': False, 'changed': False} 340s
+28 plant.py AOR [124, 22] ok {'I_std': True, 'I_probe': False, 'II': False, 'III': False, 'changed': True} 9s
+29 plant.py MMS [125, 19] ok {'I_std': True, 'I_probe': False, 'II': False, 'III': False, 'changed': True} 11s
+30 plant.py AOR [134, 24] ok {'I_std': True, 'I_probe': False, 'II': False, 'III': False, 'changed': True} 9s

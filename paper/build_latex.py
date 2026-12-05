@@ -30,10 +30,19 @@ UNICODE = {
 # ------------------------------------------------------------------ parsing
 # Same grammar as build_paper.load_blocks (see paper/BRIEF.md section 7).
 
-def load_blocks():
+def main_files():
+    return sorted(p for p in SEC.glob("[0-9][0-9]-*.md")
+                  if not p.name.endswith("-claims.md"))
+
+
+def supp_files():
+    return sorted(p for p in (SEC / "supp").glob("S[0-9]-*.md")
+                  if not p.name.endswith("-claims.md"))
+
+
+def load_blocks(files=None):
     blocks = []
-    files = sorted(p for p in SEC.glob("[0-9][0-9]-*.md")
-                   if not p.name.endswith("-claims.md"))
+    files = main_files() if files is None else files
     for path in files:
         lines = path.read_text().splitlines()
         i, para = 0, []
@@ -102,6 +111,39 @@ def load_refs():
     return refs
 
 
+# ------------------------------------------------- cross-document numbering
+# The main paper and the supplementary material are separate PDFs. A reference
+# from one to a label in the other is written out as text ("Table S2 of the
+# supplementary material"), using the numbers each document will print.
+
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+EXTERNAL = {}
+
+
+def numbering(blocks, supp=False):
+    nums, sec, sub, tab, fig, eq = {}, 0, 0, 0, 0, 0
+    for b in blocks:
+        t = b["t"]
+        if t == "h" and b["level"] == 1:
+            sec += 1; sub = 0
+            if b["id"]:
+                nums[b["id"]] = f"S{sec}" if supp else ROMAN[sec - 1]
+        elif t == "h" and b["level"] == 2:
+            sub += 1
+            if b["id"]:
+                head = f"S{sec}" if supp else ROMAN[sec - 1]
+                nums[b["id"]] = f"{head}-{chr(64 + sub)}"
+        elif t == "tab":
+            tab += 1; nums[b["id"]] = f"S{tab}" if supp else str(tab)
+        elif t == "fig":
+            fig += 1; nums[b["id"]] = f"S{fig}" if supp else str(fig)
+        elif t == "eq" and True:
+            eq += 1
+            if b["id"]:
+                nums[b["id"]] = f"S{eq}" if supp else str(eq)
+    return nums
+
+
 # ------------------------------------------------------------- inline text
 
 def esc_plain(t):
@@ -148,9 +190,14 @@ def inline(text):
         piece = esc_plain(piece)
         piece = re.sub("\x00B(.*?)\x00b", r"\\textbf{\1}", piece)
         piece = re.sub("\x00C(\\d+)\x00", lambda m: r"~\cite{" + cites[int(m.group(1))] + "}", piece)
-        piece = re.sub("\x00E(eq:[\\w-]+)\x00", lambda m: r"\eqref{" + m.group(1).replace(r"\_", "_") + "}", piece)
+        piece = re.sub("\x00E(eq:[\\w-]+)\x00", lambda m: (
+            "(" + EXTERNAL[m.group(1).replace(r"\_", "_")] + ")"
+            if m.group(1).replace(r"\_", "_") in EXTERNAL
+            else r"\eqref{" + m.group(1).replace(r"\_", "_") + "}"), piece)
         piece = re.sub("\x00U(\\d+)\x00", lambda m: r"\url{" + urls[int(m.group(1))] + "}", piece)
-        piece = re.sub("\x00R(\\d+)\x00", lambda m: r"\ref{" + refs[int(m.group(1))] + "}", piece)
+        piece = re.sub("\x00R(\\d+)\x00", lambda m: (
+            EXTERNAL[refs[int(m.group(1))]] if refs[int(m.group(1))] in EXTERNAL
+            else r"\ref{" + refs[int(m.group(1))] + "}"), piece)
         # tie Fig./Table/Section to their number
         piece = re.sub(r"(Fig\.|Figs\.|Table|Tables|Section|Sections) \\ref",
                        r"\1~\\ref", piece)
@@ -278,7 +325,7 @@ def bibitem(r):
     if auth:
         parts.append(auth)
     title = esc_plain(r["title"])
-    is_book = r["key"] == "bellman1957"
+    is_book = r["key"] == "bellman1957" or r.get("type") == "book"
     if is_book:
         parts.append(rf"\emph{{{title}}}")
         parts.append(venue)
@@ -347,6 +394,11 @@ def cite_order(blocks, back):
 def main():
     front = json.loads((SEC / "00-front.json").read_text())
     blocks = load_blocks()
+    sblocks = load_blocks(supp_files())
+    main_nums, supp_nums = numbering(blocks), numbering(sblocks, supp=True)
+    EXTERNAL.clear()
+    EXTERNAL.update({k: f"{v} of the supplementary material" for k, v in supp_nums.items()
+                     if k not in main_nums})
     refs = load_refs()
     used = []
     text = body(blocks, used)
@@ -453,8 +505,15 @@ def main():
 \renewcommand\boldmath{\@nomath\boldmath\mathversion{bold}}}
 \makeatother
 
-% Suppress the template's "VOLUME X, YYYY" footer line; IEEE sets it at production.
+% Suppress the template's "VOLUME X, YYYY" footer line on every page,
+% the title page included, and the empty DOI line; IEEE sets both at production.
 \makeatletter
+\patchcmd{\@maketitle}{{\vss\doifont Digital Object Identifier\space\@doi\vss}}{}{}{}
+\def\ps@titlepage{%
+  \def\@oddhead{\parbox[t]{\textwidth}{\mbox{}\\[-6.3mm]\mbox{}\nheaderfont\color{accessblue}\headName\hfill\headerlogo{\raisebox{-2pt}{\,}}\color{black}\vspace*{-1.5mm}\par\hrulefill}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\raisebox{3pt}{\hbox to 0pc{\hbox to \textwidth{\mbox{}\hfill{\footerpagefont\thepage}}}}}%
+  \let\@evenfoot\@oddfoot}
 \AtBeginDocument{%
   \def\@oddfoot{\raisebox{8pt}{%
     \hbox to 0pc{\hbox to \textwidth{\mbox{}\hfill{\footerpagefont\thepage}}}}}%
@@ -509,8 +568,66 @@ def main():
     OUT.write_text("\n".join(doc))
     print(f"wrote {OUT.relative_to(ROOT)}: {len(order)} references cited, "
           f"{len(used)} figures, {sum(b['t'] == 'tab' for b in blocks)} tables")
+    supp_unused = build_supp(front, sblocks, refs, main_nums, supp_nums)
+    unused = [k for k in unused if k in supp_unused]
     if unused:
         print("reference entries never cited:", ", ".join(unused))
+
+
+SUPP = OUT_DIR / "supplementary.tex"
+
+
+def build_supp(front, sblocks, refs, main_nums, supp_nums):
+    """The supplementary material: Sections S1 and S2, the full accounts that
+    the main paper summarises, as a separate single-column PDF with its own
+    numbering (S1, Table S1, ...) and its own reference list."""
+    EXTERNAL.clear()
+    EXTERNAL.update({k: f"{v} of the main paper" for k, v in main_nums.items()
+                     if k not in supp_nums})
+    used = []
+    text = body(sblocks, used)
+    order = cite_order(sblocks, [])
+    missing = [k for k in order if k not in refs]
+    if missing:
+        raise SystemExit(f"supplement: missing reference entries: {missing}")
+    bib = [r"\begin{thebibliography}{00}"]
+    for k in order:
+        bib.append(bibitem(refs[k]) + "\n")
+    bib.append(r"\end{thebibliography}")
+    authors = ", ".join(esc_plain(a["name"]) for a in front["authors"])
+    doc = [r"""\documentclass[10pt]{article}
+% GENERATED by paper/build_latex.py from paper/sections/supp; edit the sections.
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,textcomp,tabularx,url,flafter}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue}
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{\thesection-\Alph{subsection}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\refname}{References for the supplementary material}
+\newcommand{\PARstart}[2]{#1#2}
+\tolerance=9999
+\emergencystretch=4em
+\begin{document}
+\begin{center}
+{\Large Supplementary Material}\\[4pt]
+{\large """ + esc_plain(front["title"]) + r"""}\\[6pt]
+""" + authors + r"""
+\end{center}
+\noindent Sections S1 and S2 give the full account of the two supporting results that Section~""" + main_nums.get("sec:supporting", "") + r""" of the main paper summarises. Tables, figures and equations here are numbered with the prefix S; references to the main paper are written out. References are numbered separately for this document.
+""",
+           text, "\n".join(bib), r"\end{document}", ""]
+    for src in used:
+        shutil.copy2(src, OUT_DIR / "figures" / src.name)
+    SUPP.write_text("\n".join(doc))
+    print(f"wrote {SUPP.relative_to(ROOT)}: {len(order)} references cited, "
+          f"{sum(b['t'] == 'tab' for b in sblocks)} tables")
+    return [k for k in refs if k not in order]
 
 
 if __name__ == "__main__":

@@ -1,0 +1,5 @@
+shipped {'floor_wh_km': 190.522, 'x10_wh_km': 200.262, 'loss_wh_km': 9.74, 'floor_rmse': 0.003, 'x10_rmse': 0.022, 'x10_reversals_per_km': 1298.346, 'floor_reversals_per_km': 186.148}
+no_d {'floor_wh_km': 190.5, 'x10_wh_km': 196.212, 'loss_wh_km': 5.712, 'floor_rmse': 0.003, 'x10_rmse': 0.022, 'x10_reversals_per_km': 1071.117, 'floor_reversals_per_km': 152.146}
+slow_d {'floor_wh_km': 190.505, 'x10_wh_km': 197.244, 'loss_wh_km': 6.739, 'floor_rmse': 0.003, 'x10_rmse': 0.022, 'x10_reversals_per_km': 1137.474, 'floor_reversals_per_km': 161.519}
+low_kp {'floor_wh_km': 190.475, 'x10_wh_km': 192.42, 'loss_wh_km': 1.945, 'floor_rmse': 0.003, 'x10_rmse': 0.019, 'x10_reversals_per_km': 719.132, 'floor_reversals_per_km': 103.945}
+lowpass {'floor_wh_km': 190.91, 'x10_wh_km': 191.225, 'loss_wh_km': 0.315, 'floor_rmse': 0.092, 'x10_rmse': 0.094, 'x10_reversals_per_km': 90.474, 'floor_reversals_per_km': 7.061}

@@ -44,6 +44,8 @@ def main() -> int:
     ap.add_argument("--steps", type=int, default=100_000)
     ap.add_argument("--seed", type=int, default=10)
     ap.add_argument("--out-dir", default="docs/2026-12-04-fault-injection")
+    ap.add_argument("--tag", default="",
+                    help="suffix for the output file, e.g. -s3-n200k")
     args = ap.parse_args()
     fid = None if args.fault == "none" else args.fault
 
@@ -92,7 +94,7 @@ def main() -> int:
            "provenance": "host-simulated; SAC trained on the faulty model"}
     d = Path(args.out_dir)
     d.mkdir(parents=True, exist_ok=True)
-    (d / f"learner-{args.fault}.json").write_text(
+    (d / f"learner-{args.fault}{args.tag}.json").write_text(
         json.dumps(out, indent=1, default=float) + "\n")
     print(f"{args.fault}: " + "  ".join(
         f"{k} {v['gap_pct']:+.2f}%" for k, v in evals.items())

@@ -1,0 +1,33 @@
+{
+ "n": 5,
+ "counts": {
+  "unobservable": 5,
+  "by_I_std": 0,
+  "by_I_probe": 0,
+  "by_II": 0,
+  "by_III": 0,
+  "I_std_or_II": 0,
+  "only_probe": 0
+ },
+ "killed_incl_crash": 0,
+ "observable": 0,
+ "score": null,
+ "score_without_probe": null,
+ "by_file": {
+  "plant.py": {
+   "unobservable": 5
+  }
+ },
+ "by_op": {
+  "LOR": {
+   "unobservable": 1
+  },
+  "ROR": {
+   "unobservable": 2
+  },
+  "CRP": {
+   "unobservable": 2
+  }
+ },
+ "live": []
+}

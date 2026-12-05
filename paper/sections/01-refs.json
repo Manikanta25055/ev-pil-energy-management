@@ -626,5 +626,191 @@
   "year": "2026",
   "doi": "",
   "verified_url": "https://www.anthropic.com/claude"
+ },
+ {
+  "key": "schuirmann1987",
+  "authors": [
+   "D. J. Schuirmann"
+  ],
+  "title": "A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability",
+  "venue": "Journal of Pharmacokinetics and Biopharmaceutics",
+  "volume": "15",
+  "number": "6",
+  "pages": "657-680",
+  "month": "Dec.",
+  "year": "1987",
+  "doi": "10.1007/BF01068419",
+  "verified_url": "https://dx.doi.org/10.1007/BF01068419"
+ },
+ {
+  "key": "patterson2024",
+  "authors": [
+   "A. Patterson",
+   "S. Neumann",
+   "M. White",
+   "A. White"
+  ],
+  "title": "Empirical design in reinforcement learning",
+  "venue": "Journal of Machine Learning Research",
+  "volume": "25",
+  "number": "318",
+  "pages": "1-63",
+  "month": "",
+  "year": "2024",
+  "doi": "",
+  "verified_url": "https://jmlr.org/papers/v25/23-0183.html"
+ },
+ {
+  "key": "sciarretta2007",
+  "authors": [
+   "A. Sciarretta",
+   "L. Guzzella"
+  ],
+  "title": "Control of hybrid electric vehicles",
+  "venue": "IEEE Control Systems Magazine",
+  "volume": "27",
+  "number": "2",
+  "pages": "60-70",
+  "month": "Apr.",
+  "year": "2007",
+  "doi": "10.1109/MCS.2007.338280",
+  "verified_url": "https://doi.org/10.1109/MCS.2007.338280"
+ },
+ {
+  "key": "onori2016",
+  "authors": [
+   "S. Onori",
+   "L. Serrao",
+   "G. Rizzoni"
+  ],
+  "title": "Hybrid Electric Vehicles: Energy Management Strategies",
+  "venue": "London, U.K.: Springer (SpringerBriefs)",
+  "volume": "",
+  "number": "",
+  "pages": "",
+  "month": "",
+  "year": "2016",
+  "doi": "10.1007/978-1-4471-6781-5",
+  "verified_url": "https://doi.org/10.1007/978-1-4471-6781-5",
+  "type": "book"
+ },
+ {
+  "key": "sciarretta2015",
+  "authors": [
+   "A. Sciarretta",
+   "G. De Nunzio",
+   "L. L. Ojeda"
+  ],
+  "title": "Optimal ecodriving control: Energy-efficient driving of road vehicles as an optimal control problem",
+  "venue": "IEEE Control Systems Magazine",
+  "volume": "35",
+  "number": "5",
+  "pages": "71-90",
+  "month": "Oct.",
+  "year": "2015",
+  "doi": "10.1109/MCS.2015.2449688",
+  "verified_url": "https://doi.org/10.1109/MCS.2015.2449688"
+ },
+ {
+  "key": "saej2263",
+  "authors": [
+   "SAE International"
+  ],
+  "title": "Road load measurement using onboard anemometry and coastdown techniques",
+  "venue": "SAE Standard J2263, rev. May 2020",
+  "volume": "",
+  "number": "",
+  "pages": "",
+  "month": "May",
+  "year": "2020",
+  "doi": "10.4271/J2263_202005",
+  "verified_url": "https://saemobilus.sae.org/standards/j2263_202005-road-load-measurement-using-onboard-anemometry-coastdown-techniques"
+ },
+ {
+  "key": "jia2011",
+  "authors": [
+   "Y. Jia",
+   "M. Harman"
+  ],
+  "title": "An analysis and survey of the development of mutation testing",
+  "venue": "IEEE Transactions on Software Engineering",
+  "volume": "37",
+  "number": "5",
+  "pages": "649-678",
+  "month": "Sep.",
+  "year": "2011",
+  "doi": "10.1109/TSE.2010.62",
+  "verified_url": "https://doi.org/10.1109/TSE.2010.62"
+ },
+ {
+  "key": "oberkampf2010",
+  "authors": [
+   "W. L. Oberkampf",
+   "C. J. Roy"
+  ],
+  "title": "Verification and Validation in Scientific Computing",
+  "venue": "Cambridge, U.K.: Cambridge University Press",
+  "volume": "",
+  "number": "",
+  "pages": "",
+  "month": "",
+  "year": "2010",
+  "doi": "10.1017/CBO9780511760396",
+  "verified_url": "https://assets.cambridge.org/97805211/13601/frontmatter/9780521113601_frontmatter.htm",
+  "type": "book"
+ },
+ {
+  "key": "sargent2013",
+  "authors": [
+   "R. G. Sargent"
+  ],
+  "title": "Verification and validation of simulation models",
+  "venue": "Journal of Simulation",
+  "volume": "7",
+  "number": "1",
+  "pages": "12-24",
+  "month": "",
+  "year": "2013",
+  "doi": "10.1057/jos.2012.20",
+  "verified_url": "https://ideas.repec.org/a/taf/tjsmxx/v7y2013i1p12-24.html"
+ },
+ {
+  "key": "geirhos2020",
+  "authors": [
+   "R. Geirhos",
+   "J.-H. Jacobsen",
+   "C. Michaelis",
+   "R. Zemel",
+   "W. Brendel",
+   "M. Bethge",
+   "F. A. Wichmann"
+  ],
+  "title": "Shortcut learning in deep neural networks",
+  "venue": "Nature Machine Intelligence",
+  "volume": "2",
+  "number": "11",
+  "pages": "665-673",
+  "month": "Nov.",
+  "year": "2020",
+  "doi": "10.1038/s42256-020-00257-z",
+  "verified_url": "https://arxiv.org/abs/2004.07780"
+ },
+ {
+  "key": "lehman2020",
+  "authors": [
+   "J. Lehman",
+   "J. Clune",
+   "D. Misevic",
+   "et al."
+  ],
+  "title": "The surprising creativity of digital evolution: A collection of anecdotes from the evolutionary computation and artificial life research communities",
+  "venue": "Artificial Life",
+  "volume": "26",
+  "number": "2",
+  "pages": "274-306",
+  "month": "",
+  "year": "2020",
+  "doi": "10.1162/artl_a_00319",
+  "verified_url": "https://eprints.soton.ac.uk/471140/1/artl_a_00319.pdf"
  }
 ]
