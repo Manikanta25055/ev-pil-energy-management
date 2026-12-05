@@ -1,0 +1,25 @@
+usage: run_fault_learner.py [-h] --fault FAULT [--steps STEPS] [--seed SEED]
+                            [--out-dir OUT_DIR] [--tag TAG]
+run_fault_learner.py: error: argument --tag: expected one argument
+usage: run_fault_learner.py [-h] --fault FAULT [--steps STEPS] [--seed SEED]
+                            [--out-dir OUT_DIR] [--tag TAG]
+run_fault_learner.py: error: argument --tag: expected one argument
+usage: run_fault_learner.py [-h] --fault FAULT [--steps STEPS] [--seed SEED]
+                            [--out-dir OUT_DIR] [--tag TAG]
+run_fault_learner.py: error: argument --tag: expected one argument
+track0.5 seed 12: 16.8 min  wltc3b=+2.15% udds=+1.89% hwfet=+1.37% us06=+7.88%
+track0.5 seed 10: 16.9 min  wltc3b=+0.93% udds=+1.39% hwfet=+0.54% us06=+0.68%
+track0.5 seed 11: 16.9 min  wltc3b=+1.27% udds=+1.77% hwfet=+0.16% us06=+0.59%
+usage: run_fault_learner.py [-h] --fault FAULT [--steps STEPS] [--seed SEED]
+                            [--out-dir OUT_DIR] [--tag TAG]
+run_fault_learner.py: error: argument --tag: expected one argument
+usage: run_fault_learner.py [-h] --fault FAULT [--steps STEPS] [--seed SEED]
+                            [--out-dir OUT_DIR] [--tag TAG]
+run_fault_learner.py: error: argument --tag: expected one argument
+usage: run_fault_learner.py [-h] --fault FAULT [--steps STEPS] [--seed SEED]
+                            [--out-dir OUT_DIR] [--tag TAG]
+run_fault_learner.py: error: argument --tag: expected one argument
+track2 seed 12: 48.2 min  wltc3b=+1.79% udds=+2.53% hwfet=+0.89% us06=+11.52%
+track2 seed 11: 48.3 min  wltc3b=+0.46% udds=+0.53% hwfet=+0.14% us06=+0.21%
+track2 seed 10: 48.4 min  wltc3b=+1.40% udds=+2.57% hwfet=+0.52% us06=+3.68%
+BATCH1 COMPLETE

@@ -1,0 +1,23 @@
+us06   nominal                  rule  175.65  learned  176.30  +0.37%
+us06   c_rr published 0.00878   rule  135.27  learned  136.30  +0.76%
+us06   rotational factor 0      rule  173.09  learned  173.67  +0.34%
+us06   regen ceiling x0.8       rule  175.90  learned  176.54  +0.37%
+us06   regen ceiling x1.2       rule  175.65  learned  176.30  +0.37%
+us06   drivetrain eta -0.03     rule  183.86  learned  184.52  +0.36%
+us06   drivetrain eta +0.03     rule  167.86  learned  168.54  +0.40%
+hwfet  nominal                  rule  139.15  learned  139.46  +0.22%
+hwfet  c_rr published 0.00878   rule   97.59  learned   98.49  +0.93%
+hwfet  rotational factor 0      rule  138.53  learned  138.71  +0.13%
+hwfet  regen ceiling x0.8       rule  139.15  learned  139.46  +0.22%
+hwfet  regen ceiling x1.2       rule  139.15  learned  139.46  +0.22%
+hwfet  drivetrain eta -0.03     rule  143.98  learned  144.28  +0.21%
+hwfet  drivetrain eta +0.03     rule  134.60  learned  134.93  +0.24%
+udds   nominal                  rule  131.59  learned  132.35  +0.57%
+udds   c_rr published 0.00878   rule   91.65  learned   93.90  +2.46%
+udds   rotational factor 0      rule  128.92  learned  129.49  +0.44%
+udds   regen ceiling x0.8       rule  131.59  learned  132.35  +0.57%
+udds   regen ceiling x1.2       rule  131.59  learned  132.35  +0.57%
+udds   drivetrain eta -0.03     rule  137.81  learned  138.52  +0.51%
+udds   drivetrain eta +0.03     rule  125.68  learned  126.48  +0.64%
+sign unchanged in every variant: True
+wrote docs/2026-12-05-revision/ambient-25.json

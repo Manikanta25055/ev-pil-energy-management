@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="515.52pt" height="342pt" viewBox="0 0 515.52 342" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-05T18:09:03.193897</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 342 
+L 515.52 342 
+L 515.52 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 166.09 260.467206 
+L 504.72 260.467206 
+L 504.72 10.8 
+L 166.09 10.8 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#pe8ba190bfc)">
+    <image xlink:href="data:image/png;base64,
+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AAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQIAYDAAAAAASIwQAAAAAAAWIwAAAAAECAGAwAAAAAECAGAwAAAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQIAYDAAAAAASIwQAAAAAAAWIwAAAAAECAGAwAAAAAECAGAwAAAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQsE0PAAAAAICidR3TE4hxGQwAAAAAECAGAwAAAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQIAYDAAAAAASIwQAAAAAAAWIwAAAAAECAGAwAAAAAECAGAwAAAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQIAYDAAAAAASIwQAAAAAAAWIwAAAAAECAGAwAAAAAECAGAwAAAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQIAYDAAAAAASIwQAAAAAAAWIwAAAAAECAGAwAAAAAECAGAwAAAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQIAYDAAAAAASIwQAAAAAAAWIwAAAAAECAGAwAAAAAECAGAwAAAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQIAYDAAAAAASIwQAAAAAAAWIwAAAAAEDANj0AAIDX7ec9PYGQdR3TEwDgrXjL8TSXwQAAAAAAAWIwAAAAAECAGAwAAAAAECAGAwAAAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQIAYDAAAAAASIwQAAAAAAAWIwAAAAAECAGAwAAAAAECAGAwAAAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQIAYDAAAAAASIwQAAAAAAAWIwAAAAAECAGAwAAAAAECAGAwAAAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQIAYDAAAAAASIwQAAAAAAAWIwAAAAAECAGAwAAAAAECAGAwAAAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQIAYDAAAAAASIwQAAAAAAAWIwAAAAAECAGAwAAAAAECAGAwAAAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQIAYDAAAAAASIwQAAAAAAAdu6jukNhOznPT0BAN6KtxwAwPflLcfTXAYDAAAAAASIwQAAAAAAAWIwAAAAAECAGAwAAAAAECAGAwAAAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQIAYDAAAAAASIwQAAAAAAAWIwAAAAAECAGAwAAAAAECAGAwAAAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQIAYDAAAAAASIwQAAAAAAAWIwAAAAAECAGAwAAAAAECAGAwAAAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQIAYDAAAAAASIwQAAAAAAAWIwAAAAAECAGAwAAAAAECAGAwAAAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQIAYDAAAAAASIwQAAAAAAAWIwAAAAAECAGAwAAAAAECAGAwAAAAAEiMEAAAAAAAFiMAAAAABAgBgMAAAAABAgBgMAAAAABIjBAAAAAAABYjAAAAAAQIAYDAAAAAAQsE0PAIB3sq5jegIx+3lPTyDEdxwAfC1vOZ7mMhgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAICAbXoAALyT/bynJxCzrmN6AgAA8E24DAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBg2897egMAAC/yluNJ6zqmJwAA8AkugwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAjY1nVMbyBkP+/pCQDwVrzlAACAf+UyGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgYJseAAAAAABF6zqmJxDjMhgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAgQgwEAAAAAAsRgAAAAAIAAMRgAAAAAIEAMBgAAAAAIEIMBAAAAAALEYAAAAACAADEYAAAAACBADAYAAAAACBCDAQAAAAACxGAAAAAAgAAxGAAAAAAgQAwGAAAAAAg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" id="image205c7c60f4" transform="scale(1 -1) translate(0 -249.84)" x="166.09" y="-10.627206" width="338.64" height="249.84"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mfc9e5c4e6d" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mfc9e5c4e6d" x="184.902778" y="260.467206" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif" transform="translate(133.760888 313.704649) rotate(-40)">Logged-trip gate G2</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mfc9e5c4e6d" x="222.528333" y="260.467206" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif" transform="translate(159.141289 323.987644) rotate(-40)">Unit tests before the fault</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mfc9e5c4e6d" x="260.153889" y="260.467206" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif" transform="translate(232.337161 294.140604) rotate(-40)">Repeat run</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mfc9e5c4e6d" x="297.779444" y="260.467206" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif" transform="translate(242.559392 317.134724) rotate(-40)">Audit (i) conservation</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mfc9e5c4e6d" x="335.405" y="260.467206" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif" transform="translate(292.094066 307.141787) rotate(-40)">Audit (ii) sweeps</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mfc9e5c4e6d" x="373.030556" y="260.467206" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif" transform="translate(320.198646 315.130834) rotate(-40)">Audit (iii) invariance</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mfc9e5c4e6d" x="410.656111" y="260.467206" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif" transform="translate(344.031506 326.69619) rotate(-40)">Audit (iv) learner anomaly</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mfc9e5c4e6d" x="448.281667" y="260.467206" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif" transform="translate(408.701303 304.003377) rotate(-40)">Unit tests today</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#mfc9e5c4e6d" x="485.907222" y="260.467206" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif" transform="translate(415.519423 329.853884) rotate(-40)">Regression vs trusted model</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_10">
+      <defs>
+       <path id="m2c2eba87c4" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2c2eba87c4" x="166.09" y="18.143153" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: end" x="159.09" y="20.920653" transform="rotate(-0 159.09 20.920653)">F01 Ceiling bills only</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m2c2eba87c4" x="166.09" y="32.829459" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: end" x="159.09" y="35.606959" transform="rotate(-0 159.09 35.606959)">F02 Current limit bills only</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m2c2eba87c4" x="166.09" y="47.515766" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: end" x="159.09" y="50.293266" transform="rotate(-0 159.09 50.293266)">F03 Ceiling moves only the motion</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m2c2eba87c4" x="166.09" y="62.202072" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: end" x="159.09" y="64.979572" transform="rotate(-0 159.09 64.979572)">F04 Auxiliary load served free</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m2c2eba87c4" x="166.09" y="76.888378" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: end" x="159.09" y="79.665878" transform="rotate(-0 159.09 79.665878)">F05 Regeneration power ceiling ignored</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m2c2eba87c4" x="166.09" y="91.574684" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: end" x="159.09" y="94.352184" transform="rotate(-0 159.09 94.352184)">F06 Regeneration into a full pack</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m2c2eba87c4" x="166.09" y="106.260991" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: end" x="159.09" y="109.038491" transform="rotate(-0 159.09 109.038491)">F07 Generating efficiency inverted</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m2c2eba87c4" x="166.09" y="120.947297" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: end" x="159.09" y="123.724797" transform="rotate(-0 159.09 123.724797)">F08 Motoring efficiency inverted</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m2c2eba87c4" x="166.09" y="135.633603" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: end" x="159.09" y="138.411103" transform="rotate(-0 159.09 138.411103)">F09 Billed at EMF instead of terminal voltage</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m2c2eba87c4" x="166.09" y="150.319909" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: end" x="159.09" y="153.097409" transform="rotate(-0 159.09 153.097409)">F10 Regeneration blend ignored</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m2c2eba87c4" x="166.09" y="165.006216" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: end" x="159.09" y="167.783716" transform="rotate(-0 159.09 167.783716)">F11 Charging does not raise SOC</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m2c2eba87c4" x="166.09" y="179.692522" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: end" x="159.09" y="182.470022" transform="rotate(-0 159.09 182.470022)">F12 SOC integrated with a 10x time step</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m2c2eba87c4" x="166.09" y="194.378828" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: end" x="159.09" y="197.156328" transform="rotate(-0 159.09 197.156328)">F13 Grade sign flipped</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m2c2eba87c4" x="166.09" y="209.065134" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: end" x="159.09" y="211.842634" transform="rotate(-0 159.09 211.842634)">F14 Aerodynamic drag halved</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m2c2eba87c4" x="166.09" y="223.751441" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: end" x="159.09" y="226.528941" transform="rotate(-0 159.09 226.528941)">F15 Shed cabin heat not charged back</text>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#m2c2eba87c4" x="166.09" y="238.437747" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_25">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: end" x="159.09" y="241.215247" transform="rotate(-0 159.09 241.215247)">F16 Motor power limit not enforced</text>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m2c2eba87c4" x="166.09" y="253.124053" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_26">
+      <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: end" x="159.09" y="255.901553" transform="rotate(-0 159.09 255.901553)">F17 Rotating mass omitted</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_27">
+    <path d="M 278.966667 260.467206 
+L 278.966667 10.8 
+" clip-path="url(#pe8ba190bfc)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_28">
+    <path d="M 429.468889 260.467206 
+L 429.468889 10.8 
+" clip-path="url(#pe8ba190bfc)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 166.09 260.467206 
+L 166.09 10.8 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 504.72 260.467206 
+L 504.72 10.8 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 166.09 260.467206 
+L 504.72 260.467206 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 166.09 10.8 
+L 504.72 10.8 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="297.779444" y="20.057528" transform="rotate(-0 297.779444 20.057528)">caught</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="335.405" y="20.057528" transform="rotate(-0 335.405 20.057528)">caught</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="448.281667" y="20.057528" transform="rotate(-0 448.281667 20.057528)">caught</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="297.779444" y="34.743834" transform="rotate(-0 297.779444 34.743834)">caught</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="448.281667" y="34.743834" transform="rotate(-0 448.281667 34.743834)">caught</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="222.528333" y="49.430141" transform="rotate(-0 222.528333 49.430141)">caught</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="335.405" y="49.430141" transform="rotate(-0 335.405 49.430141)">caught</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="448.281667" y="49.430141" transform="rotate(-0 448.281667 49.430141)">caught</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="297.779444" y="64.116447" transform="rotate(-0 297.779444 64.116447)">caught</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="448.281667" y="64.116447" transform="rotate(-0 448.281667 64.116447)">caught</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="222.528333" y="78.802753" transform="rotate(-0 222.528333 78.802753)">caught</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="297.779444" y="78.802753" transform="rotate(-0 297.779444 78.802753)">caught</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="448.281667" y="78.802753" transform="rotate(-0 448.281667 78.802753)">caught</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="222.528333" y="93.489059" transform="rotate(-0 222.528333 93.489059)">caught</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="297.779444" y="93.489059" transform="rotate(-0 297.779444 93.489059)">caught</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="448.281667" y="93.489059" transform="rotate(-0 448.281667 93.489059)">caught</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="222.528333" y="108.175366" transform="rotate(-0 222.528333 108.175366)">caught</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="297.779444" y="108.175366" transform="rotate(-0 297.779444 108.175366)">caught</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="448.281667" y="108.175366" transform="rotate(-0 448.281667 108.175366)">caught</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="485.907222" y="108.175366" transform="rotate(-0 485.907222 108.175366)">caught</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="184.902778" y="122.861672" transform="rotate(-0 184.902778 122.861672)">caught</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="222.528333" y="122.861672" transform="rotate(-0 222.528333 122.861672)">caught</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="297.779444" y="122.861672" transform="rotate(-0 297.779444 122.861672)">caught</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="335.405" y="122.861672" transform="rotate(-0 335.405 122.861672)">caught</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="448.281667" y="122.861672" transform="rotate(-0 448.281667 122.861672)">caught</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="485.907222" y="122.861672" transform="rotate(-0 485.907222 122.861672)">caught</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="222.528333" y="137.547978" transform="rotate(-0 222.528333 137.547978)">caught</text>
+   </g>
+   <g id="text_54">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="297.779444" y="137.547978" transform="rotate(-0 297.779444 137.547978)">caught</text>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="448.281667" y="137.547978" transform="rotate(-0 448.281667 137.547978)">caught</text>
+   </g>
+   <g id="text_56">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="485.907222" y="137.547978" transform="rotate(-0 485.907222 137.547978)">caught</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="222.528333" y="152.234284" transform="rotate(-0 222.528333 152.234284)">caught</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="335.405" y="152.234284" transform="rotate(-0 335.405 152.234284)">caught</text>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="448.281667" y="152.234284" transform="rotate(-0 448.281667 152.234284)">caught</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="485.907222" y="152.234284" transform="rotate(-0 485.907222 152.234284)">caught</text>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="222.528333" y="166.920591" transform="rotate(-0 222.528333 166.920591)">caught</text>
+   </g>
+   <g id="text_62">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="297.779444" y="166.920591" transform="rotate(-0 297.779444 166.920591)">caught</text>
+   </g>
+   <g id="text_63">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="448.281667" y="166.920591" transform="rotate(-0 448.281667 166.920591)">caught</text>
+   </g>
+   <g id="text_64">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="184.902778" y="181.606897" transform="rotate(-0 184.902778 181.606897)">caught</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="222.528333" y="181.606897" transform="rotate(-0 222.528333 181.606897)">caught</text>
+   </g>
+   <g id="text_66">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="297.779444" y="181.606897" transform="rotate(-0 297.779444 181.606897)">caught</text>
+   </g>
+   <g id="text_67">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="335.405" y="181.606897" transform="rotate(-0 335.405 181.606897)">caught</text>
+   </g>
+   <g id="text_68">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="448.281667" y="181.606897" transform="rotate(-0 448.281667 181.606897)">caught</text>
+   </g>
+   <g id="text_69">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="485.907222" y="181.606897" transform="rotate(-0 485.907222 181.606897)">caught</text>
+   </g>
+   <g id="text_70">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="184.902778" y="196.293203" transform="rotate(-0 184.902778 196.293203)">caught</text>
+   </g>
+   <g id="text_71">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="222.528333" y="196.293203" transform="rotate(-0 222.528333 196.293203)">caught</text>
+   </g>
+   <g id="text_72">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="297.779444" y="196.293203" transform="rotate(-0 297.779444 196.293203)">caught</text>
+   </g>
+   <g id="text_73">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="448.281667" y="196.293203" transform="rotate(-0 448.281667 196.293203)">caught</text>
+   </g>
+   <g id="text_74">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="184.902778" y="210.979509" transform="rotate(-0 184.902778 210.979509)">caught</text>
+   </g>
+   <g id="text_75">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="222.528333" y="210.979509" transform="rotate(-0 222.528333 210.979509)">caught</text>
+   </g>
+   <g id="text_76">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="297.779444" y="210.979509" transform="rotate(-0 297.779444 210.979509)">caught</text>
+   </g>
+   <g id="text_77">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="448.281667" y="210.979509" transform="rotate(-0 448.281667 210.979509)">caught</text>
+   </g>
+   <g id="text_78">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="485.907222" y="210.979509" transform="rotate(-0 485.907222 210.979509)">caught</text>
+   </g>
+   <g id="text_79">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="222.528333" y="225.665816" transform="rotate(-0 222.528333 225.665816)">caught</text>
+   </g>
+   <g id="text_80">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="297.779444" y="225.665816" transform="rotate(-0 297.779444 225.665816)">caught</text>
+   </g>
+   <g id="text_81">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="335.405" y="225.665816" transform="rotate(-0 335.405 225.665816)">caught</text>
+   </g>
+   <g id="text_82">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="448.281667" y="225.665816" transform="rotate(-0 448.281667 225.665816)">caught</text>
+   </g>
+   <g id="text_83">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="222.528333" y="240.352122" transform="rotate(-0 222.528333 240.352122)">caught</text>
+   </g>
+   <g id="text_84">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="297.779444" y="240.352122" transform="rotate(-0 297.779444 240.352122)">caught</text>
+   </g>
+   <g id="text_85">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="448.281667" y="240.352122" transform="rotate(-0 448.281667 240.352122)">caught</text>
+   </g>
+   <g id="text_86">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="297.779444" y="255.038428" transform="rotate(-0 297.779444 255.038428)">caught</text>
+   </g>
+   <g id="text_87">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="448.281667" y="255.038428" transform="rotate(-0 448.281667 255.038428)">caught</text>
+   </g>
+   <g id="text_88">
+    <text style="font-size: 8px; font-family: 'Times New Roman', 'Times', 'DejaVu Serif', serif; text-anchor: middle; fill: #ffffff" x="485.907222" y="255.038428" transform="rotate(-0 485.907222 255.038428)">caught</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe8ba190bfc">
+   <rect x="166.09" y="10.8" width="338.63" height="249.667206"/>
+  </clipPath>
+ </defs>
+</svg>

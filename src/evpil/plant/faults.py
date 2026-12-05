@@ -72,7 +72,7 @@ FAULTS: tuple[Fault, ...] = (
     Fault("F08", "Motoring efficiency inverted", "shared helper", "optimistic",
           "Motoring multiplies by efficiency instead of dividing, so less "
           "electrical power is drawn than mechanical power delivered."),
-    Fault("F09", "Series-resistance loss not billed", "plant step",
+    Fault("F09", "Billed at EMF instead of terminal voltage", "plant step",
           "pessimistic",
           "Battery power is billed at open-circuit EMF times current, not at "
           "the terminal voltage."),

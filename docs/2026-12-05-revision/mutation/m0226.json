@@ -1,0 +1,1 @@
+{"ok": false, "error": "ZeroDivisionError('float division by zero')", "wall_s": 1.2350571155548096, "id": 226, "file": "src/evpil/plant/motor.py", "op": "ROR", "loc": [74, 7], "orig": "Gt"}

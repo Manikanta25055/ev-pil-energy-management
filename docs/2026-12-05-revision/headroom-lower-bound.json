@@ -1,0 +1,41 @@
+{
+ "cap_regen_w": 50000.0,
+ "rows": [
+  {
+   "cycle": "hwfet",
+   "same_motion": true,
+   "lower_bound_wh_per_km": 153.89221767944224,
+   "max_regen_policy_wh_per_km": 153.89221767944252,
+   "rules_wh_per_km": 153.90155013996434,
+   "policy_minus_bound_pct": 1.7763568394002505e-13,
+   "rules_minus_bound_pct": 0.00606428360239164
+  },
+  {
+   "cycle": "udds",
+   "same_motion": true,
+   "lower_bound_wh_per_km": 167.66781607070516,
+   "max_regen_policy_wh_per_km": 167.66781607070467,
+   "rules_wh_per_km": 167.92780488959977,
+   "policy_minus_bound_pct": -2.886579864025407e-13,
+   "rules_minus_bound_pct": 0.15506185085931712
+  },
+  {
+   "cycle": "us06",
+   "same_motion": true,
+   "lower_bound_wh_per_km": 190.38639329221198,
+   "max_regen_policy_wh_per_km": 190.38639329221184,
+   "rules_wh_per_km": 190.46729466350823,
+   "policy_minus_bound_pct": -7.771561172376096e-14,
+   "rules_minus_bound_pct": 0.042493252746322874
+  },
+  {
+   "cycle": "wltc3b",
+   "same_motion": true,
+   "lower_bound_wh_per_km": 175.93839378517293,
+   "max_regen_policy_wh_per_km": 175.93839378517305,
+   "rules_wh_per_km": 175.99300488304263,
+   "policy_minus_bound_pct": 6.661338147750939e-14,
+   "rules_minus_bound_pct": 0.031039897940843275
+  }
+ ]
+}

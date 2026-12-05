@@ -111,6 +111,7 @@ def fit_xgboost(
     subsample: float = 0.8,
     colsample_bytree: float = 0.6,
     seed: int = 0,
+    X_extra: np.ndarray | None = None,
 ) -> ArmResult:
     """One booster per horizon step, on flattened windows.
 
@@ -129,6 +130,8 @@ def fit_xgboost(
     horizon = Y_tr.shape[1]
 
     pred = np.empty((len(B), horizon), dtype=np.float64)
+    C = None if X_extra is None else X_extra.reshape(len(X_extra), -1)
+    extra = None if C is None else np.empty((len(C), horizon), dtype=np.float64)
     rounds, n_trees = [], 0
     for h in range(horizon):
         model = xgb.XGBRegressor(
@@ -141,6 +144,8 @@ def fit_xgboost(
         )
         model.fit(A, Y_tr[:, h], eval_set=[(B, Y_stop[:, h])], verbose=False)
         pred[:, h] = model.predict(B)
+        if C is not None:
+            extra[:, h] = model.predict(C)
         rounds.append(int(model.best_iteration))
         n_trees += int(model.best_iteration) + 1
 
@@ -148,7 +153,8 @@ def fit_xgboost(
         pred=pred,
         n_params=n_trees,  # trees, not weights; see the report
         info={"best_rounds": rounds, "max_depth": max_depth,
-              "learning_rate": learning_rate, "seed": seed},
+              "learning_rate": learning_rate, "seed": seed,
+              "extra_pred": extra},
     )
 
 
@@ -166,6 +172,7 @@ def fit_lstm(
     seed: int = 0,
     device: str | None = None,
     cpu_threads: int | None = 1,
+    X_extra: np.ndarray | None = None,
 ) -> ArmResult:
     """An LSTM on real `(batch, seq_len, features)` tensors.
 
@@ -211,6 +218,11 @@ def fit_lstm(
     Xt = torch.from_numpy(scaler.transform(X_tr))
     Yt = torch.from_numpy(((Y_tr - y_mu) / y_sd).astype(np.float32))
     Xv = torch.from_numpy(scaler.transform(X_ev)).to(dev)
+    # X_extra: windows scored at the epoch chosen on X_ev, never used to choose
+    # it. Added 2026-12-05 to score the opened test trips.
+    Xx = (None if X_extra is None
+          else torch.from_numpy(scaler.transform(X_extra)).to(dev))
+    best_extra = None
 
     class Net(nn.Module):
         def __init__(self, n_feat: int, horizon: int) -> None:
@@ -244,13 +256,18 @@ def fit_lstm(
         curve.append(rmse)
         if rmse < best_rmse:
             best_rmse, best_pred, best_epoch = rmse, pred, epoch
+            if Xx is not None:
+                with torch.no_grad():
+                    best_extra = (net(Xx).cpu().numpy().astype(np.float64)
+                                  * y_sd + y_mu)
 
     n_params = int(sum(p.numel() for p in net.parameters()))
     return ArmResult(
         pred=best_pred,
         n_params=n_params,
         info={"best_epoch": best_epoch, "val_rmse_curve": curve,
-              "hidden": hidden, "layers": layers, "seed": seed, "device": device},
+              "hidden": hidden, "layers": layers, "seed": seed, "device": device,
+              "extra_pred": best_extra},
     )
 
 
@@ -285,6 +302,7 @@ def fit_transformer(
     cpu_threads: int | None = 1,
     physics=None,
     weights=None,
+    X_extra: np.ndarray | None = None,
 ) -> ArmResult:
     """A Transformer encoder at the configuration G1's measurement sized.
 
@@ -338,6 +356,9 @@ def fit_transformer(
     Xt = torch.from_numpy(scaler.transform(X_tr))
     Yt = torch.from_numpy(((Yt_raw - y_mu) / y_sd).astype(np.float32))
     Xv = torch.from_numpy(scaler.transform(X_ev)).to(dev)
+    Xx = (None if X_extra is None
+          else torch.from_numpy(scaler.transform(X_extra)).to(dev))
+    best_extra = None
 
     mu_t = torch.tensor(y_mu, dtype=torch.float32, device=dev)
     sd_t = torch.tensor(y_sd, dtype=torch.float32, device=dev)
@@ -420,15 +441,22 @@ def fit_transformer(
         curve.append(rmse)
         if rmse < best_rmse:
             best_rmse, best_pred, best_epoch = rmse, pred, epoch
+            if Xx is not None:
+                with torch.no_grad():
+                    best_extra = (net(Xx).cpu().numpy().astype(np.float64)
+                                  * y_sd + y_mu)
 
     n_params = int(sum(p.numel() for p in net.parameters()))
+    if best_extra is not None and flat_targets:
+        best_extra = best_extra[:, :, 0]
     return ArmResult(
         pred=best_pred[:, :, 0] if flat_targets else best_pred,
         n_params=n_params,
         info={"best_epoch": best_epoch, "val_rmse_curve": curve,
               "d_model": d_model, "layers": layers, "n_heads": n_heads,
               "n_outputs": n_out, "seed": seed, "device": device,
-              "physics_informed": physics is not None},
+              "physics_informed": physics is not None,
+              "extra_pred": best_extra},
         # The weights are the last epoch's, not the best epoch's. Selecting an
         # epoch means choosing its predictions; keeping its weights as well
         # would need a checkpoint every epoch. Quantisation is measured against

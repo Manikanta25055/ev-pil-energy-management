@@ -1,0 +1,1 @@
+{"ok": true, "staged": true, "I_std": false, "I_probe": false, "II": true, "III": false, "II_flags": ["S3 blend 0.0: no effect on energy or motion"], "wall_s": 147.62624788284302, "id": 124, "file": "src/evpil/plant/regen.py", "op": "MMS", "loc": [49, 37], "orig": "max", "changed": true}

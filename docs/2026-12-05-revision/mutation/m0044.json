@@ -1,0 +1,1 @@
+{"ok": true, "staged": true, "I_std": true, "I_probe": false, "II": false, "III": false, "wall_s": 58.29640197753906, "id": 44, "file": "src/evpil/plant/plant.py", "op": "AOR", "loc": [147, 22], "orig": "Div", "changed": true}

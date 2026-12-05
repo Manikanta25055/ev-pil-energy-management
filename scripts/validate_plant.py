@@ -122,6 +122,10 @@ def main() -> int:
     ap.add_argument("--data", default="data/raw/i3")
     ap.add_argument("--splits", default="data/splits.json")
     ap.add_argument("--params", default="data/i3_params.json")
+    ap.add_argument("--split", choices=("val", "test"), default="val",
+                    help="test opens the sealed trips (done once, 2026-12-05, "
+                         "for the journal review)")
+    ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
     cfg = json.loads(Path(args.params).read_text())
@@ -134,7 +138,9 @@ def main() -> int:
 
     sp = json.loads(Path(args.splits).read_text())
     df = load_eligible(Path(args.data))
-    _, val, _ = apply_split(df, Split(sp["train"], sp["val"], sp["test"]))
+    _, val, test = apply_split(df, Split(sp["train"], sp["val"], sp["test"]))
+    if args.split == "test":
+        val = test
 
     rows = []
     print(f"{'trip':10s} {'A torque':>16s} {'B power':>16s} "
@@ -155,10 +161,11 @@ def main() -> int:
 
     out = pd.DataFrame(rows)
     out = out[["trip_id"] + [c for c in out.columns if c != "trip_id"]]
-    out.to_csv("docs/g2-per-trip.csv", index=False)
+    out.to_csv(args.out or ("docs/g2-per-trip.csv" if args.split == "val"
+                            else "docs/g2-per-trip-test.csv"), index=False)
 
     n = len(out)
-    print(f"\nvalidation trips: {n}")
+    print(f"\n{args.split} trips: {n}")
     print(f"A  longitudinal   : median {out.torque_rel.median()*100:5.1f}% of "
           f"logged-torque sd, worst {out.torque_rel.max()*100:5.1f}%   "
           f"({int(out.passes_A.sum())}/{n} within {TORQUE_REL_LIMIT*100:.0f}%)")

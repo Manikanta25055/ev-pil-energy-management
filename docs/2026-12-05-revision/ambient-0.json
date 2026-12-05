@@ -1,0 +1,155 @@
+{
+ "provenance": "SIMULATED on the host; plant varied, controllers keep the nominal model; plan item H3",
+ "actor": "data/actors-corrected/sac-without-forecast-seed3.npz",
+ "rows": [
+  {
+   "cycle": "us06",
+   "variant": "nominal",
+   "rule_wh_per_km": 210.2225416032454,
+   "learned_wh_per_km": 210.95700512502606,
+   "diff_pct": 0.3493742945829492
+  },
+  {
+   "cycle": "us06",
+   "variant": "c_rr published 0.00878",
+   "rule_wh_per_km": 169.84423351998964,
+   "learned_wh_per_km": 170.92100442840916,
+   "diff_pct": 0.6339755469489061
+  },
+  {
+   "cycle": "us06",
+   "variant": "rotational factor 0",
+   "rule_wh_per_km": 207.65953180613738,
+   "learned_wh_per_km": 208.31450205512797,
+   "diff_pct": 0.31540581994669026
+  },
+  {
+   "cycle": "us06",
+   "variant": "regen ceiling x0.8",
+   "rule_wh_per_km": 210.46690233665686,
+   "learned_wh_per_km": 211.19585499535813,
+   "diff_pct": 0.34635025774041317
+  },
+  {
+   "cycle": "us06",
+   "variant": "regen ceiling x1.2",
+   "rule_wh_per_km": 210.2225416032454,
+   "learned_wh_per_km": 210.95700512502606,
+   "diff_pct": 0.3493742945829492
+  },
+  {
+   "cycle": "us06",
+   "variant": "drivetrain eta -0.03",
+   "rule_wh_per_km": 218.43475388331575,
+   "learned_wh_per_km": 219.18611065244096,
+   "diff_pct": 0.3439730884246428
+  },
+  {
+   "cycle": "us06",
+   "variant": "drivetrain eta +0.03",
+   "rule_wh_per_km": 202.43296384248984,
+   "learned_wh_per_km": 203.15968299363286,
+   "diff_pct": 0.3589924967499103
+  },
+  {
+   "cycle": "hwfet",
+   "variant": "nominal",
+   "rule_wh_per_km": 173.56713719659928,
+   "learned_wh_per_km": 173.88241417355417,
+   "diff_pct": 0.181645547680942
+  },
+  {
+   "cycle": "hwfet",
+   "variant": "c_rr published 0.00878",
+   "rule_wh_per_km": 132.0012445388656,
+   "learned_wh_per_km": 132.9143198203598,
+   "diff_pct": 0.6917171763674901
+  },
+  {
+   "cycle": "hwfet",
+   "variant": "rotational factor 0",
+   "rule_wh_per_km": 172.94110877283708,
+   "learned_wh_per_km": 173.129623035113,
+   "diff_pct": 0.1090048882036232
+  },
+  {
+   "cycle": "hwfet",
+   "variant": "regen ceiling x0.8",
+   "rule_wh_per_km": 173.56713719659928,
+   "learned_wh_per_km": 173.88241417355417,
+   "diff_pct": 0.181645547680942
+  },
+  {
+   "cycle": "hwfet",
+   "variant": "regen ceiling x1.2",
+   "rule_wh_per_km": 173.56713719659928,
+   "learned_wh_per_km": 173.88241417355417,
+   "diff_pct": 0.181645547680942
+  },
+  {
+   "cycle": "hwfet",
+   "variant": "drivetrain eta -0.03",
+   "rule_wh_per_km": 178.39506574357713,
+   "learned_wh_per_km": 178.69789702879945,
+   "diff_pct": 0.1697531733627633
+  },
+  {
+   "cycle": "hwfet",
+   "variant": "drivetrain eta +0.03",
+   "rule_wh_per_km": 169.01781779721676,
+   "learned_wh_per_km": 169.3453924845952,
+   "diff_pct": 0.19381074235111928
+  },
+  {
+   "cycle": "udds",
+   "variant": "nominal",
+   "rule_wh_per_km": 216.37500145359607,
+   "learned_wh_per_km": 217.09434181818634,
+   "diff_pct": 0.3324507728516668
+  },
+  {
+   "cycle": "udds",
+   "variant": "c_rr published 0.00878",
+   "rule_wh_per_km": 176.4280232591518,
+   "learned_wh_per_km": 178.61721389259216,
+   "diff_pct": 1.2408406516150272
+  },
+  {
+   "cycle": "udds",
+   "variant": "rotational factor 0",
+   "rule_wh_per_km": 213.70778694397873,
+   "learned_wh_per_km": 214.25406115364223,
+   "diff_pct": 0.25561736307095906
+  },
+  {
+   "cycle": "udds",
+   "variant": "regen ceiling x0.8",
+   "rule_wh_per_km": 216.37500145359607,
+   "learned_wh_per_km": 217.09434181818634,
+   "diff_pct": 0.3324507728516668
+  },
+  {
+   "cycle": "udds",
+   "variant": "regen ceiling x1.2",
+   "rule_wh_per_km": 216.37500145359607,
+   "learned_wh_per_km": 217.09434181818634,
+   "diff_pct": 0.3324507728516668
+  },
+  {
+   "cycle": "udds",
+   "variant": "drivetrain eta -0.03",
+   "rule_wh_per_km": 222.5948363447677,
+   "learned_wh_per_km": 223.2647403109807,
+   "diff_pct": 0.3009521591845976
+  },
+  {
+   "cycle": "udds",
+   "variant": "drivetrain eta +0.03",
+   "rule_wh_per_km": 210.4593997264623,
+   "learned_wh_per_km": 211.22929931046258,
+   "diff_pct": 0.36581857831055054
+  }
+ ],
+ "sign_unchanged": true,
+ "learned_higher_everywhere": true
+}

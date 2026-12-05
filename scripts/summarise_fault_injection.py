@@ -86,26 +86,29 @@ def main() -> int:
             "" if np.isnan(x) else str(int(x)) for x in mat[i]]))
     (D / "matrix.csv").write_text("\n".join(lines) + "\n")
 
-    fig, ax = plt.subplots(figsize=(7.0, 4.3), dpi=300)
+    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Times", "DejaVu Serif"], "pdf.fonttype": 42, "svg.fonttype": "none"})
+    fig, ax = plt.subplots(figsize=(7.16, 4.75), dpi=300)
     shown = np.where(np.isnan(mat), 0.5, mat)
     ax.imshow(shown, cmap=matplotlib.colors.ListedColormap(
         ["#f2f2f2", "#d0d0d0", "#2b6cb0"]), vmin=0, vmax=1, aspect="auto")
     for i in range(len(ids)):
         for j in range(len(CHECKS)):
             if np.isnan(mat[i, j]):
-                ax.text(j, i, "n/a", ha="center", va="center", fontsize=6)
+                ax.text(j, i, "n/a", ha="center", va="center", fontsize=8)
             elif mat[i, j]:
-                ax.text(j, i, "caught", ha="center", va="center", fontsize=6,
+                ax.text(j, i, "caught", ha="center", va="center", fontsize=8,
                         color="white")
     ax.set_xticks(range(len(CHECKS)))
     ax.set_xticklabels([n for _, n in CHECKS], rotation=40, ha="right",
-                       fontsize=7)
+                       fontsize=8)
     ax.set_yticks(range(len(ids)))
-    ax.set_yticklabels([f"{fid} {BY_ID[fid].name}" for fid in ids], fontsize=7)
+    ax.set_yticklabels([f"{fid} {BY_ID[fid].name}" for fid in ids], fontsize=8)
     ax.axvline(2.5, color="black", lw=0.8)
     ax.axvline(6.5, color="black", lw=0.8)
     fig.tight_layout()
-    fig.savefig("paper/figures/fig-fault-matrix.png")
+    fig.savefig("paper/figures/fig-fault-matrix.png", dpi=600)
+    fig.savefig("paper/figures/fig-fault-matrix.svg")
+    fig.savefig("paper/figures/fig-fault-matrix.pdf")
     print(json.dumps({k: summary[k] for k in (
         "control_false_alarms", "caught_per_check", "missed_by_audit",
         "missed_by_pre_fault_safeguards",

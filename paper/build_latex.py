@@ -21,7 +21,7 @@ OUT_DIR = PAPER / "ieee-access-tex"
 OUT = OUT_DIR / "access.tex"
 
 UNICODE = {
-    "µ": r"\textmu{}", "°": r"\textdegree{}", "²": r"\textsuperscript{2}",
+    "Ω": r"\ensuremath{\Omega}", "µ": r"\textmu{}", "°": r"\textdegree{}", "²": r"\textsuperscript{2}",
     "±": r"$\pm$", "é": r"\'{e}", "–": "--", "—": "---", "’": "'",
     "×": r"$\times$", "≤": r"$\le$", "≥": r"$\ge$", "→": r"$\to$",
 }
@@ -30,10 +30,19 @@ UNICODE = {
 # ------------------------------------------------------------------ parsing
 # Same grammar as build_paper.load_blocks (see paper/BRIEF.md section 7).
 
-def load_blocks():
+def main_files():
+    return sorted(p for p in SEC.glob("[0-9][0-9]-*.md")
+                  if not p.name.endswith("-claims.md"))
+
+
+def supp_files():
+    return sorted(p for p in (SEC / "supp").glob("S[0-9]-*.md")
+                  if not p.name.endswith("-claims.md"))
+
+
+def load_blocks(files=None):
     blocks = []
-    files = sorted(p for p in SEC.glob("[0-9][0-9]-*.md")
-                   if not p.name.endswith("-claims.md"))
+    files = main_files() if files is None else files
     for path in files:
         lines = path.read_text().splitlines()
         i, para = 0, []
@@ -67,6 +76,18 @@ def load_blocks():
                     i += 1
                 blocks.append({"t": "fig", "id": m.group(1), "path": m.group(2),
                                "width": m.group(4) or "col", "cap": cap})
+            elif s.startswith("Algorithm:"):
+                flush()
+                parts = [x.strip() for x in s[len("Algorithm:"):].split("|")]
+                steps = []
+                i += 1
+                while i < len(lines) and lines[i].strip().startswith(">"):
+                    r = lines[i].strip()
+                    depth = len(r) - len(r.lstrip(">"))
+                    steps.append((depth, r.lstrip(">").strip()))
+                    i += 1
+                i -= 1
+                blocks.append({"t": "alg", "id": parts[0], "cap": parts[1], "steps": steps})
             elif s.startswith("Table:"):
                 flush()
                 parts = [x.strip() for x in s[len("Table:"):].split("|")]
@@ -100,6 +121,46 @@ def load_refs():
         for r in json.loads(path.read_text()):
             refs.setdefault(r["key"], r)
     return refs
+
+
+# ------------------------------------------------- cross-document numbering
+# The main paper and the supplementary material are separate PDFs. A reference
+# from one to a label in the other is written out as text ("Table S2 of the
+# supplementary material"), using the numbers each document will print.
+
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+EXTERNAL = {}
+
+
+def numbering(blocks, supp=False):
+    nums, sec, sub, subsub, tab, fig, eq, alg = {}, 0, 0, 0, 0, 0, 0, 0
+    for b in blocks:
+        t = b["t"]
+        if t == "h" and b["level"] == 1:
+            sec += 1; sub = 0
+            if b["id"]:
+                nums[b["id"]] = f"S{sec}" if supp else ROMAN[sec - 1]
+        elif t == "h" and b["level"] == 3:
+            subsub += 1
+            if b["id"]:
+                head = f"S{sec}" if supp else ROMAN[sec - 1]
+                nums[b["id"]] = f"{head}-{chr(64 + sub)}{subsub}"
+        elif t == "h" and b["level"] == 2:
+            sub += 1; subsub = 0
+            if b["id"]:
+                head = f"S{sec}" if supp else ROMAN[sec - 1]
+                nums[b["id"]] = f"{head}-{chr(64 + sub)}"
+        elif t == "tab":
+            tab += 1; nums[b["id"]] = f"S{tab}" if supp else str(tab)
+        elif t == "fig":
+            fig += 1; nums[b["id"]] = f"S{fig}" if supp else str(fig)
+        elif t == "alg":
+            alg += 1; nums[b["id"]] = f"S{alg}" if supp else str(alg)
+        elif t == "eq" and True:
+            eq += 1
+            if b["id"]:
+                nums[b["id"]] = f"S{eq}" if supp else str(eq)
+    return nums
 
 
 # ------------------------------------------------------------- inline text
@@ -137,7 +198,7 @@ def inline(text):
             refs.append(m.group(1))
             return f"\x00R{len(refs)-1}\x00"
         piece = re.sub(r"\(@(eq:[\w-]+)\)", lambda m: f"\x00E{m.group(1)}\x00", piece)
-        piece = re.sub(r"@((?:fig|tab|eq|sec):[\w-]+)", keep_ref, piece)
+        piece = re.sub(r"@((?:fig|tab|eq|sec|alg):[\w-]+)", keep_ref, piece)
         urls = []
 
         def keep_url(m):
@@ -148,11 +209,16 @@ def inline(text):
         piece = esc_plain(piece)
         piece = re.sub("\x00B(.*?)\x00b", r"\\textbf{\1}", piece)
         piece = re.sub("\x00C(\\d+)\x00", lambda m: r"~\cite{" + cites[int(m.group(1))] + "}", piece)
-        piece = re.sub("\x00E(eq:[\\w-]+)\x00", lambda m: r"\eqref{" + m.group(1).replace(r"\_", "_") + "}", piece)
+        piece = re.sub("\x00E(eq:[\\w-]+)\x00", lambda m: (
+            "(" + EXTERNAL[m.group(1).replace(r"\_", "_")] + ")"
+            if m.group(1).replace(r"\_", "_") in EXTERNAL
+            else r"\eqref{" + m.group(1).replace(r"\_", "_") + "}"), piece)
         piece = re.sub("\x00U(\\d+)\x00", lambda m: r"\url{" + urls[int(m.group(1))] + "}", piece)
-        piece = re.sub("\x00R(\\d+)\x00", lambda m: r"\ref{" + refs[int(m.group(1))] + "}", piece)
+        piece = re.sub("\x00R(\\d+)\x00", lambda m: (
+            EXTERNAL[refs[int(m.group(1))]] if refs[int(m.group(1))] in EXTERNAL
+            else r"\ref{" + refs[int(m.group(1))] + "}"), piece)
         # tie Fig./Table/Section to their number
-        piece = re.sub(r"(Fig\.|Figs\.|Table|Tables|Section|Sections) \\ref",
+        piece = re.sub(r"(Fig\.|Figs\.|Table|Tables|Section|Sections|Algorithm|Algorithms) \\ref",
                        r"\1~\\ref", piece)
         piece = piece.replace(" ~\\cite", "~\\cite")
         out.append(piece)
@@ -197,6 +263,8 @@ def table(b):
 
 def figure(b, used):
     src = ROOT / b["path"]
+    if src.with_suffix(".pdf").exists():
+        src = src.with_suffix(".pdf")
     name = src.name
     used.append(src)
     star = "*" if b["width"] == "page" else ""
@@ -228,6 +296,9 @@ def body(blocks, used):
                 m = re.match(r"^(\w)(\w*)(.*)$", txt, re.S)
                 txt = rf"\PARstart{{{m.group(1)}}}{{{m.group(2)}}}{m.group(3)}"
                 first_par = False
+            elif b["text"][:1].islower():
+                # continues the sentence of the display equation above it
+                txt = r"\noindent " + txt
             out.append(txt + "\n")
         elif t == "li":
             if not in_list:
@@ -248,6 +319,16 @@ def body(blocks, used):
                 tex = r"\begin{gathered}" + r" \\ ".join(parts) + r"\end{gathered}"
             out.append(tex)
             out.append(r"\end{equation}" + "\n")
+        elif t == "alg":
+            out.append(r"\begin{algorithm}[!t]")
+            out.append(rf"\caption{{{inline(b['cap'])}}}")
+            out.append(rf"\label{{{b['id']}}}")
+            out.append(r"\begin{algorithmic}[1]\small")
+            for depth, txt in b["steps"]:
+                ind = rf"\hspace*{{{depth - 1}em}}" if depth > 1 else ""
+                out.append(r"\State " + ind + inline(txt))
+            out.append(r"\end{algorithmic}")
+            out.append(r"\end{algorithm}" + "\n")
         elif t == "fig":
             out.append(figure(b, used))
         elif t == "tab":
@@ -278,7 +359,7 @@ def bibitem(r):
     if auth:
         parts.append(auth)
     title = esc_plain(r["title"])
-    is_book = r["key"] == "bellman1957"
+    is_book = r["key"] == "bellman1957" or r.get("type") == "book"
     if is_book:
         parts.append(rf"\emph{{{title}}}")
         parts.append(venue)
@@ -347,6 +428,11 @@ def cite_order(blocks, back):
 def main():
     front = json.loads((SEC / "00-front.json").read_text())
     blocks = load_blocks()
+    sblocks = load_blocks(supp_files())
+    main_nums, supp_nums = numbering(blocks), numbering(sblocks, supp=True)
+    EXTERNAL.clear()
+    EXTERNAL.update({k: f"{v} of the supplementary material" for k, v in supp_nums.items()
+                     if k not in main_nums})
     refs = load_refs()
     used = []
     text = body(blocks, used)
@@ -422,7 +508,8 @@ def main():
 % not this file, or your edits are lost on the next build.
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
-% \usepackage{algorithmic}  % not used; not in every TeX install
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{tabularx}
@@ -453,8 +540,15 @@ def main():
 \renewcommand\boldmath{\@nomath\boldmath\mathversion{bold}}}
 \makeatother
 
-% Suppress the template's "VOLUME X, YYYY" footer line; IEEE sets it at production.
+% Suppress the template's "VOLUME X, YYYY" footer line on every page,
+% the title page included, and the empty DOI line; IEEE sets both at production.
 \makeatletter
+\patchcmd{\@maketitle}{{\vss\doifont Digital Object Identifier\space\@doi\vss}}{}{}{}
+\def\ps@titlepage{%
+  \def\@oddhead{\parbox[t]{\textwidth}{\mbox{}\\[-6.3mm]\mbox{}\nheaderfont\color{accessblue}\headName\hfill\headerlogo{\raisebox{-2pt}{\,}}\color{black}\vspace*{-1.5mm}\par\hrulefill}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\raisebox{3pt}{\hbox to 0pc{\hbox to \textwidth{\mbox{}\hfill{\footerpagefont\thepage}}}}}%
+  \let\@evenfoot\@oddfoot}
 \AtBeginDocument{%
   \def\@oddfoot{\raisebox{8pt}{%
     \hbox to 0pc{\hbox to \textwidth{\mbox{}\hfill{\footerpagefont\thepage}}}}}%
@@ -509,8 +603,73 @@ def main():
     OUT.write_text("\n".join(doc))
     print(f"wrote {OUT.relative_to(ROOT)}: {len(order)} references cited, "
           f"{len(used)} figures, {sum(b['t'] == 'tab' for b in blocks)} tables")
+    supp_unused = build_supp(front, sblocks, refs, main_nums, supp_nums)
+    unused = [k for k in unused if k in supp_unused]
     if unused:
         print("reference entries never cited:", ", ".join(unused))
+
+
+SUPP = OUT_DIR / "supplementary.tex"
+
+
+def build_supp(front, sblocks, refs, main_nums, supp_nums):
+    """The supplementary material: Sections S1 and S2, the full accounts that
+    the main paper summarises, as a separate single-column PDF with its own
+    numbering (S1, Table S1, ...) and its own reference list."""
+    EXTERNAL.clear()
+    EXTERNAL.update({k: f"{v} of the main paper" for k, v in main_nums.items()
+                     if k not in supp_nums})
+    used = []
+    text = body(sblocks, used)
+    # The supplement is single-column with few floats: let each float sit
+    # where it is mentioned, and never let one drift past the references.
+    text = text.replace("}[!t]", "}[!htbp]")
+    # Column-width figures were drawn 3.5 in wide; at the single column's full
+    # width they are scaled up 1.8 times. Keep them near drawn size (text stays
+    # at or above 8 pt) so they fit beside their paragraph.
+    text = text.replace(r"[width=\columnwidth]{figures/", r"[width=0.6\columnwidth]{figures/")
+    order = cite_order(sblocks, [])
+    missing = [k for k in order if k not in refs]
+    if missing:
+        raise SystemExit(f"supplement: missing reference entries: {missing}")
+    bib = [r"\FloatBarrier", r"\begin{thebibliography}{00}"]
+    for k in order:
+        bib.append(bibitem(refs[k]) + "\n")
+    bib.append(r"\end{thebibliography}")
+    authors = ", ".join(esc_plain(a["name"]) for a in front["authors"])
+    doc = [r"""\documentclass[10pt]{article}
+% GENERATED by paper/build_latex.py from paper/sections/supp; edit the sections.
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,textcomp,tabularx,url,flafter,placeins}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue}
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{\thesection-\Alph{subsection}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\refname}{References for the supplementary material}
+\newcommand{\PARstart}[2]{#1#2}
+\tolerance=9999
+\emergencystretch=4em
+\begin{document}
+\begin{center}
+{\Large Supplementary Material}\\[4pt]
+{\large """ + esc_plain(front["title"]) + r"""}\\[6pt]
+""" + authors + r"""
+\end{center}
+\noindent Sections S1 and S2 give the full account of the two supporting results that Section~""" + main_nums.get("sec:supporting", "") + r""" of the main paper summarises, and Section S3 holds tables and detail that support Sections III to V of the main paper. Tables, figures and equations here are numbered with the prefix S; references to the main paper are written out. References are numbered separately for this document. Abbreviations and terms are those defined in the main paper, whose Table~""" + main_nums.get("tab:platform-terms", "") + r""" defines the experimental terms; NEDC is the New European Driving Cycle.
+""",
+           text, "\n".join(bib), r"\end{document}", ""]
+    for src in used:
+        shutil.copy2(src, OUT_DIR / "figures" / src.name)
+    SUPP.write_text("\n".join(doc))
+    print(f"wrote {SUPP.relative_to(ROOT)}: {len(order)} references cited, "
+          f"{sum(b['t'] == 'tab' for b in sblocks)} tables")
+    return [k for k in refs if k not in order]
 
 
 if __name__ == "__main__":

@@ -1,0 +1,7 @@
+alpha0.05 {'floor_wh_km': 191.65, 'x10_wh_km': 191.851, 'floor_rmse': 0.195, 'x10_rmse': 0.196, 'loss_wh_km': 0.202}
+alpha0.1 {'floor_wh_km': 190.91, 'x10_wh_km': 191.225, 'floor_rmse': 0.092, 'x10_rmse': 0.094, 'loss_wh_km': 0.315}
+alpha0.2 {'floor_wh_km': 190.651, 'x10_wh_km': 191.369, 'floor_rmse': 0.041, 'x10_rmse': 0.046, 'loss_wh_km': 0.717}
+alpha0.3 {'floor_wh_km': 190.577, 'x10_wh_km': 191.84, 'floor_rmse': 0.024, 'x10_rmse': 0.032, 'loss_wh_km': 1.263}
+alpha0.5 {'floor_wh_km': 190.527, 'x10_wh_km': 193.273, 'floor_rmse': 0.011, 'x10_rmse': 0.024, 'loss_wh_km': 2.746}
+kalman {'floor_wh_km': 190.471, 'x10_wh_km': 190.575, 'floor_rmse': 0.003, 'x10_rmse': 0.022, 'loss_wh_km': 0.104}
+kalman_low_kp {'floor_wh_km': 190.465, 'x10_wh_km': 190.492, 'floor_rmse': 0.003, 'x10_rmse': 0.019, 'loss_wh_km': 0.028}

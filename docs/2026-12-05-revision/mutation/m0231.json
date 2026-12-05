@@ -1,0 +1,1 @@
+{"ok": true, "staged": true, "I_std": false, "I_probe": false, "II": false, "III": false, "II_flags": [], "wall_s": 196.02464985847473, "id": 231, "file": "src/evpil/plant/auxiliary.py", "op": "MMS", "loc": [26, 19], "orig": "max", "changed": true}

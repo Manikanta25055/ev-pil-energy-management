@@ -1,0 +1,7 @@
+F01: hwfet +0.11%  us06 -0.48%  caught=False  (27.7 min)
+F01: hwfet +0.74%  us06 +0.81%  caught=False  (27.7 min)
+F01: hwfet +1.16%  us06 -2.24%  caught=True  (27.8 min)
+F01: hwfet +0.43%  us06 -2.50%  caught=True  (46.8 min)
+F01: hwfet +0.11%  us06 -7.22%  caught=True  (46.8 min)
+none: hwfet +0.20%  us06 +0.36%  caught=False  (46.9 min)
+BATCH1B COMPLETE

@@ -1,0 +1,1 @@
+{"ok": true, "staged": true, "I_std": false, "I_probe": true, "II": false, "III": false, "wall_s": 105.37762522697449, "id": 122, "file": "src/evpil/plant/regen.py", "op": "MMS", "loc": [47, 14], "orig": "min", "changed": true}

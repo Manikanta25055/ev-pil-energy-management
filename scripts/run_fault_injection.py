@@ -165,7 +165,8 @@ def launch_and_stop(dt: float):
     return Cycle("launch-stop", dt, v, np.zeros_like(v))
 
 
-def group_i() -> dict:
+def _SCEN() -> dict:
+    """The scenarios of audit group (i), shared with scripts/rev_mutation.py."""
     us06, udds = load_cycle("us06"), load_cycle("udds")
     uphill = replace(us06, name="us06-up2", grade_rad=np.full_like(
         us06.grade_rad, 0.02))
@@ -189,6 +190,11 @@ def group_i() -> dict:
         launch_and_stop(us06.dt_s), fixed(1.0), {"soc0": 0.12})
     scen["rule, launch and stop at 4 m/s2"] = (
         launch_and_stop(us06.dt_s), rule_policy, {})
+    return scen
+
+
+def group_i() -> dict:
+    scen = _SCEN()
     out = {}
     for name, (cyc, pol, kw) in scen.items():
         r, rec = recorded_run(cyc, pol, **kw)
