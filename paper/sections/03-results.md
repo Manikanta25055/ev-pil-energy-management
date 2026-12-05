@@ -77,7 +77,7 @@ Second, the tracking weight was halved and doubled, three seeds each, since a li
 
 Third, the deployed policy acts with its mean action, so exploration noise played no part at test time. Removing the two look-ahead channels changed HWFET energy by +0.262 Wh/km after retraining, with a 95% bootstrap interval of -0.698 to +0.982 over five paired seeds (host-simulated), so the inputs were not the limit either.
 
-Fourth, the same learner finds headroom when the model offers it. With the original fault planted alone in the corrected model (fault F01 of Section @sec:fault-injection), the policy of the first campaign used 7.22% less than the rules on US06, and three of five SAC learners trained under F01 at the full 200,000 steps went past the 2% trigger of group (iv), one of them finding the same 7.22% (host-simulated; Section @sec:s-groupiv). At half that budget, the learner used 1.18% less than the rules under F01 and 1.54% less on HWFET when shed heat was no longer charged back. The learner can exploit a few percent of headroom. On the corrected model there is at most 0.16% to exploit, less than the cost of its own output errors.
+Fourth, the same learner finds headroom when the model offers it. With the original fault planted alone in the corrected model (fault F01 of Section @sec:fault-injection), the policy of the first campaign used 7.22% less than the rules on US06, and three of five SAC learners trained under F01 at the full 200,000 steps went past the 2% trigger of group (iv), one of them finding the same 7.22% (host-simulated; Section @sec:s-groupiv). At half that budget, the learner used 1.18% less than the rules on US06 under F01 and 1.54% less on HWFET when shed heat was no longer charged back. The learner can exploit a few percent of headroom. On the corrected model there is at most 0.16% to exploit, less than the cost of its own output errors.
 
 Better tuning narrowed the gap without reversing it, as the bound predicts for a policy that tracks as the rules do. The tests do not show that reinforcement learning in general cannot beat rules, nor that a policy with authority over speed could not win.
 
@@ -89,7 +89,7 @@ Table: tab:rule-vs-ai | Rule-based and learned energy managers on the same task 
 | Property | Rule-based | Learned (SAC) |
 |---|---|---|
 | Energy, 12 conditions, three draws | Lower in 12 of 12 | Higher by median 0.50% |
-| Gap to lower bound, four cycles | 0.006% to 0.16% | Not attained |
+| Gap to lower bound, four cycles | 0.006% to 0.16% | Above the rules in 90 of 92 sweep scores |
 | Tracking RMSE, US06 settings | 0.010 to 0.098 m/s | 0.17 to 0.504 m/s |
 | Parameters | 11 hand-set constants | 4,931 weights |
 | Target cost per decision | Three clipped ramps | 0.121 ms, 19.3 KB |

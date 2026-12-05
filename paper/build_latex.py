@@ -654,7 +654,7 @@ def build_supp(front, sblocks, refs, main_nums, supp_nums):
 {\large """ + esc_plain(front["title"]) + r"""}\\[6pt]
 """ + authors + r"""
 \end{center}
-\noindent Sections S1 and S2 give the full account of the two supporting results that Section~""" + main_nums.get("sec:supporting", "") + r""" of the main paper summarises, and Section S3 holds tables and detail that support Sections III to V of the main paper. Tables, figures and equations here are numbered with the prefix S; references to the main paper are written out. References are numbered separately for this document.
+\noindent Sections S1 and S2 give the full account of the two supporting results that Section~""" + main_nums.get("sec:supporting", "") + r""" of the main paper summarises, and Section S3 holds tables and detail that support Sections III to V of the main paper. Tables, figures and equations here are numbered with the prefix S; references to the main paper are written out. References are numbered separately for this document. Abbreviations and terms are those defined in the main paper, whose Table~""" + main_nums.get("tab:platform-terms", "") + r""" defines the experimental terms; NEDC is the New European Driving Cycle.
 """,
            text, "\n".join(bib), r"\end{document}", ""]
     for src in used:
