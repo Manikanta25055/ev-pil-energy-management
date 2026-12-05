@@ -1,0 +1,1 @@
+{"ok": false, "error": "ValueError('One of the requested xi is out of bounds in dimension 0')", "wall_s": 6.964271783828735, "id": 60, "file": "src/evpil/plant/plant.py", "op": "AOR", "loc": [164, 31], "orig": "Mult"}

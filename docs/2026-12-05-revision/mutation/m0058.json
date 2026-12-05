@@ -1,0 +1,1 @@
+{"ok": false, "error": "ZeroDivisionError('float division by zero')", "wall_s": 1.3924548625946045, "id": 58, "file": "src/evpil/plant/plant.py", "op": "AOR", "loc": [160, 19], "orig": "Mult"}

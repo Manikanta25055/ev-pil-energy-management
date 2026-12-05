@@ -1,0 +1,1 @@
+{"ok": true, "staged": true, "I_std": false, "I_probe": false, "II": false, "III": false, "II_flags": [], "wall_s": 198.2532606124878, "id": 232, "file": "src/evpil/plant/auxiliary.py", "op": "CRP", "loc": [26, 23], "orig": "0.0", "changed": false}

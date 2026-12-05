@@ -1,0 +1,1 @@
+{"ok": true, "staged": true, "I_std": false, "I_probe": false, "II": false, "III": false, "II_flags": [], "wall_s": 219.45389199256897, "id": 152, "file": "src/evpil/plant/longitudinal.py", "op": "AOR", "loc": [59, 19], "orig": "Add", "changed": true}

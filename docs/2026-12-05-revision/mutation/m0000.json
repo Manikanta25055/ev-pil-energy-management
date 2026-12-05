@@ -1,0 +1,1 @@
+{"ok": true, "I_std": false, "I_probe": false, "II": false, "II_flags": [], "III": false, "wall_s": 303.21378803253174, "id": 0, "file": "src/evpil/plant/plant.py", "op": "LOR", "loc": [55, 7], "orig": "Or", "changed": false}

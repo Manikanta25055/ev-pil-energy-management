@@ -1,33 +1,447 @@
 {
- "n": 5,
+ "n": 243,
  "counts": {
-  "unobservable": 5,
-  "by_I_std": 0,
-  "by_I_probe": 0,
-  "by_II": 0,
-  "by_III": 0,
-  "I_std_or_II": 0,
-  "only_probe": 0
+  "unobservable": 67,
+  "by_I_std": 118,
+  "by_I_probe": 3,
+  "by_II": 6,
+  "by_III": 1,
+  "I_std_or_II": 125,
+  "only_probe": 3,
+  "killed": 128,
+  "crash": 12,
+  "live": 36
  },
- "killed_incl_crash": 0,
- "observable": 0,
- "score": null,
- "score_without_probe": null,
+ "killed_incl_crash": 140,
+ "observable": 176,
+ "score": 0.7954545454545454,
+ "score_without_probe": 0.7784090909090909,
  "by_file": {
   "plant.py": {
-   "unobservable": 5
+   "unobservable": 29,
+   "killed": 29,
+   "crash": 3,
+   "live": 8
+  },
+  "battery.py": {
+   "live": 11,
+   "killed": 23,
+   "unobservable": 13
+  },
+  "regen.py": {
+   "unobservable": 6,
+   "live": 3,
+   "killed": 5
+  },
+  "longitudinal.py": {
+   "killed": 15,
+   "live": 9
+  },
+  "motor.py": {
+   "killed": 53,
+   "unobservable": 14,
+   "crash": 8,
+   "live": 2
+  },
+  "auxiliary.py": {
+   "live": 3,
+   "unobservable": 5,
+   "killed": 3,
+   "crash": 1
   }
  },
  "by_op": {
   "LOR": {
-   "unobservable": 1
+   "unobservable": 1,
+   "killed": 3
   },
   "ROR": {
-   "unobservable": 2
+   "unobservable": 17,
+   "live": 1,
+   "killed": 4,
+   "crash": 1
   },
   "CRP": {
-   "unobservable": 2
+   "unobservable": 33,
+   "killed": 23,
+   "live": 12,
+   "crash": 6
+  },
+  "MMS": {
+   "killed": 8,
+   "unobservable": 5,
+   "live": 2
+  },
+  "AOR": {
+   "killed": 85,
+   "unobservable": 11,
+   "crash": 5,
+   "live": 21
+  },
+  "UOD": {
+   "killed": 5
   }
  },
- "live": []
+ "live": [
+  {
+   "id": 18,
+   "file": "src/evpil/plant/plant.py",
+   "op": "CRP",
+   "loc": [
+    76,
+    50
+   ],
+   "orig": "0.0"
+  },
+  {
+   "id": 19,
+   "file": "src/evpil/plant/plant.py",
+   "op": "CRP",
+   "loc": [
+    78,
+    18
+   ],
+   "orig": "0.0"
+  },
+  {
+   "id": 20,
+   "file": "src/evpil/plant/plant.py",
+   "op": "CRP",
+   "loc": [
+    80,
+    23
+   ],
+   "orig": "0.0"
+  },
+  {
+   "id": 25,
+   "file": "src/evpil/plant/plant.py",
+   "op": "CRP",
+   "loc": [
+    112,
+    22
+   ],
+   "orig": "0.0"
+  },
+  {
+   "id": 35,
+   "file": "src/evpil/plant/plant.py",
+   "op": "AOR",
+   "loc": [
+    141,
+    46
+   ],
+   "orig": "Mult"
+  },
+  {
+   "id": 37,
+   "file": "src/evpil/plant/plant.py",
+   "op": "AOR",
+   "loc": [
+    141,
+    61
+   ],
+   "orig": "Sub"
+  },
+  {
+   "id": 40,
+   "file": "src/evpil/plant/plant.py",
+   "op": "CRP",
+   "loc": [
+    141,
+    61
+   ],
+   "orig": "1.0"
+  },
+  {
+   "id": 62,
+   "file": "src/evpil/plant/plant.py",
+   "op": "AOR",
+   "loc": [
+    165,
+    39
+   ],
+   "orig": "Mult"
+  },
+  {
+   "id": 69,
+   "file": "src/evpil/plant/battery.py",
+   "op": "AOR",
+   "loc": [
+    53,
+    12
+   ],
+   "orig": "Add"
+  },
+  {
+   "id": 70,
+   "file": "src/evpil/plant/battery.py",
+   "op": "CRP",
+   "loc": [
+    53,
+    12
+   ],
+   "orig": "1.0"
+  },
+  {
+   "id": 71,
+   "file": "src/evpil/plant/battery.py",
+   "op": "AOR",
+   "loc": [
+    53,
+    18
+   ],
+   "orig": "Mult"
+  },
+  {
+   "id": 72,
+   "file": "src/evpil/plant/battery.py",
+   "op": "AOR",
+   "loc": [
+    53,
+    48
+   ],
+   "orig": "Sub"
+  },
+  {
+   "id": 73,
+   "file": "src/evpil/plant/battery.py",
+   "op": "AOR",
+   "loc": [
+    54,
+    12
+   ],
+   "orig": "Mult"
+  },
+  {
+   "id": 74,
+   "file": "src/evpil/plant/battery.py",
+   "op": "MMS",
+   "loc": [
+    55,
+    11
+   ],
+   "orig": "max"
+  },
+  {
+   "id": 75,
+   "file": "src/evpil/plant/battery.py",
+   "op": "AOR",
+   "loc": [
+    55,
+    15
+   ],
+   "orig": "Mult"
+  },
+  {
+   "id": 76,
+   "file": "src/evpil/plant/battery.py",
+   "op": "AOR",
+   "loc": [
+    60,
+    11
+   ],
+   "orig": "Sub"
+  },
+  {
+   "id": 77,
+   "file": "src/evpil/plant/battery.py",
+   "op": "AOR",
+   "loc": [
+    60,
+    11
+   ],
+   "orig": "Sub"
+  },
+  {
+   "id": 111,
+   "file": "src/evpil/plant/battery.py",
+   "op": "AOR",
+   "loc": [
+    119,
+    12
+   ],
+   "orig": "Mult"
+  },
+  {
+   "id": 114,
+   "file": "src/evpil/plant/battery.py",
+   "op": "AOR",
+   "loc": [
+    119,
+    44
+   ],
+   "orig": "Div"
+  },
+  {
+   "id": 120,
+   "file": "src/evpil/plant/regen.py",
+   "op": "ROR",
+   "loc": [
+    44,
+    7
+   ],
+   "orig": "GtE"
+  },
+  {
+   "id": 121,
+   "file": "src/evpil/plant/regen.py",
+   "op": "CRP",
+   "loc": [
+    45,
+    15
+   ],
+   "orig": "0.0"
+  },
+  {
+   "id": 123,
+   "file": "src/evpil/plant/regen.py",
+   "op": "AOR",
+   "loc": [
+    49,
+    8
+   ],
+   "orig": "Mult"
+  },
+  {
+   "id": 131,
+   "file": "src/evpil/plant/longitudinal.py",
+   "op": "CRP",
+   "loc": [
+    47,
+    16
+   ],
+   "orig": "0.0"
+  },
+  {
+   "id": 132,
+   "file": "src/evpil/plant/longitudinal.py",
+   "op": "CRP",
+   "loc": [
+    47,
+    32
+   ],
+   "orig": "0.0"
+  },
+  {
+   "id": 147,
+   "file": "src/evpil/plant/longitudinal.py",
+   "op": "AOR",
+   "loc": [
+    52,
+    14
+   ],
+   "orig": "Mult"
+  },
+  {
+   "id": 148,
+   "file": "src/evpil/plant/longitudinal.py",
+   "op": "AOR",
+   "loc": [
+    52,
+    14
+   ],
+   "orig": "Mult"
+  },
+  {
+   "id": 149,
+   "file": "src/evpil/plant/longitudinal.py",
+   "op": "AOR",
+   "loc": [
+    52,
+    25
+   ],
+   "orig": "Add"
+  },
+  {
+   "id": 150,
+   "file": "src/evpil/plant/longitudinal.py",
+   "op": "CRP",
+   "loc": [
+    52,
+    25
+   ],
+   "orig": "1.0"
+  },
+  {
+   "id": 151,
+   "file": "src/evpil/plant/longitudinal.py",
+   "op": "AOR",
+   "loc": [
+    59,
+    19
+   ],
+   "orig": "Add"
+  },
+  {
+   "id": 152,
+   "file": "src/evpil/plant/longitudinal.py",
+   "op": "AOR",
+   "loc": [
+    59,
+    19
+   ],
+   "orig": "Add"
+  },
+  {
+   "id": 153,
+   "file": "src/evpil/plant/longitudinal.py",
+   "op": "AOR",
+   "loc": [
+    59,
+    19
+   ],
+   "orig": "Add"
+  },
+  {
+   "id": 214,
+   "file": "src/evpil/plant/motor.py",
+   "op": "CRP",
+   "loc": [
+    55,
+    15
+   ],
+   "orig": "0.0"
+  },
+  {
+   "id": 218,
+   "file": "src/evpil/plant/motor.py",
+   "op": "CRP",
+   "loc": [
+    58,
+    36
+   ],
+   "orig": "0.0"
+  },
+  {
+   "id": 231,
+   "file": "src/evpil/plant/auxiliary.py",
+   "op": "MMS",
+   "loc": [
+    26,
+    19
+   ],
+   "orig": "max"
+  },
+  {
+   "id": 233,
+   "file": "src/evpil/plant/auxiliary.py",
+   "op": "AOR",
+   "loc": [
+    26,
+    28
+   ],
+   "orig": "Sub"
+  },
+  {
+   "id": 240,
+   "file": "src/evpil/plant/auxiliary.py",
+   "op": "AOR",
+   "loc": [
+    30,
+    11
+   ],
+   "orig": "Mult"
+  }
+ ]
 }
