@@ -26,7 +26,7 @@ CHECKS = [("G2", "Logged-trip gate G2"),
           ("I", "Audit (i) conservation"),
           ("II", "Audit (ii) sweeps"),
           ("III", "Audit (iii) invariance"),
-          ("IV", "Audit (iv) learner anomaly"),
+          ("IV", "Audit (iv) learner, half budget"),
           ("UT", "Unit tests today"),
           ("REG", "Regression vs trusted model")]
 

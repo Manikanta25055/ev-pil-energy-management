@@ -2,6 +2,23 @@
  "live_mutants": 36,
  "caught_by_g2": 8,
  "crash": 0,
+ "missed_outputs_moved_within_tolerance": {
+  "n": 17,
+  "by_file": {
+   "plant.py": 2,
+   "battery.py": 11,
+   "longitudinal.py": 2,
+   "motor.py": 2
+  }
+ },
+ "missed_no_g2_output_changed": {
+  "n": 11,
+  "by_file": {
+   "plant.py": 6,
+   "regen.py": 2,
+   "auxiliary.py": 3
+  }
+ },
  "by_part": {
   "A": 7,
   "B": 0,

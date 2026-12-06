@@ -137,9 +137,26 @@ def main():
         list(ex.map(work, todo))
 
     rows = [json.loads((OUT / f"m{i:04d}.json").read_text()) for i in ids]
+
+    def moved(r):
+        # Largest change of any G2 output against the unmutated model; zero
+        # means the mutant never reaches anything the gate reads.
+        return max(abs(r["trips"][t][k] - base["trips"][t][k])
+                   for t in base["trips"] for k in base["trips"][t] if k != "split")
+
+    def tally(sel):
+        out = {}
+        for r in sel:
+            f = r["file"].split("/")[-1]
+            out[f] = out.get(f, 0) + 1
+        return {"n": len(sel), "by_file": out}
     summ = {"live_mutants": len(ids),
             "caught_by_g2": sum(r["caught"] for r in rows),
             "crash": sum(r.get("how") == "crash" for r in rows),
+            "missed_outputs_moved_within_tolerance": tally(
+                [r for r in rows if not r["caught"] and r.get("ok") and moved(r) > 0]),
+            "missed_no_g2_output_changed": tally(
+                [r for r in rows if not r["caught"] and r.get("ok") and moved(r) == 0]),
             "by_part": {p: sum(p in r.get("parts", []) for r in rows) for p in "ABC"},
             "missed": [{"id": r["id"], "file": r["file"].split("/")[-1], "op": r["op"],
                         "orig": r["orig"]} for r in rows if not r["caught"]],

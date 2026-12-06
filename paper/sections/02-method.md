@@ -53,7 +53,7 @@ The learned policy is trained with Soft Actor-Critic (SAC) [@haarnoja2018] (Algo
 
 $$ r_{k} = -\left( E_{b,k} + E_{a,k} + 5\,e_{v,k}^{2} + P_{pen,k} \right) $$ {#eq:reward}
 
-where $E_{b,k}$ is the net energy drawn at the pack terminals in the step, negative when energy is recovered, $E_{a,k}$ the shed auxiliary energy at the price it saves, $e_{v,k}$ the tracking error and $P_{pen,k}$ the penalties for excess current and low SOC. The actor is a network of shape 8-64-64-3 with 4,931 parameters, and at test time it acts with its mean action, so no exploration noise enters an evaluation. Table @tab:ems-hyper lists every setting of both managers. A variant without the two look-ahead channels tests whether they matter.
+where $E_{b,k}$ is the net energy drawn at the pack terminals in the step, negative when energy is recovered, $E_{a,k}$ the shed auxiliary energy at the price it saves, $e_{v,k}$ the tracking error and $P_{pen,k}$ the penalties for excess current and low SOC. The actor is a network of shape 8-64-64-3 with 4,931 parameters, and at test time it acts with its mean action, so no exploration noise enters an evaluation. Table @tab:ems-hyper lists every setting of both managers. A variant with the two look-ahead channels held at zero tests whether they matter. The deployed policy and every later learner are of that variant, and the firmware feeds zeros on those two inputs.
 
 Algorithm: alg:sac | Training, selection and deployment of the learned policy.
 > **Input:** training cycles WLTC class 3b and UDDS; validation cycle HWFET; seeds $k = 1, \dots, 5$
@@ -119,9 +119,9 @@ The class is every energy-management policy under which the pack delivers the fu
 
 Proposition. For a fixed cycle, starting SOC and ambient temperature, every policy in the class uses at least
 
-$$ E_{lb} = \sum_{k} \left[ P^{+}_{e,k} + P_{a,k} + \max\left(P^{-}_{e,k}, -\bar{P}_{r}\right) \right] \Delta t $$ {#eq:bound}
+$$ E_{lb} = \frac{1}{D} \sum_{k} \left[ P^{+}_{e,k} + P_{a,k} + \max\left(P^{-}_{e,k}, -\bar{P}_{r}\right) \right] \Delta t $$ {#eq:bound}
 
-on the comparable scale, where $P^{+}_{e,k}$ and $P^{-}_{e,k}$ are the motoring and braking electrical power of the common trajectory, $P_{a,k}$ is the full auxiliary load and $\bar{P}_{r}$ = 50 kW is the regeneration ceiling. The constant policy that recovers as much braking energy as the pack accepts belongs to the class, so if it attains $E_{lb}$ it is optimal in the class.
+on the comparable scale, where $D$ is the common distance, $P^{+}_{e,k}$ and $P^{-}_{e,k}$ are the motoring and braking electrical power of the common trajectory, $P_{a,k}$ is the full auxiliary load and $\bar{P}_{r}$ = 50 kW is the regeneration ceiling. The constant policy that recovers as much braking energy as the pack accepts belongs to the class, so if it attains $E_{lb}$ it is optimal in the class.
 
 The bound is evaluated at a starting SOC of 0.80 and 12 °C without sensor noise on WLTC class 3b, UDDS, HWFET and US06. A dynamic-programming (DP) reference [@bellman1957] gives a second, feasible policy. It solves a narrower problem, with SOC as its only state, the slow branch of the battery model taken from a nominal forward run and the ceiling held at the motor maximum. A policy outside the class lowers its ceiling until it binds; a controller-free sweep of constant ceilings prices that choice in tracking.
 

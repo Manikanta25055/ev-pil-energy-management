@@ -352,7 +352,9 @@ def bibitem(r):
     else:
         auth = " and ".join(a)
     auth = esc_plain(auth).replace(r"\textbackslash{}emph\{et al.\}", r"\emph{et al.}")
-    if len(a) > 6:
+    if len(a) > 6 or a[-1].strip() == "et al.":
+        # IEEE style: a truncated author list is "First Author et al.",
+        # never "..., and et al."
         auth = esc_plain(a[0]) + r" \emph{et al.}"
     venue = esc_plain(r["venue"])
     parts = []
@@ -655,6 +657,14 @@ def build_supp(front, sblocks, refs, main_nums, supp_nums):
 \newcommand{\PARstart}[2]{#1#2}
 \tolerance=9999
 \emergencystretch=4em
+% A float page only when the floats nearly fill it; otherwise they go at the
+% top of a text page, so no page is left mostly blank.
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
 \begin{document}
 \begin{center}
 {\Large Supplementary Material}\\[4pt]

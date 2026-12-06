@@ -42,7 +42,7 @@ Table: tab:supp-gates | Criteria fixed in advance for the supporting results, wi
 | Detector 2 | Every named fault within 0.5 s; under 1 false alarm per clean hour | 10-08 | Training data | Host not met, 551 and 533 of 560 (H); target faults 120 of 120 (P); false alarms not demonstrated: 0 in 1 clean hour bounds the rate below about 3 per hour (P) |
 | Detector 2, logs | Same alarm limit on 70 logged trips | 10-14 | First detector only | 10 Hz met, 0.99 per hour, flag up 59%; 100 Hz interpolated fail, 16.2 per hour (H) |
 
-A date before the experiment does not mean that no related data existed. The Data seen column records, from the repository history, whether results bearing on the criterion had been seen when it was written. Three later criteria were written with related data in hand. The headroom gaps of the rules on the earlier model were known from week 7, and the rules' ceiling never bound, so the corrected gaps were expected to match. The three-draw test pools the seed-0 draw, which had already shown 11 of 12. The low-pass rule was written after the Kalman estimator had run on the target. For G2, Part A's 50% torque bound was committed in the same commit as the per-trip torque results, including the worst case of 48.6%, and the record does not show that the bound came first (Table @tab:platform-revisions). These criteria are therefore weaker evidence than those fixed blind, and the Data seen column says so.
+A date before the experiment does not mean that no related data existed. The Data seen column records, from the repository history, whether results bearing on the criterion had been seen when it was written. Four criteria were written with related data in hand. The headroom gaps of the rules on the earlier model were known from week 7, and the rules' ceiling never bound, so the corrected gaps were expected to match. The three-draw test pools the seed-0 draw, which had already shown 11 of 12. The low-pass rule was written after the Kalman estimator had run on the target. For G2, Part A's 50% torque bound was committed in the same commit as the per-trip torque results, including the worst case of 48.6%, and the record does not show that the bound came first (Table @tab:platform-revisions). These criteria are therefore weaker evidence than those fixed blind, and the Data seen column says so.
 
 ## Revisions Made After Results Were Seen
 
@@ -57,9 +57,10 @@ Table: tab:platform-revisions | Rules and revisions made after results were seen
 | Deployed policy seed | 10-06 | Five retrained seeds | Lowest HWFET energy, seed 3; US06 not used |
 | Plant fix and added checks | 10-06 | Anomalies in campaign tables | 8.28% gain withdrawn; audit of Section @sec:checks added |
 | Second fault detector | 10-08 | Logged acceleration did not match the first detector's assumption | Offset state added; criteria recorded with it |
-| Retraining sweep and fault injection | 12-04 | Review: was the policy badly tuned; does the audit catch faults | Sections @sec:sweep and @sec:fault-injection; no criterion, descriptive |
-| Second review round | 12-05 | Review: open the test trips; automatic mutants; reanalysis without retakes; equivalence test; refits | Test trips opened once; all results reported (Sections @sec:results and @sec:validation and the supplementary material); no criterion, descriptive |
-| Third review round | 12-05 | Review: battery energy undefined; a seed that may replay the original training; trip gate on the missed mutants | Bound class restated and proved (Section @sec:s-bound-proof); seed-3 learner counted as a replay; G2 run on 36 mutants, 8 caught; no criterion, descriptive |
+| Internal pre-submission review, round 1 | 12-04 | Was the policy badly tuned; does the audit catch faults; retraining sweep and fault injection run | Sections @sec:sweep and @sec:fault-injection; no criterion, descriptive |
+| Internal pre-submission review, round 2 | 12-05 | Open the test trips; automatic mutants; reanalysis without retakes; equivalence test; refits | Test trips opened once; all results reported (Sections @sec:results and @sec:validation and the supplementary material); no criterion, descriptive |
+| Internal pre-submission review, round 3 | 12-05 | Battery energy undefined; a seed that may replay the original training; trip gate on the missed mutants | Bound class restated and proved (Section @sec:s-bound-proof); seed-3 learner counted as a replay; G2 run on 36 mutants, 8 caught; no criterion, descriptive |
+| Internal pre-submission review, round 4 | 12-06 | Bound at the high starting charge and downhill; internal loss left out of the bill | Bound computed for the 12 conditions (Section @sec:s-bound-conditions); ranking repeated on open-circuit energy; no criterion, descriptive |
 
 ## Parameters of the Vehicle Model
 
@@ -122,6 +123,28 @@ $$ P_{m,k} = P_{r,k} \ge \max\left(P^{-}_{e,k}, -\bar{P}_{r}\right) $$ {#eq:s-re
 and the same holds with $P_{r,k} = 0$ at the upper SOC limit.
 
 The bound. Adding Property 3 to Property 2 step by step gives a comparable energy of at least $[P^{+}_{e,k} + P_{a,k} + \max(P^{-}_{e,k}, -\bar{P}_{r})] \Delta t$ at every step. By Property 1 every term is the same for every policy in the class, and so is $D$, so the sum divided by $D$ bounds the comparable energy of the whole class from below. Equality needs $b_{k} = 1$, $C_{k}$ not below the braking power and no current clamp, which the constant maximum-recovery policy meets on the four cycles used, since it attains the bound to within $10^{-12}$% (host-simulated). The script that evaluates the bound also compares the speed and torque traces of the rule arm and that policy bit for bit, as a check on Property 1. The rules and the bound give 153.90 and 153.89 Wh/km on HWFET, 167.93 and 167.67 on UDDS, 190.47 and 190.39 on US06, and 175.99 and 175.94 on WLTC class 3b.
+
+## The Bound in Each Condition and the Ranking on Open-Circuit Energy {#sec:s-bound-conditions}
+
+The bound was also computed for each of the 12 conditions of the target comparison, each built as the campaign builds it, with three draws of speed noise (host-simulated; the target also perturbed the other measured channels). Table @tab:bound-conditions gives the rules' gap to the bound, the share of steps outside the bound's class and the energy difference of the learned policy on two scales. Outside the class means the rules' own ceiling was binding or the maximum-recovery policy met the 350 A discharge limit; both happen only at low SOC, at ten times the noise floor and with the most aggressive driver, and on at most 0.30% of steps. In those three conditions the maximum-recovery policy came in up to 0.04% under Eq. 7 of the main paper and the rules stayed within 0.05% of it. In all 36 runs the maximum-recovery policy never reached the 150 A charge limit or the upper SOC limit, and at the 0.85 starting charge the SOC never rose above 0.85, so the rules' taper never acted.
+
+Terminal billing leaves out the loss inside the pack. The second scale charges each run with the energy drawn at the open-circuit voltage, $C_{b} \int V_{oc}(s)\, ds$ from the end SOC to the start SOC, plus shed heat, per kilometre. On host runs it matched the step-by-step integral of $V_{oc} i$ to a relative error of $10^{-6}$. The internal loss was 0.29 to 1.75 Wh/km and about the same in both arms, so the ranking held: the learned policy used more in all 12 conditions (median +0.49%, exact two-sided Wilcoxon p = 0.0005) and in 34 of 36 paired runs, against 35 of 36 at the terminals. The run that changed sign was a draw with the 1.25 driver, from +0.02% to -0.001%.
+
+Table: tab:bound-conditions | Rules against the bound, and learned minus rules on terminal and open-circuit energy, per condition. | width=col
+| Condition | Rules above bound (%) | Steps outside class | Terminal (%) | Open-circuit (%) |
+|---|---|---|---|---|
+| Urban | 0.155 | none | +0.67 | +0.66 |
+| Highway | 0.006 | none | +0.30 | +0.29 |
+| Nominal | 0.043 | none | +0.29 | +0.28 |
+| Uphill | 0.018 | none | +0.09 | +0.09 |
+| Downhill | 0.140 | none | +6.42 | +6.37 |
+| SOC 0.85 | 0.043 | none | +0.59 | +0.59 |
+| SOC 0.55 | 0.043 | none | +0.42 | +0.41 |
+| SOC 0.25 | 0.045 | 0.25% | +0.26 | +0.26 |
+| Noise 3x | 0.043 | none | +0.97 | +0.96 |
+| Noise 10x | 0.017 to 0.030 | 0.11% | +4.66 | +4.56 |
+| Driver 1.25 | 0.053 | none | +0.42 | +0.41 |
+| Driver 1.5 | 0.007 to 0.012 | 0.30% | +0.58 | +0.56 |
 
 ## The Audit Checks {#sec:s-checks}
 

@@ -130,7 +130,7 @@ Agreed. Section IV-D and the Conclusion now say "without giving up tracking", an
 Checked. The seed-3 learner trained under F01 gave 176.7133704505 Wh/km on US06 and 154.0674253413 on HWFET, equal to every digit to the originally deployed policy replayed under F01 (`docs/2026-12-05-revision/group-iv/learner-F01-s3-n200k.json` against `f01-original-actor.json`). Same seed, same settings and a fault that restores the old model's behaviour mean it almost certainly repeated the original training, so the paper now calls it a replay, not a replication; its weights were not kept, so the identity rests on the two scores. The independent count is two of four seeds (2.50% and 2.24%; the others 0.48% below and 0.81% above). The abstract, Sections IV-E and V-D, the conclusion, Section S3 and Table S11 now use this count.
 
 **NEW-5. Run G2 on the 36 missed mutants.**
-Done (H, `scripts/rev_mutation_g2.py`, summary `docs/2026-12-05-revision/mutation-g2-summary.json`). Gate G2, unchanged, with the identified parameters unchanged, ran on each mutant over the 7 validation and 7 test trips; a mutant counts as caught if G2 fails a trip that the unmutated model passes (the unmutated model fails only B08). G2 caught 8 of 36: seven in road load and one in regeneration, all on Part C and seven also on Part A. It missed all 11 battery mutants, whose errors stay inside its tolerances, and 11 mutants changed nothing that G2 reads (G2 replays logged torque and measured auxiliary load, so plant-composition and heater mutants do not reach it). The audit and G2 together caught 148 of 176 (84.1%); 28 escaped both. This goes against the earlier wording that trip validation "is the check for them"; Section V-D, Section VI and the conclusion now report the 8 and the 28.
+Done (H, `scripts/rev_mutation_g2.py`, summary `docs/2026-12-05-revision/mutation-g2-summary.json`). Gate G2, unchanged, with the identified parameters unchanged, ran on each mutant over the 7 validation and 7 test trips; a mutant counts as caught if G2 fails a trip that the unmutated model passes (the unmutated model fails only B08). G2 caught 8 of 36: seven in road load and one in regeneration, all on Part C and seven also on Part A. Of the 28 it missed, 17 moved its outputs but stayed inside its tolerances, among them all 11 battery mutants, and 11 changed nothing that G2 reads (this split was corrected in the fourth round; the earlier text omitted six mutants) (G2 replays logged torque and measured auxiliary load, so plant-composition and heater mutants do not reach it). The audit and G2 together caught 148 of 176 (84.1%); 28 escaped both. This goes against the earlier wording that trip validation "is the check for them"; Section V-D, Section VI and the conclusion now report the 8 and the 28.
 
 **NEW-6. Were the LearningEMS maintainers told?**
 No. Section V-E now says the maintainers had not been told of the clamp at the time of writing. The authors will decide whether to notify them before publication.
@@ -158,3 +158,38 @@ The headroom paragraph now gives percentages only, with the Wh/km pairs moved to
 
 **Risk 4. Reliance on the supplement.**
 Each main-text pointer to a supplementary table now carries a one-line summary: the origin of the model parameters, the run ledger (198 runs, 168 analysed, 12 delay, 17 frames, 1 restart), the revisions that bear on the main test, and the status of each audit group.
+
+## Fourth round (6 December 2026)
+
+**R1. AI-use disclosure; review rows in Table S8.**
+On the authors' instruction the manuscript carries no acknowledgment section and no AI-use statement in this version; the authors will add whatever statement the venue's policy requires at submission. The Table S8 rows formerly labelled as review rounds are now labelled "Internal pre-submission review, round 1" to "round 4", since no journal review has taken place.
+
+**R2. Fig. 6 column (iv) is empty while Section V-D says F01 was caught in 2 of 4 seeds.**
+The column is the learner trigger at half training budget (100,000 steps), which was run for all 17 faults and caught none; the full budget was run for F01 only. The column header now reads "Audit (iv) learner, half budget", the caption says the column is at half budget, and the text before the figure says why.
+
+**R3. Sign of the look-ahead ablation.**
+The reviewer is right. With the channels the five seeds gave 155.12 Wh/km and without them 154.86, so removing the channels lowered energy by 0.262 Wh/km. Section IV-E now says so, with the interval for the change from removing them, -0.982 to +0.698 Wh/km (`docs/week11-sac-corrected.json`, field a3, which stores with minus without). Section III-B now also states that the deployed seed and every later learner are of the variant without the channels, and that the firmware feeds zeros on those inputs; Section IV-C says the best seed with the channels reached 154.08, and that seed 3 was the lowest of the arm matching the firmware.
+
+**R4. The 36 missed mutants add to 30.**
+The reviewer is right; six were left out. G2 caught 8. Of the 28 it missed, 17 moved its outputs but stayed inside its tolerances (11 in the battery model, two in plant composition, two in road load, two in the motor map) and 11 changed nothing that G2 reads. Section V-D and the third-round reply above are corrected, and `scripts/rev_mutation_g2.py` now writes the split to `docs/2026-12-05-revision/mutation-g2-summary.json`.
+
+**R5. The bound for each of the 12 conditions.**
+Done (H, `scripts/rev_bound_per_condition.py`, `docs/2026-12-06-revision/bound-per-condition.json`), with each condition built as the campaign builds it and three speed-noise draws. The rules sit 0.006% to 0.16% above the bound in every condition, largest in urban driving (0.16%) and downhill (0.14%), where regeneration fades below 2 m/s. The two concerns did not arise: at the 0.85 starting charge the SOC never rose above 0.85, so the taper never acted, and the maximum-recovery policy never reached the 150 A charge limit, downhill included. In nine conditions the rule arm and that policy agree bit for bit. In three the class assumption fails on at most 0.3% of steps: the rules' ceiling binds at low SOC, at ten times the noise floor and with the most aggressive driver, and in the last two the maximum-recovery policy meets the 350 A discharge limit and comes in up to 0.04% under Eq. 7. There the rules stay within 0.05% of that policy. Section IV-D gives this in brief and a new Section S3 subsection gives the table.
+
+**R6. Terminal billing ignores the internal loss.**
+The ranking was repeated on the energy drawn at the open-circuit voltage, found from each analysed run's start and end SOC (host check of the identity against the step-by-step integral: relative error 1e-6). The learned policy still used more in 12 of 12 conditions, median +0.49% (terminal: +0.50%), exact two-sided Wilcoxon p = 0.0005, and in 34 of 36 paired runs (terminal: 35 of 36). Uphill stays positive at +0.09%; the one run that changes sign is a brisk-driver draw that moves from +0.02% to -0.001%. Section IV-C now says this in one sentence, and the S3 table gives both scales per condition.
+
+**R7. The 0.36% spread.**
+Section IV-E now uses the figures defined in Section IV-C: the rule arm's spread across noise draws on the target, median 0.29%, largest 0.67%.
+
+**R8. 0.504 m/s twice.**
+Checked; the two values are different quantities that round alike. The sweep policy below the rules on US06 tracked to 0.5044 m/s (host), and the largest valid tracking error in the PIL campaign, with the most aggressive driver, was 0.5042 m/s (target).
+
+**R9. The detector's flag dropped during persistent faults.**
+Section IV-G now adds that the flag dropped while the fault persisted in 47 of the 120 caught runs.
+
+**R10. "Giving up tracking buys at most a few tenths".**
+Now "a constant ceiling that gives up tracking buys at most a few tenths of a percent", which is what the sweep measured.
+
+**Small fixes.**
+Eq. 7 now writes E_lb with the 1/D factor and defines D. Seed 3's channels: see R3. Reference [23] now reads "First Author et al." (the build script no longer writes "and et al." when an author list ends in et al.). The fragment in Section S1-C is now a full sentence. Section S3-C now says four criteria, as the main text does. Table S8 rows now carry round labels from 1 to 4. The blank area on supplement page 7 is removed. The claim in Section II-C was checked against the LearningEMS paper: its hardware-in-the-loop runs put a learned policy on a dSPACE prototyping controller and compare its outputs with the Python simulation, with no rule baseline in that loop and no deadline stated. The claim stands, and Section II-C now says this about LearningEMS explicitly.
