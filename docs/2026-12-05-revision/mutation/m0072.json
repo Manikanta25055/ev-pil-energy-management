@@ -1,0 +1,1 @@
+{"ok": true, "staged": true, "I_std": false, "I_probe": false, "II": false, "III": false, "II_flags": [], "wall_s": 224.34197092056274, "id": 72, "file": "src/evpil/plant/battery.py", "op": "AOR", "loc": [53, 48], "orig": "Sub", "changed": true}

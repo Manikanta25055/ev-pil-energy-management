@@ -1,0 +1,1717 @@
+{
+ "provenance": "host-simulated bound per condition (speed noise only); SOC-based ranking computed from the analysed PIL records",
+ "cap_regen_w": 50000.0,
+ "per_run": [
+  {
+   "condition": "driving_condition/urban",
+   "seed": 0,
+   "cycle": "udds",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 168.0622441753037,
+   "max_recovery": 167.8019065700236,
+   "lower_bound": 167.80190657002294,
+   "rules_minus_bound_pct": 0.1551457969711123,
+   "maxrec_minus_bound_pct": 3.9968028886505635e-13,
+   "rules_minus_maxrec_pct": 0.15514579697071262,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 136901,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.0022677494677546864,
+   "soc_identity_rel_err": 2.3491551979509806e-07
+  },
+  {
+   "condition": "driving_condition/urban",
+   "seed": 100,
+   "cycle": "udds",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 168.05948197365657,
+   "max_recovery": 167.79929727664376,
+   "lower_bound": 167.79929727664359,
+   "rules_minus_bound_pct": 0.15505708381127192,
+   "maxrec_minus_bound_pct": 1.1102230246251565e-13,
+   "rules_minus_maxrec_pct": 0.1550570838111831,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 136901,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.0022643796036845337,
+   "soc_identity_rel_err": 2.3488681219583779e-07
+  },
+  {
+   "condition": "driving_condition/urban",
+   "seed": 200,
+   "cycle": "udds",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 168.06110842760273,
+   "max_recovery": 167.80088524173465,
+   "lower_bound": 167.80088524173493,
+   "rules_minus_bound_pct": 0.15507855366372336,
+   "maxrec_minus_bound_pct": -1.6653345369377348e-13,
+   "rules_minus_maxrec_pct": 0.1550785536638788,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 136901,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.0022513563868895546,
+   "soc_identity_rel_err": 2.348870402369441e-07
+  },
+  {
+   "condition": "driving_condition/highway",
+   "seed": 1,
+   "cycle": "hwfet",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 153.94413660206797,
+   "max_recovery": 153.93481339146194,
+   "lower_bound": 153.93481339146237,
+   "rules_minus_bound_pct": 0.006056596555503724,
+   "maxrec_minus_bound_pct": -2.7755575615628914e-13,
+   "rules_minus_maxrec_pct": 0.006056596555792382,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 76501,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.002212049303795463,
+   "soc_identity_rel_err": 2.3433011628740813e-07
+  },
+  {
+   "condition": "driving_condition/highway",
+   "seed": 101,
+   "cycle": "hwfet",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 153.94173310468668,
+   "max_recovery": 153.93240106308738,
+   "lower_bound": 153.93240106308696,
+   "rules_minus_bound_pct": 0.006062428400555042,
+   "maxrec_minus_bound_pct": 2.6645352591003757e-13,
+   "rules_minus_maxrec_pct": 0.006062428400288589,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 76501,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.0022964607965557347,
+   "soc_identity_rel_err": 2.343314394501939e-07
+  },
+  {
+   "condition": "driving_condition/highway",
+   "seed": 201,
+   "cycle": "hwfet",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 153.9400331280656,
+   "max_recovery": 153.9307044942226,
+   "lower_bound": 153.93070449422257,
+   "rules_minus_bound_pct": 0.006060281393294176,
+   "maxrec_minus_bound_pct": 2.220446049250313e-14,
+   "rules_minus_maxrec_pct": 0.006060281393271971,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 76501,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.002282820980205576,
+   "soc_identity_rel_err": 2.3433708412759278e-07
+  },
+  {
+   "condition": "driving_condition/aggressive_mixed",
+   "seed": 2,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 190.52796483763828,
+   "max_recovery": 190.44693567571022,
+   "lower_bound": 190.44693567570988,
+   "rules_minus_bound_pct": 0.042546844684543395,
+   "maxrec_minus_bound_pct": 1.7763568394002505e-13,
+   "rules_minus_maxrec_pct": 0.04254684468436576,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.0025709562527142086,
+   "soc_identity_rel_err": 6.107091739127298e-07
+  },
+  {
+   "condition": "driving_condition/aggressive_mixed",
+   "seed": 102,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 190.51744991989332,
+   "max_recovery": 190.4364949452681,
+   "lower_bound": 190.43649494526804,
+   "rules_minus_bound_pct": 0.04251022087364831,
+   "maxrec_minus_bound_pct": 2.220446049250313e-14,
+   "rules_minus_maxrec_pct": 0.0425102208736261,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.0025663723776394266,
+   "soc_identity_rel_err": 6.104308622934643e-07
+  },
+  {
+   "condition": "driving_condition/aggressive_mixed",
+   "seed": 202,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 190.52385214267628,
+   "max_recovery": 190.44285989367822,
+   "lower_bound": 190.4428598936788,
+   "rules_minus_bound_pct": 0.042528372574701656,
+   "maxrec_minus_bound_pct": -2.9976021664879227e-13,
+   "rules_minus_maxrec_pct": 0.042528372574990314,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.0025976729525514245,
+   "soc_identity_rel_err": 6.10750981043103e-07
+  },
+  {
+   "condition": "road_grade/uphill",
+   "seed": 0,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.03,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 304.84205131712804,
+   "max_recovery": 304.78708984413265,
+   "lower_bound": 304.7870898441325,
+   "rules_minus_bound_pct": 0.018032743126905615,
+   "maxrec_minus_bound_pct": 6.661338147750939e-14,
+   "rules_minus_maxrec_pct": 0.018032743126839,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.0025857370411119167,
+   "soc_identity_rel_err": 6.140301163200423e-07
+  },
+  {
+   "condition": "road_grade/uphill",
+   "seed": 100,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.03,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 304.8466129232771,
+   "max_recovery": 304.79175175238436,
+   "lower_bound": 304.7917517523845,
+   "rules_minus_bound_pct": 0.017999558904446822,
+   "maxrec_minus_bound_pct": -5.551115123125783e-14,
+   "rules_minus_maxrec_pct": 0.017999558904513435,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.002630958505865758,
+   "soc_identity_rel_err": 6.140771074802026e-07
+  },
+  {
+   "condition": "road_grade/uphill",
+   "seed": 200,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.03,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 304.84363141083264,
+   "max_recovery": 304.78869550797776,
+   "lower_bound": 304.78869550797714,
+   "rules_minus_bound_pct": 0.018024258663507098,
+   "maxrec_minus_bound_pct": 1.9984014443252818e-13,
+   "rules_minus_maxrec_pct": 0.018024258663307258,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.002560628710785082,
+   "soc_identity_rel_err": 6.141305868077793e-07
+  },
+  {
+   "condition": "road_grade/downhill",
+   "seed": 2,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": -0.03,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 79.03861265174581,
+   "max_recovery": 78.92838479268464,
+   "lower_bound": 78.92838479268445,
+   "rules_minus_bound_pct": 0.13965553628252358,
+   "maxrec_minus_bound_pct": 2.4424906541753444e-13,
+   "rules_minus_maxrec_pct": 0.13965553628227934,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.002577916079780168,
+   "soc_identity_rel_err": 9.367465215310314e-07
+  },
+  {
+   "condition": "road_grade/downhill",
+   "seed": 102,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": -0.03,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 79.04289775930481,
+   "max_recovery": 78.93273405521836,
+   "lower_bound": 78.93273405521848,
+   "rules_minus_bound_pct": 0.1395665631058307,
+   "maxrec_minus_bound_pct": -1.4432899320127035e-13,
+   "rules_minus_maxrec_pct": 0.13956656310596394,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.002576712607326841,
+   "soc_identity_rel_err": 9.359092577321575e-07
+  },
+  {
+   "condition": "road_grade/downhill",
+   "seed": 202,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": -0.03,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 79.04367499070736,
+   "max_recovery": 78.93346091291485,
+   "lower_bound": 78.9334609129147,
+   "rules_minus_bound_pct": 0.13962909584599448,
+   "maxrec_minus_bound_pct": 1.9984014443252818e-13,
+   "rules_minus_maxrec_pct": 0.13962909584581684,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.0026108267971594705,
+   "soc_identity_rel_err": 9.36828586918994e-07
+  },
+  {
+   "condition": "battery_state/high",
+   "seed": 0,
+   "cycle": "us06",
+   "soc0": 0.85,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 190.52384686486891,
+   "max_recovery": 190.442823052211,
+   "lower_bound": 190.44282305221103,
+   "rules_minus_bound_pct": 0.04254495462696628,
+   "maxrec_minus_bound_pct": -1.1102230246251565e-14,
+   "rules_minus_maxrec_pct": 0.042544954626988485,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.85,
+   "maxrec_soc_max": 0.85,
+   "rules_tracking_rmse": 0.0025932034197534296,
+   "soc_identity_rel_err": 6.141869194353015e-07
+  },
+  {
+   "condition": "battery_state/high",
+   "seed": 100,
+   "cycle": "us06",
+   "soc0": 0.85,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 190.522103299497,
+   "max_recovery": 190.44110868769803,
+   "lower_bound": 190.4411086876982,
+   "rules_minus_bound_pct": 0.04253000434459864,
+   "maxrec_minus_bound_pct": -8.881784197001252e-14,
+   "rules_minus_maxrec_pct": 0.042530004344687455,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.85,
+   "maxrec_soc_max": 0.85,
+   "rules_tracking_rmse": 0.0026403343993028627,
+   "soc_identity_rel_err": 6.142878934046926e-07
+  },
+  {
+   "condition": "battery_state/high",
+   "seed": 200,
+   "cycle": "us06",
+   "soc0": 0.85,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 190.52511302761147,
+   "max_recovery": 190.44406584593227,
+   "lower_bound": 190.44406584593207,
+   "rules_minus_bound_pct": 0.0425569477942922,
+   "maxrec_minus_bound_pct": 1.1102230246251565e-13,
+   "rules_minus_maxrec_pct": 0.04255694779420338,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.85,
+   "maxrec_soc_max": 0.85,
+   "rules_tracking_rmse": 0.0025706240412393918,
+   "soc_identity_rel_err": 6.143597920317622e-07
+  },
+  {
+   "condition": "battery_state/medium",
+   "seed": 1,
+   "cycle": "us06",
+   "soc0": 0.55,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 190.52194180983113,
+   "max_recovery": 190.44090964133989,
+   "lower_bound": 190.44090964133954,
+   "rules_minus_bound_pct": 0.04254976971291846,
+   "maxrec_minus_bound_pct": 1.7763568394002505e-13,
+   "rules_minus_maxrec_pct": 0.042549769712740826,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.55,
+   "maxrec_soc_max": 0.55,
+   "rules_tracking_rmse": 0.0025215870764135227,
+   "soc_identity_rel_err": 4.447449573520083e-07
+  },
+  {
+   "condition": "battery_state/medium",
+   "seed": 101,
+   "cycle": "us06",
+   "soc0": 0.55,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 190.52808780362992,
+   "max_recovery": 190.44705645036328,
+   "lower_bound": 190.44705645036316,
+   "rules_minus_bound_pct": 0.042547968331496655,
+   "maxrec_minus_bound_pct": 6.661338147750939e-14,
+   "rules_minus_maxrec_pct": 0.04254796833143004,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.55,
+   "maxrec_soc_max": 0.55,
+   "rules_tracking_rmse": 0.002604192333481374,
+   "soc_identity_rel_err": 4.4489335795383063e-07
+  },
+  {
+   "condition": "battery_state/medium",
+   "seed": 201,
+   "cycle": "us06",
+   "soc0": 0.55,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 190.52414614600124,
+   "max_recovery": 190.44322487159232,
+   "lower_bound": 190.44322487159278,
+   "rules_minus_bound_pct": 0.04249102296132179,
+   "maxrec_minus_bound_pct": -2.4424906541753444e-13,
+   "rules_minus_maxrec_pct": 0.04249102296156604,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.55,
+   "maxrec_soc_max": 0.55,
+   "rules_tracking_rmse": 0.002585391542804019,
+   "soc_identity_rel_err": 4.4481387197826115e-07
+  },
+  {
+   "condition": "battery_state/low",
+   "seed": 2,
+   "cycle": "us06",
+   "soc0": 0.25,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": false,
+   "rules": 190.532374282856,
+   "max_recovery": 190.44693567570997,
+   "lower_bound": 190.44693567570988,
+   "rules_minus_bound_pct": 0.04486215902765878,
+   "maxrec_minus_bound_pct": 4.440892098500626e-14,
+   "rules_minus_maxrec_pct": 0.04486215902761437,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 152,
+   "steps": 60001,
+   "rules_soc_max": 0.25,
+   "maxrec_soc_max": 0.25,
+   "rules_tracking_rmse": 0.00818224484537695,
+   "soc_identity_rel_err": 5.489492494018346e-07
+  },
+  {
+   "condition": "battery_state/low",
+   "seed": 102,
+   "cycle": "us06",
+   "soc0": 0.25,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": false,
+   "rules": 190.5219534806631,
+   "max_recovery": 190.436494945268,
+   "lower_bound": 190.43649494526804,
+   "rules_minus_bound_pct": 0.04487508311870059,
+   "maxrec_minus_bound_pct": -1.1102230246251565e-14,
+   "rules_minus_maxrec_pct": 0.04487508311872279,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 151,
+   "steps": 60001,
+   "rules_soc_max": 0.25,
+   "maxrec_soc_max": 0.25,
+   "rules_tracking_rmse": 0.00804428168916336,
+   "soc_identity_rel_err": 5.486782966994181e-07
+  },
+  {
+   "condition": "battery_state/low",
+   "seed": 202,
+   "cycle": "us06",
+   "soc0": 0.25,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.0,
+   "same_motion": false,
+   "rules": 190.52840571011532,
+   "max_recovery": 190.44285989367881,
+   "lower_bound": 190.4428598936788,
+   "rules_minus_bound_pct": 0.04491941387789744,
+   "maxrec_minus_bound_pct": 2.220446049250313e-14,
+   "rules_minus_maxrec_pct": 0.044919413877875236,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 149,
+   "steps": 60001,
+   "rules_soc_max": 0.25,
+   "maxrec_soc_max": 0.25,
+   "rules_tracking_rmse": 0.00812579398071755,
+   "soc_identity_rel_err": 5.489741842969578e-07
+  },
+  {
+   "condition": "sensor_noise/elevated",
+   "seed": 1,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 3.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 191.1195857151187,
+   "max_recovery": 191.0375852551947,
+   "lower_bound": 191.03758525519484,
+   "rules_minus_bound_pct": 0.0429237313768871,
+   "maxrec_minus_bound_pct": -7.771561172376096e-14,
+   "rules_minus_maxrec_pct": 0.042923731376975915,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.00660214672514386,
+   "soc_identity_rel_err": 6.428184215858083e-07
+  },
+  {
+   "condition": "sensor_noise/elevated",
+   "seed": 101,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 3.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 191.16101468031164,
+   "max_recovery": 191.0790390464319,
+   "lower_bound": 191.07903904643126,
+   "rules_minus_bound_pct": 0.04290142670251296,
+   "maxrec_minus_bound_pct": 3.3306690738754696e-13,
+   "rules_minus_maxrec_pct": 0.04290142670217989,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.006810905990430163,
+   "soc_identity_rel_err": 6.438588637277367e-07
+  },
+  {
+   "condition": "sensor_noise/elevated",
+   "seed": 201,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 3.0,
+   "aggression": 1.0,
+   "same_motion": true,
+   "rules": 191.12884980951273,
+   "max_recovery": 191.04716310709225,
+   "lower_bound": 191.0471631070922,
+   "rules_minus_bound_pct": 0.04275734907130957,
+   "maxrec_minus_bound_pct": 2.220446049250313e-14,
+   "rules_minus_maxrec_pct": 0.042757349071287365,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 60001,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.006805854612392261,
+   "soc_identity_rel_err": 6.432660260410532e-07
+  },
+  {
+   "condition": "sensor_noise/severe",
+   "seed": 2,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 10.0,
+   "aggression": 1.0,
+   "same_motion": false,
+   "rules": 200.28430385690814,
+   "max_recovery": 200.19358086501626,
+   "lower_bound": 200.2495098462935,
+   "rules_minus_bound_pct": 0.017375328729318795,
+   "maxrec_minus_bound_pct": -0.027929647028934745,
+   "rules_minus_maxrec_pct": 0.0453176328131466,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 43,
+   "rules_steps_at_ceiling": 62,
+   "steps": 60001,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.022417916575549174,
+   "soc_identity_rel_err": 9.779255889863106e-07
+  },
+  {
+   "condition": "sensor_noise/severe",
+   "seed": 102,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 10.0,
+   "aggression": 1.0,
+   "same_motion": false,
+   "rules": 200.23277626095918,
+   "max_recovery": 200.1400006220136,
+   "lower_bound": 200.17312561475083,
+   "rules_minus_bound_pct": 0.02979952779633699,
+   "maxrec_minus_bound_pct": -0.01654817180654078,
+   "rules_minus_maxrec_pct": 0.04635537056922878,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 27,
+   "rules_steps_at_ceiling": 40,
+   "steps": 60001,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.022707756670655006,
+   "soc_identity_rel_err": 9.726192421251183e-07
+  },
+  {
+   "condition": "sensor_noise/severe",
+   "seed": 202,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 10.0,
+   "aggression": 1.0,
+   "same_motion": false,
+   "rules": 200.30882924840503,
+   "max_recovery": 200.21699916529528,
+   "lower_bound": 200.26823601669622,
+   "rules_minus_bound_pct": 0.020269430897390528,
+   "maxrec_minus_bound_pct": -0.025584112797938374,
+   "rules_minus_maxrec_pct": 0.04586527791976547,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 41,
+   "rules_steps_at_ceiling": 64,
+   "steps": 60001,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.022435512679662428,
+   "soc_identity_rel_err": 9.809918446291728e-07
+  },
+  {
+   "condition": "driver_aggression/brisk",
+   "seed": 1,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.25,
+   "same_motion": true,
+   "rules": 195.79584184780524,
+   "max_recovery": 195.69241250343035,
+   "lower_bound": 195.69241250343043,
+   "rules_minus_bound_pct": 0.05285301716693169,
+   "maxrec_minus_bound_pct": -4.440892098500626e-14,
+   "rules_minus_maxrec_pct": 0.0528530171669761,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 48000,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.01327213601006522,
+   "soc_identity_rel_err": 8.108641752159766e-07
+  },
+  {
+   "condition": "driver_aggression/brisk",
+   "seed": 101,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.25,
+   "same_motion": true,
+   "rules": 195.79013896628535,
+   "max_recovery": 195.6866592765231,
+   "lower_bound": 195.68665927652282,
+   "rules_minus_bound_pct": 0.05288029860854859,
+   "maxrec_minus_bound_pct": 1.5543122344752192e-13,
+   "rules_minus_maxrec_pct": 0.052880298608415366,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 48000,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.013294340201970983,
+   "soc_identity_rel_err": 8.106577646946094e-07
+  },
+  {
+   "condition": "driver_aggression/brisk",
+   "seed": 201,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.25,
+   "same_motion": true,
+   "rules": 195.7872412974276,
+   "max_recovery": 195.683833487173,
+   "lower_bound": 195.68383348717296,
+   "rules_minus_bound_pct": 0.05284432975982689,
+   "maxrec_minus_bound_pct": 2.220446049250313e-14,
+   "rules_minus_maxrec_pct": 0.05284432975982689,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 0,
+   "rules_steps_at_ceiling": 0,
+   "steps": 48000,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.013632378973606217,
+   "soc_identity_rel_err": 8.108584471105363e-07
+  },
+  {
+   "condition": "driver_aggression/aggressive",
+   "seed": 2,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.5,
+   "same_motion": false,
+   "rules": 202.80377992606182,
+   "max_recovery": 202.70831645397132,
+   "lower_bound": 202.78994692448558,
+   "rules_minus_bound_pct": 0.006821344837870669,
+   "maxrec_minus_bound_pct": -0.040253706730664085,
+   "rules_minus_maxrec_pct": 0.04709400865265945,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 64,
+   "rules_steps_at_ceiling": 118,
+   "steps": 40000,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.0689561362290081,
+   "soc_identity_rel_err": 1.0041219899240902e-06
+  },
+  {
+   "condition": "driver_aggression/aggressive",
+   "seed": 102,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.5,
+   "same_motion": false,
+   "rules": 202.81065359497177,
+   "max_recovery": 202.71326046354437,
+   "lower_bound": 202.78594237398832,
+   "rules_minus_bound_pct": 0.012185864904723509,
+   "maxrec_minus_bound_pct": -0.03584169079624555,
+   "rules_minus_maxrec_pct": 0.04804477576094701,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 62,
+   "rules_steps_at_ceiling": 116,
+   "steps": 40000,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.06844433141602163,
+   "soc_identity_rel_err": 1.0036738614198318e-06
+  },
+  {
+   "condition": "driver_aggression/aggressive",
+   "seed": 202,
+   "cycle": "us06",
+   "soc0": 0.8,
+   "grade": 0.0,
+   "noise": 1.0,
+   "aggression": 1.5,
+   "same_motion": false,
+   "rules": 202.80948454352253,
+   "max_recovery": 202.71131138981056,
+   "lower_bound": 202.78645380794484,
+   "rules_minus_bound_pct": 0.0113571370992549,
+   "maxrec_minus_bound_pct": -0.03705494954088229,
+   "rules_minus_maxrec_pct": 0.04843003236418841,
+   "maxrec_steps_at_charge_limit": 0,
+   "maxrec_steps_at_soc_max": 0,
+   "maxrec_steps_at_discharge_limit": 55,
+   "rules_steps_at_ceiling": 120,
+   "steps": 40000,
+   "rules_soc_max": 0.8,
+   "maxrec_soc_max": 0.8,
+   "rules_tracking_rmse": 0.06841585658743016,
+   "soc_identity_rel_err": 1.0038227091781415e-06
+  }
+ ],
+ "per_condition": [
+  {
+   "condition": "driving_condition/urban",
+   "rules_minus_bound_pct": [
+    0.1551,
+    0.1551,
+    0.1551
+   ],
+   "maxrec_minus_bound_pct": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rules_minus_maxrec_pct": [
+    0.1551,
+    0.1551,
+    0.1551
+   ],
+   "same_motion": [
+    true,
+    true,
+    true
+   ],
+   "maxrec_steps_at_charge_limit": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_soc_max": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_discharge_limit": [
+    0,
+    0,
+    0
+   ],
+   "rules_steps_at_ceiling": [
+    0,
+    0,
+    0
+   ],
+   "steps": 136901,
+   "rules_soc_max": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "condition": "driving_condition/highway",
+   "rules_minus_bound_pct": [
+    0.0061,
+    0.0061,
+    0.0061
+   ],
+   "maxrec_minus_bound_pct": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "rules_minus_maxrec_pct": [
+    0.0061,
+    0.0061,
+    0.0061
+   ],
+   "same_motion": [
+    true,
+    true,
+    true
+   ],
+   "maxrec_steps_at_charge_limit": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_soc_max": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_discharge_limit": [
+    0,
+    0,
+    0
+   ],
+   "rules_steps_at_ceiling": [
+    0,
+    0,
+    0
+   ],
+   "steps": 76501,
+   "rules_soc_max": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "condition": "driving_condition/aggressive_mixed",
+   "rules_minus_bound_pct": [
+    0.0425,
+    0.0425,
+    0.0425
+   ],
+   "maxrec_minus_bound_pct": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rules_minus_maxrec_pct": [
+    0.0425,
+    0.0425,
+    0.0425
+   ],
+   "same_motion": [
+    true,
+    true,
+    true
+   ],
+   "maxrec_steps_at_charge_limit": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_soc_max": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_discharge_limit": [
+    0,
+    0,
+    0
+   ],
+   "rules_steps_at_ceiling": [
+    0,
+    0,
+    0
+   ],
+   "steps": 60001,
+   "rules_soc_max": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "condition": "road_grade/uphill",
+   "rules_minus_bound_pct": [
+    0.018,
+    0.018,
+    0.018
+   ],
+   "maxrec_minus_bound_pct": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rules_minus_maxrec_pct": [
+    0.018,
+    0.018,
+    0.018
+   ],
+   "same_motion": [
+    true,
+    true,
+    true
+   ],
+   "maxrec_steps_at_charge_limit": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_soc_max": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_discharge_limit": [
+    0,
+    0,
+    0
+   ],
+   "rules_steps_at_ceiling": [
+    0,
+    0,
+    0
+   ],
+   "steps": 60001,
+   "rules_soc_max": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "condition": "road_grade/downhill",
+   "rules_minus_bound_pct": [
+    0.1397,
+    0.1396,
+    0.1396
+   ],
+   "maxrec_minus_bound_pct": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rules_minus_maxrec_pct": [
+    0.1397,
+    0.1396,
+    0.1396
+   ],
+   "same_motion": [
+    true,
+    true,
+    true
+   ],
+   "maxrec_steps_at_charge_limit": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_soc_max": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_discharge_limit": [
+    0,
+    0,
+    0
+   ],
+   "rules_steps_at_ceiling": [
+    0,
+    0,
+    0
+   ],
+   "steps": 60001,
+   "rules_soc_max": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "condition": "battery_state/high",
+   "rules_minus_bound_pct": [
+    0.0425,
+    0.0425,
+    0.0426
+   ],
+   "maxrec_minus_bound_pct": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "rules_minus_maxrec_pct": [
+    0.0425,
+    0.0425,
+    0.0426
+   ],
+   "same_motion": [
+    true,
+    true,
+    true
+   ],
+   "maxrec_steps_at_charge_limit": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_soc_max": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_discharge_limit": [
+    0,
+    0,
+    0
+   ],
+   "rules_steps_at_ceiling": [
+    0,
+    0,
+    0
+   ],
+   "steps": 60001,
+   "rules_soc_max": [
+    0.85,
+    0.85,
+    0.85
+   ]
+  },
+  {
+   "condition": "battery_state/medium",
+   "rules_minus_bound_pct": [
+    0.0425,
+    0.0425,
+    0.0425
+   ],
+   "maxrec_minus_bound_pct": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "rules_minus_maxrec_pct": [
+    0.0425,
+    0.0425,
+    0.0425
+   ],
+   "same_motion": [
+    true,
+    true,
+    true
+   ],
+   "maxrec_steps_at_charge_limit": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_soc_max": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_discharge_limit": [
+    0,
+    0,
+    0
+   ],
+   "rules_steps_at_ceiling": [
+    0,
+    0,
+    0
+   ],
+   "steps": 60001,
+   "rules_soc_max": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  {
+   "condition": "battery_state/low",
+   "rules_minus_bound_pct": [
+    0.0449,
+    0.0449,
+    0.0449
+   ],
+   "maxrec_minus_bound_pct": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rules_minus_maxrec_pct": [
+    0.0449,
+    0.0449,
+    0.0449
+   ],
+   "same_motion": [
+    false,
+    false,
+    false
+   ],
+   "maxrec_steps_at_charge_limit": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_soc_max": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_discharge_limit": [
+    0,
+    0,
+    0
+   ],
+   "rules_steps_at_ceiling": [
+    152,
+    151,
+    149
+   ],
+   "steps": 60001,
+   "rules_soc_max": [
+    0.25,
+    0.25,
+    0.25
+   ]
+  },
+  {
+   "condition": "sensor_noise/elevated",
+   "rules_minus_bound_pct": [
+    0.0429,
+    0.0429,
+    0.0428
+   ],
+   "maxrec_minus_bound_pct": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "rules_minus_maxrec_pct": [
+    0.0429,
+    0.0429,
+    0.0428
+   ],
+   "same_motion": [
+    true,
+    true,
+    true
+   ],
+   "maxrec_steps_at_charge_limit": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_soc_max": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_discharge_limit": [
+    0,
+    0,
+    0
+   ],
+   "rules_steps_at_ceiling": [
+    0,
+    0,
+    0
+   ],
+   "steps": 60001,
+   "rules_soc_max": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "condition": "sensor_noise/severe",
+   "rules_minus_bound_pct": [
+    0.0174,
+    0.0298,
+    0.0203
+   ],
+   "maxrec_minus_bound_pct": [
+    -0.0279,
+    -0.0165,
+    -0.0256
+   ],
+   "rules_minus_maxrec_pct": [
+    0.0453,
+    0.0464,
+    0.0459
+   ],
+   "same_motion": [
+    false,
+    false,
+    false
+   ],
+   "maxrec_steps_at_charge_limit": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_soc_max": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_discharge_limit": [
+    43,
+    27,
+    41
+   ],
+   "rules_steps_at_ceiling": [
+    62,
+    40,
+    64
+   ],
+   "steps": 60001,
+   "rules_soc_max": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "condition": "driver_aggression/brisk",
+   "rules_minus_bound_pct": [
+    0.0529,
+    0.0529,
+    0.0528
+   ],
+   "maxrec_minus_bound_pct": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "rules_minus_maxrec_pct": [
+    0.0529,
+    0.0529,
+    0.0528
+   ],
+   "same_motion": [
+    true,
+    true,
+    true
+   ],
+   "maxrec_steps_at_charge_limit": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_soc_max": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_discharge_limit": [
+    0,
+    0,
+    0
+   ],
+   "rules_steps_at_ceiling": [
+    0,
+    0,
+    0
+   ],
+   "steps": 48000,
+   "rules_soc_max": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "condition": "driver_aggression/aggressive",
+   "rules_minus_bound_pct": [
+    0.0068,
+    0.0122,
+    0.0114
+   ],
+   "maxrec_minus_bound_pct": [
+    -0.0403,
+    -0.0358,
+    -0.0371
+   ],
+   "rules_minus_maxrec_pct": [
+    0.0471,
+    0.048,
+    0.0484
+   ],
+   "same_motion": [
+    false,
+    false,
+    false
+   ],
+   "maxrec_steps_at_charge_limit": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_soc_max": [
+    0,
+    0,
+    0
+   ],
+   "maxrec_steps_at_discharge_limit": [
+    64,
+    62,
+    55
+   ],
+   "rules_steps_at_ceiling": [
+    118,
+    116,
+    120
+   ],
+   "steps": 40000,
+   "rules_soc_max": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  }
+ ],
+ "soc_ranking": {
+  "rows": [
+   {
+    "condition": "driving_condition/urban",
+    "terminal_diffs": [
+     0.6956140821416934,
+     0.7386520909580252,
+     0.5807758261607621
+    ],
+    "soc_diffs": [
+     0.6880833254846008,
+     0.7305929784404475,
+     0.5726790675439464
+    ],
+    "terminal_mean": 0.6716806664201602,
+    "soc_mean": 0.6637851238229983,
+    "internal_loss_rules_wh_per_km": 0.30364808003527816,
+    "internal_loss_learned_wh_per_km": 0.2923874855358501
+   },
+   {
+    "condition": "driving_condition/highway",
+    "terminal_diffs": [
+     0.2861948441603257,
+     0.3305760932358126,
+     0.291898840006799
+    ],
+    "soc_diffs": [
+     0.27754661977437145,
+     0.3222871689278817,
+     0.283262466251033
+    ],
+    "terminal_mean": 0.3028899258009791,
+    "soc_mean": 0.29436541831776203,
+    "internal_loss_rules_wh_per_km": 0.33988244943044305,
+    "internal_loss_learned_wh_per_km": 0.3277583616174506
+   },
+   {
+    "condition": "driving_condition/aggressive_mixed",
+    "terminal_diffs": [
+     0.03488197758196865,
+     0.3985735153336112,
+     0.4440646953451699
+    ],
+    "soc_diffs": [
+     0.015590795251130274,
+     0.39168874058590486,
+     0.43931556899492463
+    ],
+    "terminal_mean": 0.2925067294202499,
+    "soc_mean": 0.2821983682773199,
+    "internal_loss_rules_wh_per_km": 0.9280470817139227,
+    "internal_loss_learned_wh_per_km": 0.9109323153440224
+   },
+   {
+    "condition": "road_grade/uphill",
+    "terminal_diffs": [
+     -0.017938107033943496,
+     0.1619163480399033,
+     0.11659613479912956
+    ],
+    "soc_diffs": [
+     -0.02530018208020124,
+     0.16625171253918936,
+     0.1214644391330788
+    ],
+    "terminal_mean": 0.08685812526836312,
+    "soc_mean": 0.08747198986402231,
+    "internal_loss_rules_wh_per_km": 1.7460429680283294,
+    "internal_loss_learned_wh_per_km": 1.7494228250646036
+   },
+   {
+    "condition": "road_grade/downhill",
+    "terminal_diffs": [
+     5.707393668966709,
+     6.843931380482515,
+     6.7078276927935
+    ],
+    "soc_diffs": [
+     5.661295920300802,
+     6.79541446529528,
+     6.662042783311817
+    ],
+    "terminal_mean": 6.419717580747575,
+    "soc_mean": 6.3729177229693,
+    "internal_loss_rules_wh_per_km": 0.4737793735341474,
+    "internal_loss_learned_wh_per_km": 0.46679778910089925
+   },
+   {
+    "condition": "battery_state/high",
+    "terminal_diffs": [
+     0.22813590455761368,
+     1.2486703362445617,
+     0.3045370380712953
+    ],
+    "soc_diffs": [
+     0.21658071422421266,
+     1.2551573719473241,
+     0.2916078647268838
+    ],
+    "terminal_mean": 0.5937810929578236,
+    "soc_mean": 0.5877819836328069,
+    "internal_loss_rules_wh_per_km": 0.9019789483485567,
+    "internal_loss_learned_wh_per_km": 0.8957898825445435
+   },
+   {
+    "condition": "battery_state/medium",
+    "terminal_diffs": [
+     0.3315894848773704,
+     0.82709417639939,
+     0.09510877490104264
+    ],
+    "soc_diffs": [
+     0.32011668754106104,
+     0.8326505948432095,
+     0.07908808634995435
+    ],
+    "terminal_mean": 0.4179308120592677,
+    "soc_mean": 0.41061845624474164,
+    "internal_loss_rules_wh_per_km": 1.0281170186952029,
+    "internal_loss_learned_wh_per_km": 1.0183265997520625
+   },
+   {
+    "condition": "battery_state/low",
+    "terminal_diffs": [
+     0.20576007689396825,
+     0.3300305356214617,
+     0.24767728348642493
+    ],
+    "soc_diffs": [
+     0.2000040003500958,
+     0.32169022876953335,
+     0.24404138246110207
+    ],
+    "terminal_mean": 0.26115596533395163,
+    "soc_mean": 0.25524520386024374,
+    "internal_loss_rules_wh_per_km": 1.1191526224014392,
+    "internal_loss_learned_wh_per_km": 1.1107226957099954
+   },
+   {
+    "condition": "sensor_noise/elevated",
+    "terminal_diffs": [
+     0.8222239896278127,
+     1.3494978502346378,
+     0.7453815920895224
+    ],
+    "soc_diffs": [
+     0.8154833820685159,
+     1.3423970898040816,
+     0.730264330012842
+    ],
+    "terminal_mean": 0.9723678106506576,
+    "soc_mean": 0.9627149339618132,
+    "internal_loss_rules_wh_per_km": 0.9677810244310289,
+    "internal_loss_learned_wh_per_km": 0.958599569965088
+   },
+   {
+    "condition": "sensor_noise/severe",
+    "terminal_diffs": [
+     4.451204534366249,
+     4.527343215130486,
+     4.996966027513761
+    ],
+    "soc_diffs": [
+     4.340763153432259,
+     4.432541110416532,
+     4.902227880114918
+    ],
+    "terminal_mean": 4.658504592336832,
+    "soc_mean": 4.558510714654569,
+    "internal_loss_rules_wh_per_km": 1.393143811559175,
+    "internal_loss_learned_wh_per_km": 1.2555756492717478
+   },
+   {
+    "condition": "driver_aggression/brisk",
+    "terminal_diffs": [
+     0.10951483368395465,
+     0.023593304523106262,
+     1.1413858063845428
+    ],
+    "soc_diffs": [
+     0.08953074408610817,
+     -0.0013587729060127174,
+     1.1416952556166038
+    ],
+    "terminal_mean": 0.4248313148638679,
+    "soc_mean": 0.4099557422655664,
+    "internal_loss_rules_wh_per_km": 1.1626648656770915,
+    "internal_loss_learned_wh_per_km": 1.1379814531445334
+   },
+   {
+    "condition": "driver_aggression/aggressive",
+    "terminal_diffs": [
+     0.1378531133622518,
+     0.5712737246797106,
+     1.0284360202719167
+    ],
+    "soc_diffs": [
+     0.11361327688967915,
+     0.5536163293437868,
+     1.0122114599903753
+    ],
+    "terminal_mean": 0.5791876194379597,
+    "soc_mean": 0.5598136887412805,
+    "internal_loss_rules_wh_per_km": 1.40353247360999,
+    "internal_loss_learned_wh_per_km": 1.371847590776819
+   }
+  ],
+  "soc_median": 0.485216072493011,
+  "soc_higher": 12.0,
+  "soc_runs_higher": 34.0,
+  "terminal_runs_higher": 35,
+  "soc_wilcoxon": {
+   "n": 12,
+   "w_plus": 78,
+   "p_less": 1.0,
+   "p_greater": 0.000244140625,
+   "p_two_sided": 0.00048828125
+  },
+  "terminal_median": 0.5020094671509138
+ },
+ "max_soc_identity_rel_err": 1.0041219899240902e-06
+}

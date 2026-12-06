@@ -1,0 +1,1 @@
+{"ok": true, "staged": true, "I_std": false, "I_probe": false, "II": false, "III": false, "II_flags": [], "wall_s": 203.0096468925476, "id": 123, "file": "src/evpil/plant/regen.py", "op": "AOR", "loc": [49, 8], "orig": "Mult", "changed": true}

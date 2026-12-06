@@ -1,0 +1,262 @@
+{
+ "provenance": "host-simulated; post-processing of stored G2 results",
+ "thresholds": {
+  "torque_rel": 0.486104528668562,
+  "floor_rmse_frac": 0.08282921309440758,
+  "power_rmse_frac": 0.5899600139672297,
+  "soc_abs_error": 0.02445346819274724,
+  "energy_err_frac": 0.1043922370597967
+ },
+ "n": 28,
+ "caught": 5,
+ "caught_ids": [
+  76,
+  77,
+  131,
+  132,
+  214
+ ],
+ "rows": [
+  {
+   "id": 18,
+   "file": "plant.py",
+   "op": "CRP",
+   "orig": "0.0",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 19,
+   "file": "plant.py",
+   "op": "CRP",
+   "orig": "0.0",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 20,
+   "file": "plant.py",
+   "op": "CRP",
+   "orig": "0.0",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 25,
+   "file": "plant.py",
+   "op": "CRP",
+   "orig": "0.0",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 35,
+   "file": "plant.py",
+   "op": "AOR",
+   "orig": "Mult",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 37,
+   "file": "plant.py",
+   "op": "AOR",
+   "orig": "Sub",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 40,
+   "file": "plant.py",
+   "op": "CRP",
+   "orig": "1.0",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 62,
+   "file": "plant.py",
+   "op": "AOR",
+   "orig": "Mult",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 69,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Add",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 70,
+   "file": "battery.py",
+   "op": "CRP",
+   "orig": "1.0",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 71,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Mult",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 72,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Sub",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 73,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Mult",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 74,
+   "file": "battery.py",
+   "op": "MMS",
+   "orig": "max",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 75,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Mult",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 76,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Sub",
+   "caught": true,
+   "metrics": [
+    "energy_err_frac",
+    "power_rmse_frac",
+    "soc_abs_error"
+   ]
+  },
+  {
+   "id": 77,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Sub",
+   "caught": true,
+   "metrics": [
+    "energy_err_frac",
+    "power_rmse_frac",
+    "soc_abs_error"
+   ]
+  },
+  {
+   "id": 111,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Mult",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 114,
+   "file": "battery.py",
+   "op": "AOR",
+   "orig": "Div",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 120,
+   "file": "regen.py",
+   "op": "ROR",
+   "orig": "GtE",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 121,
+   "file": "regen.py",
+   "op": "CRP",
+   "orig": "0.0",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 131,
+   "file": "longitudinal.py",
+   "op": "CRP",
+   "orig": "0.0",
+   "caught": true,
+   "metrics": [
+    "torque_rel"
+   ]
+  },
+  {
+   "id": 132,
+   "file": "longitudinal.py",
+   "op": "CRP",
+   "orig": "0.0",
+   "caught": true,
+   "metrics": [
+    "torque_rel"
+   ]
+  },
+  {
+   "id": 214,
+   "file": "motor.py",
+   "op": "CRP",
+   "orig": "0.0",
+   "caught": true,
+   "metrics": [
+    "energy_err_frac",
+    "floor_rmse_frac",
+    "power_rmse_frac",
+    "soc_abs_error"
+   ]
+  },
+  {
+   "id": 218,
+   "file": "motor.py",
+   "op": "CRP",
+   "orig": "0.0",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 231,
+   "file": "auxiliary.py",
+   "op": "MMS",
+   "orig": "max",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 233,
+   "file": "auxiliary.py",
+   "op": "AOR",
+   "orig": "Sub",
+   "caught": false,
+   "metrics": []
+  },
+  {
+   "id": 240,
+   "file": "auxiliary.py",
+   "op": "AOR",
+   "orig": "Mult",
+   "caught": false,
+   "metrics": []
+  }
+ ]
+}

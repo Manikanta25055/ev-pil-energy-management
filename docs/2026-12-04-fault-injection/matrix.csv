@@ -7,7 +7,7 @@ F05,Regeneration power ceiling ignored,optimistic,0,1,0,1,0,0,0,1,0
 F06,Regeneration into a full pack,optimistic,0,1,0,1,0,0,0,1,0
 F07,Generating efficiency inverted,optimistic,0,1,0,1,0,0,0,1,1
 F08,Motoring efficiency inverted,optimistic,1,1,0,1,1,0,0,1,1
-F09,Series-resistance loss not billed,pessimistic,0,1,0,1,0,0,0,1,1
+F09,Billed at EMF instead of terminal voltage,pessimistic,0,1,0,1,0,0,0,1,1
 F10,Regeneration blend ignored,optimistic,0,1,0,0,1,0,0,1,1
 F11,Charging does not raise SOC,pessimistic,0,1,0,1,0,0,0,1,0
 F12,SOC integrated with a 10x time step,pessimistic,1,1,0,1,1,0,0,1,1

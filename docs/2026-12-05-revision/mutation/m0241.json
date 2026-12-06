@@ -1,0 +1,1 @@
+{"ok": true, "staged": true, "I_std": false, "I_probe": false, "II": true, "III": false, "II_flags": ["S3 shed 0.3: no effect on energy or motion"], "wall_s": 134.2899148464203, "id": 241, "file": "src/evpil/plant/auxiliary.py", "op": "MMS", "loc": [32, 11], "orig": "max", "changed": true}

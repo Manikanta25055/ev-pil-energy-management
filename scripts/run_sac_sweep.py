@@ -48,6 +48,10 @@ CONFIGS: dict[str, dict] = {
     "ent0.01":  dict(ent_coef=0.01),
     "wide":     dict(net_arch=[256, 256]),
     "comfort2": dict(comfort_per_wh=2.0),
+    # Added 2026-12-05 for the review: the tracking-penalty weight (5.0)
+    # was never varied, and a reviewer suggested it as a cause of the deficit.
+    "track0.5": dict(tracking_per_m2s2=2.5),
+    "track2":   dict(tracking_per_m2s2=10.0),
 }
 EVAL_CYCLES = ("wltc3b", "udds", "hwfet", "us06")
 
@@ -71,14 +75,16 @@ def main() -> int:
     from stable_baselines3 import SAC
 
     cfg = {"steps": 200_000, "learning_rate": 3e-4, "gamma": 0.99,
-           "ent_coef": "auto", "net_arch": [64, 64], "comfort_per_wh": 1.0}
+           "ent_coef": "auto", "net_arch": [64, 64], "comfort_per_wh": 1.0,
+           "tracking_per_m2s2": 5.0}
     cfg.update(CONFIGS[args.config])
     if args.steps is not None:
         cfg["steps"] = args.steps
 
     params = params_from_json(args.params)
     train = [load_cycle(c) for c in CONTROL_SPLIT["train"]]
-    weights = replace(RewardWeights(), comfort_per_wh=cfg["comfort_per_wh"])
+    weights = replace(RewardWeights(), comfort_per_wh=cfg["comfort_per_wh"],
+                      tracking_per_m2s2=cfg["tracking_per_m2s2"])
     env = EnergyManagementEnv(params, train, weights=weights,
                               episode_steps=args.episode_steps,
                               use_forecast=False, seed=args.seed)

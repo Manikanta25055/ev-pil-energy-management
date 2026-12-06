@@ -3,7 +3,7 @@ import json
 import figstyle as fs
 
 LAB = {("driving_condition", "urban"): "UDDS", ("driving_condition", "highway"): "HWFET",
-       ("driving_condition", "aggressive_mixed"): "US06 mixed",
+       ("driving_condition", "aggressive_mixed"): "Nominal (US06)",
        ("road_grade", "uphill"): "Uphill", ("road_grade", "flat"): "Flat",
        ("road_grade", "downhill"): "Downhill",
        ("battery_state", "high"): "SOC 0.85", ("battery_state", "medium"): "SOC 0.55",
@@ -32,7 +32,7 @@ early = diffs("docs/week10-pil-campaign.json")
 late = diffs("docs/week11-pil-corrected.json")
 order = sorted(LAB, key=lambda k: early[k], reverse=True)
 ys = list(range(len(order)))
-fig, ax = fs.figure("col", height=4.3)
+fig, ax = fs.figure("col", height=3.2)
 ax.axvline(0, color="black", linewidth=0.6)
 ax.scatter([early[k] for k in order], ys, s=18, facecolors="none",
            edgecolors=fs.C[1], marker="o", linewidths=1.0,
@@ -43,5 +43,5 @@ ax.set_yticks(ys)
 ax.set_yticklabels([LAB[k] for k in order])
 ax.invert_yaxis()
 ax.set_xlabel("learned minus rules, comparable energy (%)")
-ax.legend(loc="upper left")
+ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
 fs.save(fig, "fig-plant-reversal")

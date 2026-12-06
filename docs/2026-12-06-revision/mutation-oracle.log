@@ -1,0 +1,85 @@
+{
+ "provenance": "host-simulated; scripts/spec_oracle.py unchanged against every mutant",
+ "control_disagreements": 0,
+ "escaped_audit_and_g2": {
+  "n": 28,
+  "caught": 23,
+  "missed_ids": [
+   25,
+   35,
+   37,
+   40,
+   218
+  ]
+ },
+ "observable": {
+  "n": 176,
+  "caught": 171,
+  "missed_ids": [
+   25,
+   35,
+   37,
+   40,
+   218
+  ]
+ },
+ "observable_missed_by_audit": {
+  "n": 36,
+  "caught": 31,
+  "missed_ids": [
+   25,
+   35,
+   37,
+   40,
+   218
+  ]
+ },
+ "not_observable": {
+  "n": 67,
+  "caught": 26,
+  "missed_ids": [
+   0,
+   1,
+   2,
+   4,
+   5,
+   6,
+   8,
+   10,
+   12,
+   14,
+   15,
+   16,
+   24,
+   33,
+   34,
+   42,
+   50,
+   85,
+   86,
+   87,
+   88,
+   89,
+   96,
+   101,
+   116,
+   117,
+   162,
+   167,
+   175,
+   180,
+   213,
+   215,
+   220,
+   222,
+   223,
+   225,
+   227,
+   234,
+   235,
+   236,
+   242
+  ]
+ },
+ "audit_g2_oracle_on_observable": 171
+}

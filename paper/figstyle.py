@@ -15,8 +15,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-COL_W = 3.5    # inches, one column
-PAGE_W = 7.16  # inches, both columns
+COL_W = 3.358  # inches, one column (IEEE Access \columnwidth, 85.29 mm)
+PAGE_W = 6.989  # inches, both columns (\textwidth, 177.53 mm)
 
 # Colour-blind-safe, distinct in greyscale by lightness. Use in this order.
 C = ["#1f3b73", "#c8553d", "#6b8e23", "#7a7a7a", "#b8860b", "#5d3a9b"]
@@ -26,7 +26,7 @@ HATCHES = ["", "///", "...", "xx", "\\\\\\", "--"]
 
 plt.rcParams.update({
     "font.family": "serif",
-    "font.serif": ["Times New Roman", "Times", "DejaVu Serif"],
+    "font.serif": ["Times", "Times New Roman", "DejaVu Serif"],
     "mathtext.fontset": "stix",
     "font.size": 8.5,
     "axes.labelsize": 8.5,
@@ -45,7 +45,9 @@ plt.rcParams.update({
     "axes.spines.right": False,
     "legend.frameon": False,
     "legend.handlelength": 1.8,
-    "savefig.dpi": 300,
+    "savefig.dpi": 600,
+    "pdf.fonttype": 42,
+    "svg.fonttype": "none",
     "figure.dpi": 150,
 })
 
@@ -79,6 +81,8 @@ def panel_label(ax, text):
 def save(fig, name):
     out = Path(__file__).resolve().parent / "figures" / f"{name}.png"
     out.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out)
+    fig.savefig(out, dpi=600)
+    fig.savefig(out.with_suffix(".svg"))   # vector source
+    fig.savefig(out.with_suffix(".pdf"))   # vector, embedded by pdflatex
     plt.close(fig)
     print(out)

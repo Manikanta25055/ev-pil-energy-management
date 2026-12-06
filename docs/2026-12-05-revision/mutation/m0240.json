@@ -1,0 +1,1 @@
+{"ok": true, "staged": true, "I_std": false, "I_probe": false, "II": false, "III": false, "II_flags": [], "wall_s": 166.516015291214, "id": 240, "file": "src/evpil/plant/auxiliary.py", "op": "AOR", "loc": [30, 11], "orig": "Mult", "changed": true}

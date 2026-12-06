@@ -1,0 +1,1 @@
+{"ok": true, "staged": true, "I_std": true, "I_probe": false, "II": false, "III": false, "wall_s": 10.562753915786743, "id": 193, "file": "src/evpil/plant/motor.py", "op": "AOR", "loc": [42, 8], "orig": "Mult", "changed": true}

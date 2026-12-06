@@ -1,0 +1,1 @@
+{"ok": false, "error": "IndexError('index 4 is out of bounds for axis 0 with size 4')", "wall_s": 1.297851324081421, "id": 210, "file": "src/evpil/plant/motor.py", "op": "CRP", "loc": [42, 46], "orig": "1"}

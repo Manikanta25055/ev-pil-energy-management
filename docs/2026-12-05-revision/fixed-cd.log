@@ -1,0 +1,23 @@
+us06   nominal                  rule  191.70  learned  192.41  +0.37%
+us06   c_rr published 0.00878   rule  173.64  learned  174.48  +0.48%
+us06   rotational factor 0      rule  189.10  learned  189.75  +0.34%
+us06   regen ceiling x0.8       rule  191.98  learned  192.68  +0.36%
+us06   regen ceiling x1.2       rule  191.70  learned  192.41  +0.37%
+us06   drivetrain eta -0.03     rule  200.01  learned  200.71  +0.35%
+us06   drivetrain eta +0.03     rule  183.83  learned  184.54  +0.39%
+hwfet  nominal                  rule  147.07  learned  147.46  +0.27%
+hwfet  c_rr published 0.00878   rule  128.49  learned  129.13  +0.50%
+hwfet  rotational factor 0      rule  146.41  learned  146.65  +0.16%
+hwfet  regen ceiling x0.8       rule  147.07  learned  147.46  +0.27%
+hwfet  regen ceiling x1.2       rule  147.07  learned  147.46  +0.27%
+hwfet  drivetrain eta -0.03     rule  151.72  learned  152.10  +0.25%
+hwfet  drivetrain eta +0.03     rule  142.69  learned  143.09  +0.28%
+udds   nominal                  rule  152.47  learned  153.68  +0.79%
+udds   c_rr published 0.00878   rule  134.66  learned  136.59  +1.43%
+udds   rotational factor 0      rule  149.65  learned  150.64  +0.66%
+udds   regen ceiling x0.8       rule  152.47  learned  153.68  +0.79%
+udds   regen ceiling x1.2       rule  152.47  learned  153.68  +0.79%
+udds   drivetrain eta -0.03     rule  158.41  learned  159.55  +0.72%
+udds   drivetrain eta +0.03     rule  146.81  learned  148.10  +0.88%
+sign unchanged in every variant: True
+wrote docs/2026-12-05-revision/fixed-cd-sensitivity.json
