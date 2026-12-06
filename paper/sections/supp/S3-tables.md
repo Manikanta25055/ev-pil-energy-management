@@ -36,10 +36,10 @@ Table @tab:supp-gates lists the criteria fixed in advance for the speed estimato
 Table: tab:supp-gates | Criteria fixed in advance for the supporting results, with date, data seen and outcome. | width=col
 | Id | Criterion fixed in advance | Fixed | Data seen | Outcome |
 |---|---|---|---|---|
-| Estimator | Clean energy within 0.2%; clean tracking within 0.005 m/s; half of 10x loss recovered; tracking below 0.1 m/s | 10-06 | No | Pass, fail (0.0193 against 0.0104 m/s on UDDS), pass, pass (P) |
+| Estimator | Clean energy within 0.2%; clean tracking within 0.005 m/s; half of 10x loss recovered; tracking below 0.1 m/s | 10-06 | No | Pass on the first runs, 0.22% on a second US06 seed; fail (0.0193 against 0.0104 m/s on UDDS); pass; pass (P) |
 | Low-pass | Credit filtering in general if low-pass recovers at least as much as Kalman | 10-14 | Kalman arm only | Not met by 0.47 and 0.07 Wh/km, within run spread (P) |
 | Detector 1 | No false alarm on a healthy sensor | 10-06 | No | Fail: 1 in 1.26 h with white acceleration noise (P); 162 in one clean cycle with a wandering channel (P) |
-| Detector 2 | Every named fault within 0.5 s; under 1 false alarm per clean hour | 10-08 | Training data | Host not met, 551 and 533 of 560 (H); target faults 120 of 120 (P); false alarms not demonstrated: 0 in 1 clean hour bounds the rate below about 3 per hour (P) |
+| Detector 2 | Every named fault within 0.5 s; under 1 false alarm per clean hour | 10-08 | Training data | Host not met, 551 and 533 of 560 (H); target faults 120 of 120 (P); false alarms 0 in 4.0 clean hours, bound 0.75 per hour, met with the retake rule; 1 in 4.0 h on first attempts, bound 1.19, not shown (P) |
 | Detector 2, logs | Same alarm limit on 70 logged trips | 10-14 | First detector only | 10 Hz met, 0.99 per hour, flag up 59%; 100 Hz interpolated fail, 16.2 per hour (H) |
 
 A date before the experiment does not mean that no related data existed. The Data seen column records, from the repository history, whether results bearing on the criterion had been seen when it was written. Four criteria were written with related data in hand. The headroom gaps of the rules on the earlier model were known from week 7, and the rules' ceiling never bound, so the corrected gaps were expected to match. The three-draw test pools the seed-0 draw, which had already shown 11 of 12. The low-pass rule was written after the Kalman estimator had run on the target. For G2, Part A's 50% torque bound was committed in the same commit as the per-trip torque results, including the worst case of 48.6%, and the record does not show that the bound came first (Table @tab:platform-revisions). These criteria are therefore weaker evidence than those fixed blind, and the Data seen column says so.
@@ -53,7 +53,7 @@ Table: tab:platform-revisions | Rules and revisions made after results were seen
 |---|---|---|---|
 | G2 split into three parts | 08-30 | Pooled form failed all 7 trips | Thresholds kept; torque bound of 50% added in the commit that holds the torque results (worst 48.6%); 1 of 7 fails |
 | Delay settings excluded | 09-21 | Neither arm followed the cycle (25.7 to 43.4 m/s) | Rule: tracking error 1 m/s or more; 4 of 36 runs dropped |
-| Re-run above 16 dropped frames | 10-07 | Four rule cells run beside other jobs | 17 energy and 8 fault runs retaken (Table @tab:platform-ledger) |
+| Re-run above 16 dropped frames | 10-07 | Four rule cells run beside other jobs | 17 energy and 8 fault runs retaken (Table @tab:platform-ledger); 1 clean detector run |
 | Deployed policy seed | 10-06 | Five retrained seeds | Lowest HWFET energy, seed 3; US06 not used |
 | Plant fix and added checks | 10-06 | Anomalies in campaign tables | 8.28% gain withdrawn; audit of Section @sec:checks added |
 | Second fault detector | 10-08 | Logged acceleration did not match the first detector's assumption | Offset state added; criteria recorded with it |
@@ -61,6 +61,8 @@ Table: tab:platform-revisions | Rules and revisions made after results were seen
 | Internal pre-submission review, round 2 | 12-05 | Open the test trips; automatic mutants; reanalysis without retakes; equivalence test; refits | Test trips opened once; all results reported (Sections @sec:results and @sec:validation and the supplementary material); no criterion, descriptive |
 | Internal pre-submission review, round 3 | 12-05 | Battery energy undefined; a seed that may replay the original training; trip gate on the missed mutants | Bound class restated and proved (Section @sec:s-bound-proof); seed-3 learner counted as a replay; G2 run on 36 mutants, 8 caught; no criterion, descriptive |
 | Internal pre-submission review, round 4 | 12-06 | Bound at the high starting charge and downhill; internal loss left out of the bill | Bound computed for the 12 conditions (Section @sec:s-bound-conditions); ranking repeated on open-circuit energy; no criterion, descriptive |
+| Specification oracle | 12-06 | 28 mutants escaped the audit and G2 | Oracle written from the stated equations with the mutants known; caught 23 of 28 (Section @sec:s-oracle); no criterion, descriptive |
+| Detector 2 clean hours | 12-06 | One clean hour bounded false alarms only below about 3 per hour | 3.0 h more; criterion met with one retake, not without (Section @sec:s-estimation) |
 
 ## Parameters of the Vehicle Model
 
@@ -126,7 +128,7 @@ The bound. Adding Property 3 to Property 2 step by step gives a comparable energ
 
 ## The Bound in Each Condition and the Ranking on Open-Circuit Energy {#sec:s-bound-conditions}
 
-The bound was also computed for each of the 12 conditions of the target comparison, each built as the campaign builds it, with three draws of speed noise (host-simulated; the target also perturbed the other measured channels). Table @tab:bound-conditions gives the rules' gap to the bound, the share of steps outside the bound's class and the energy difference of the learned policy on two scales. Outside the class means the rules' own ceiling was binding or the maximum-recovery policy met the 350 A discharge limit; both happen only at low SOC, at ten times the noise floor and with the most aggressive driver, and on at most 0.30% of steps. In those three conditions the maximum-recovery policy came in up to 0.04% under Eq. 7 of the main paper and the rules stayed within 0.05% of it. In all 36 runs the maximum-recovery policy never reached the 150 A charge limit or the upper SOC limit, and at the 0.85 starting charge the SOC never rose above 0.85, so the rules' taper never acted.
+The bound was also computed for each of the 12 conditions of the target comparison, each built as the campaign builds it, with three draws of speed noise (host-simulated; the target also perturbed the other measured channels). Table @tab:bound-conditions gives the rules' gap to the bound, the share of steps outside the bound's class and the energy difference of the learned policy on two scales. Outside the class means the rules' own ceiling was binding or the maximum-recovery policy met the 350 A discharge limit. Both happen only at low SOC, at ten times the noise floor and with the most aggressive driver; the column gives the share for the rules' ceiling in the worst draw, at most 0.30% of steps, and the discharge limit bound on fewer steps in every run. In those three conditions the maximum-recovery policy came in up to 0.04% under Eq. 7 of the main paper and the rules stayed within 0.05% of it. In all 36 runs the maximum-recovery policy never reached the 150 A charge limit or the upper SOC limit, and at the 0.85 starting charge the SOC never rose above 0.85, so the rules' taper never acted.
 
 Terminal billing leaves out the loss inside the pack. The second scale charges each run with the energy drawn at the open-circuit voltage, $C_{b} \int V_{oc}(s)\, ds$ from the end SOC to the start SOC, plus shed heat, per kilometre. On host runs it matched the step-by-step integral of $V_{oc} i$ to a relative error of $10^{-6}$. The internal loss was 0.29 to 1.75 Wh/km and about the same in both arms, so the ranking held: the learned policy used more in all 12 conditions (median +0.49%, exact two-sided Wilcoxon p = 0.0005) and in 34 of 36 paired runs, against 35 of 36 at the terminals. The run that changed sign was a draw with the 1.25 driver, from +0.02% to -0.001%.
 
@@ -164,6 +166,25 @@ Table: tab:plant-checks | The physical-consistency audit: purpose, path exercise
 
 The half budget was then removed, for the original fault. Replayed on the corrected model with only F01 planted, the policy deployed in the first campaign used 7.22% less than the rules on US06 at a tracking error of 0.001 m/s, and 0.13% more on the clean model, so the planted fault reproduces the original exploit. Five learners trained under F01 at the full 200,000 steps used 7.22%, 2.50% and 2.24% less than the rules on US06 for three seeds, which fires the trigger, and 0.48% less and 0.81% more for the other two. Seed 3, the seed of the deployed policy, gave 176.7133704505 Wh/km on US06 and 154.0674253413 on HWFET, equal to every digit to the policy of the first campaign replayed under F01. Same seed, same settings and a fault that restores the old model's behaviour mean the run almost certainly repeated the original training, so it is a replay, not an independent finding; its weights were not kept, and the identity rests on these two scores. Two of the four independent seeds fired the trigger. The same seed trained on the clean model used 0.36% more than the rules, so the trigger did not fire falsely (host-simulated). A trigger is only as sensitive as the learner that has to find the fault: at full budget it caught the original fault in two of four independent seeds, three of five counting the replay, and on faults the training cycles never exercise (F02, F05, F06 and F13) the learner was bit-identical to the one trained on the clean model.
 
+## The Mutants That Escaped the Audit and the Trip Gate {#sec:s-oracle}
+
+Table @tab:oracle lists, by plant module, the 28 mutants that escaped both the audit and gate G2, and how many two further checks caught. The specification oracle (`scripts/spec_oracle.py`) writes out again each equation of Section III-A of the main paper, from the paper and the parameter file, and compares the code with it to $10^{-9}$ relative. Each function is checked on 4,000 random inputs across the operating envelope, with SOC, speed, torque and temperature drawn past their limits and onto their edges. The plant step is checked as a whole on the same number of states: current, terminal voltage and power, the braking split, acceleration, speed, distance, the battery state and the billed energy. Where the pack falls short, the torque the model makes may be checked only for its properties (no more than requested, within the power available, and near that power), because the code finds it by iteration. The unmutated model passes with no disagreement (host-simulated).
+
+The oracle caught 23 of the 28. One of them, a heater-load mutant that divides by the temperature deficit, crashed it above the 21 °C setpoint; the audit's scenarios all ran at 12 °C. The five it missed are two that move a sign test from zero to 1 W of motor power and three that change the 1e-9 tolerance, or the factor, of the test that starts the torque reduction; there the reduction returns the requested torque. It also flagged 26 of the 67 mutants that changed no scenario output, which differ from the stated equations only where the scenarios never go.
+
+The second check is G2 itself with each statistic, and the trip energy and power errors, held to the model's own worst value over the 14 validation and test trips, the tightest uniform gate the model still passes (`scripts/rev_g2_tight.py`). Its thresholds are set on the model being tested with no margin, so it is an optimistic limit for any trip gate on these trips. It caught 5 of the 28.
+
+Table: tab:oracle | Mutants that escaped the audit and gate G2, by plant module, and how many each further check caught. | width=col
+| Module | Escaped | Oracle | G2 at tightest |
+|---|---|---|---|
+| Plant step and reset | 8 | 4 | 0 |
+| Battery | 11 | 11 | 2 |
+| Braking split | 2 | 2 | 0 |
+| Road load | 2 | 2 | 2 |
+| Motor | 2 | 1 | 1 |
+| Auxiliary load | 3 | 3 | 0 |
+| All | 28 | 23 | 5 |
+
 ## The Audit on LearningEMS {#sec:s-learningems}
 
 The code was changed only where it cannot run as published: placeholder data paths were filled in, and an interpolation routine that current SciPy has removed was replaced by bilinear interpolation clamped at the grid edge.
@@ -179,7 +200,7 @@ Table: tab:plant-learningems | Controller-free all-electric command against the 
 | NEDC | 0.67 | 3.70 | 0.38 | 2 / 69 of 1,219 |
 | Guiyang | 0.83 | 3.25 | 0.33 | 2 / 29 of 1,279 |
 
-The published policies do not use the clamp. Their training reward penalises SOC outside 0.5 to 0.85, and none of them reached SOC 0. They did run past the current limit by up to 40% and the engine limit by up to 5.0 N·m on up to 5% of steps, which the score does not see. The audit therefore found the fault family in a second, independently written model, but it did not find that a published result depends on it. Only the hybrid model was examined, and the benchmark's reported results may use a score other than the one in its code.
+The published policies do not use the clamp. Their training reward penalises SOC outside 0.5 to 0.85, and none of them reached SOC 0. They did run past the current limit by up to 40% and the engine limit by up to 5.0 N·m on up to 5.7% of steps, which the score does not see. The audit therefore found the fault family in a second, independently written model, but it did not find that a published result depends on it. Only the hybrid model was examined, and the benchmark's reported results may use a score other than the one in its code.
 
 ## Settings of the Learned Policy
 

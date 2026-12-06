@@ -1,6 +1,6 @@
 # METHODOLOGY {#sec:method}
 
-This section describes how the study was built and run, and it reports no outcomes. Fig. @fig:method-flow shows the pipeline: a vehicle model identified from logged trips, two energy managers on a microcontroller in the loop, a paired comparison and a lower bound, and an audit of the model that every comparison depends on. A learned result that departs from the rules by more than 2% opens the audit, and a fault it finds sends the work back to the model, which is corrected before the controllers are retrained and run again.
+Fig. @fig:method-flow shows the pipeline: a vehicle model identified from logged trips, two energy managers on a microcontroller in the loop, a paired comparison and a lower bound, and an audit of the model that every comparison depends on. A learned result that departs from the rules by more than 2% opens the audit, and a fault it finds sends the work back to the model, which is corrected before the controllers are retrained and run again.
 
 ![fig:method-flow](paper/figures/fig-method-flow.png){width=page}
 Caption: Methodology of the study, from logged trips to validation.
@@ -23,7 +23,7 @@ The battery is a first-order equivalent circuit with terminal voltage $V_{t}$, o
 
 $$ V_{t} = V_{oc}(s) - i R_{0} - v_{1}, \qquad \dot{s} = -\frac{i}{3600\,C_{b}}, \qquad \dot{v}_{1} = \frac{i}{C_{1}} - \frac{v_{1}}{R_{1}C_{1}} $$ {#eq:plant-battery}
 
-The auxiliary load is 543 W at rest (measured) plus 127.3 W per degree below a 21 °C setpoint (fitted); the cooling slope is unidentified, because every eligible trip is colder than the setpoint. Regenerative braking returns a fraction of the braking power, limited by an assumed 50 kW ceiling and the pack's charge current. Table @tab:plant-params lists the parameters and their origin: the rolling and drag coefficients, the rotational factor and the series resistance are fitted to logged trips, while the 50 kW regeneration ceiling and the 0.95 drivetrain efficiency are assumed.
+The auxiliary load is 543 W at rest (measured) plus 127.3 W per degree below a 21 °C setpoint (fitted); the cooling slope is unidentified, because every eligible trip is colder than the setpoint. Regenerative braking returns a fraction of the braking power, limited by an assumed 50 kW ceiling and the pack's charge current. Table @tab:plant-params lists the parameters and the origin of each.
 
 The model is validated by gate G2 (Algorithm @alg:g2), written before the fit. It replays each held-out trip along its logged trajectory and passes only if every trip meets all three parts. The same procedure, unchanged, scores the sealed test trips.
 
@@ -72,7 +72,7 @@ where $E_{b}$ is the net energy at the pack terminals, the integral of terminal 
 
 ## Processor-in-the-Loop Platform {#sec:platform}
 
-The arrangement is processor-in-the-loop (PIL), not hardware-in-the-loop. The processor is real: an ESP32-S3 runs the control firmware, receives its inputs over a serial link, in frames checked by a 16-bit cyclic redundancy check (CRC-16), and must answer before a wall-clock deadline [@esp32s3]. A host laptop simulates the vehicle, motor, inverter, battery, driver and sensors, and faults are injected in software.
+An ESP32-S3 runs the control firmware, receives its inputs over a serial link, in frames checked by a 16-bit cyclic redundancy check (CRC-16), and must answer before a wall-clock deadline [@esp32s3]. A host laptop simulates the vehicle, motor, inverter, battery, driver and sensors, and faults are injected in software.
 
 In each 10 ms period (Fig. @fig:platform-architecture) the target, as clock master, sends a step request. The host adds seeded sensor noise to the plant state and replies with a frame of 11 floating-point values. The target returns four: torque, regeneration blend, power limit and auxiliary derate. The host steps the model and logs the result. The firmware acts on the latest state already held and reads replies for at most 1 ms (pipelined mode), so the controller acts on a measurement 10 ms old.
 

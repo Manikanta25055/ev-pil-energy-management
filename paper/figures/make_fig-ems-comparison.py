@@ -16,7 +16,7 @@ LAB = {"driving_condition/urban": "Urban (UDDS)", "driving_condition/highway": "
 
 rows = json.load(open("docs/2026-12-05-revision/reanalysis.json"))["analysed"]["rows"]
 rows = sorted(rows, key=lambda r: r["mean"])
-fig, ax = fs.figure("col", height=3.0)
+fig, ax = fs.figure("col", height=2.7)
 ys = range(len(rows))
 ax.barh(list(ys), [r["mean"] for r in rows], height=0.6, color=fs.C[0], alpha=0.35,
         edgecolor=fs.C[0], linewidth=0.6, label="mean of three draws")

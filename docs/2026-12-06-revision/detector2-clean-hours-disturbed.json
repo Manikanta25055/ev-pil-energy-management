@@ -1,0 +1,41 @@
+{
+ "reason": "dropped_frames > 16; taken again on the same seed",
+ "runs": [
+  {
+   "split": "test",
+   "cycle": "us06",
+   "accel": "wander",
+   "noise_x": 1.0,
+   "mass": 1.0,
+   "seed": 811,
+   "fault": "",
+   "onset_s": 0.0,
+   "steps": 60001,
+   "wall_s": 599.966857958003,
+   "fault_step": null,
+   "alarms_seen": [
+    [
+     32465,
+     4,
+     1
+    ]
+   ],
+   "alarms_total": 1,
+   "alarms_before_onset": 1,
+   "delay_s": null,
+   "flagged_steps_in_fault": 0,
+   "flagged_in_last_second": 0,
+   "flagged_steps": 50,
+   "peak_err_mps": null,
+   "tracking_rmse_mps": 0.046505475585394536,
+   "tracking_max_mps": 0.4838495603060877,
+   "equivalent_wh_per_km": 191.3825311324615,
+   "speed_est_mode": 5,
+   "actor_steps": 0,
+   "ctrl_late": 0,
+   "ctrl_wcet_us": 74,
+   "dropped_frames": 42,
+   "diag_frames": 1200
+  }
+ ]
+}

@@ -11,7 +11,7 @@ for plant in ("before", "after"):
     ser[plant] = pts
 labels = [str(k) for k, _ in ser["before"]]
 xs = list(range(len(labels)))
-fig, axes = fs.figure("col", nrows=2, ncols=1, height=3.5, sharex=True)
+fig, axes = fs.figure("col", nrows=2, ncols=1, height=3.1, sharex=True)
 for ax, key, yl in ((axes[0], "equivalent_wh_per_km", "billed energy (Wh/km)"),
                     (axes[1], "distance_km", "distance driven (km)")):
     for i, (plant, lab) in enumerate((("before", "before the fix"), ("after", "after the fix"))):

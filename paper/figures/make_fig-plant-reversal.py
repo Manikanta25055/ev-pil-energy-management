@@ -32,7 +32,7 @@ early = diffs("docs/week10-pil-campaign.json")
 late = diffs("docs/week11-pil-corrected.json")
 order = sorted(LAB, key=lambda k: early[k], reverse=True)
 ys = list(range(len(order)))
-fig, ax = fs.figure("col", height=4.3)
+fig, ax = fs.figure("col", height=3.8)
 ax.axvline(0, color="black", linewidth=0.6)
 ax.scatter([early[k] for k in order], ys, s=18, facecolors="none",
            edgecolors=fs.C[1], marker="o", linewidths=1.0,

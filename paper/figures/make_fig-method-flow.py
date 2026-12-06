@@ -11,7 +11,7 @@ import sys; sys.path.insert(0, "paper")
 import figstyle as fs
 from matplotlib.patches import FancyBboxPatch, Polygon
 
-fig, ax = fs.figure("page", height=3.4)
+fig, ax = fs.figure("page", height=3.15)
 ax.set_xlim(0, 100); ax.set_ylim(-1.5, 49.5); ax.axis("off"); ax.grid(False)
 
 W = 14.4
@@ -49,7 +49,7 @@ def label(x, y, t, **kw):
 titles = ["Vehicle model", "Controllers", "Processor in the loop",
           "Comparison", "Audit trigger", "Audit and report"]
 for c, t in enumerate(titles):
-    ax.text(X[c] + W / 2, 42.6, t, ha="center", va="center", fontsize=8.5,
+    ax.text(X[c] + W / 2 - (1.0 if c == 5 else 0), 42.6, t, ha="center", va="center", fontsize=8.5,
             fontweight="bold", color=fs.C[0])
 
 cx = [x + W / 2 for x in X]
@@ -112,10 +112,11 @@ arrow(cx[5], TOP[0], cx[5], MID[0] + MID[1], ls="--")
 # loop: a fault found by the audit sends the work back to the model
 yloop = 46.6
 xg = X[0] + W + 1.2
-line([cx[5], cx[5]], [TOP[0] + TOP[1], yloop])
-line([cx[5], xg], [yloop, yloop])
+xr = X[5] + W - 0.4                               # right of the column title
+line([xr, xr], [TOP[0] + TOP[1] + 0.2, yloop])
+line([xr, xg], [yloop, yloop])
 line([xg, xg], [yloop, MID[0] + MID[1] / 2])
 arrow(xg, MID[0] + MID[1] / 2, X[0] + W, MID[0] + MID[1] / 2)
-label((xg + cx[5]) / 2, yloop + 1.6, "fault found: correct the model, retrain and rerun")
+label((xg + xr) / 2, yloop + 1.6, "fault found: correct the model, retrain and rerun")
 
 fs.save(fig, "fig-method-flow")

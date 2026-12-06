@@ -1,0 +1,4135 @@
+{
+ "provenance": "host-simulated; scripts/spec_oracle.py unchanged against every mutant",
+ "control_disagreements": 0,
+ "escaped_audit_and_g2": {
+  "n": 28,
+  "caught": 23,
+  "missed_ids": [
+   25,
+   35,
+   37,
+   40,
+   218
+  ]
+ },
+ "observable": {
+  "n": 176,
+  "caught": 171,
+  "missed_ids": [
+   25,
+   35,
+   37,
+   40,
+   218
+  ]
+ },
+ "observable_missed_by_audit": {
+  "n": 36,
+  "caught": 31,
+  "missed_ids": [
+   25,
+   35,
+   37,
+   40,
+   218
+  ]
+ },
+ "not_observable": {
+  "n": 67,
+  "caught": 26,
+  "missed_ids": [
+   0,
+   1,
+   2,
+   4,
+   5,
+   6,
+   8,
+   10,
+   12,
+   14,
+   15,
+   16,
+   24,
+   33,
+   34,
+   42,
+   50,
+   85,
+   86,
+   87,
+   88,
+   89,
+   96,
+   101,
+   116,
+   117,
+   162,
+   167,
+   175,
+   180,
+   213,
+   215,
+   220,
+   222,
+   223,
+   225,
+   227,
+   234,
+   235,
+   236,
+   242
+  ]
+ },
+ "audit_g2_oracle_on_observable": 171,
+ "rows": [
+  {
+   "id": 0,
+   "file": "plant.py",
+   "op": "LOR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 1,
+   "file": "plant.py",
+   "op": "ROR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 2,
+   "file": "plant.py",
+   "op": "ROR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 3,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 119,
+    "functions": [
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 5,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 6,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 7,
+   "file": "plant.py",
+   "op": "MMS",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 671,
+    "functions": [
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 8,
+   "file": "plant.py",
+   "op": "ROR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 9,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 670,
+    "functions": [
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 11,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 670,
+    "functions": [
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 13,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 595,
+    "functions": [
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "file": "plant.py",
+   "op": "MMS",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 15,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 16,
+   "file": "plant.py",
+   "op": "ROR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 17,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 537,
+    "functions": [
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 18,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 4,
+    "functions": [
+     "reset"
+    ]
+   }
+  },
+  {
+   "id": 19,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 4,
+    "functions": [
+     "reset"
+    ]
+   }
+  },
+  {
+   "id": 20,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 4,
+    "functions": [
+     "reset"
+    ]
+   }
+  },
+  {
+   "id": 21,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 4,
+    "functions": [
+     "reset"
+    ]
+   }
+  },
+  {
+   "id": 22,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 15933,
+    "functions": [
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 23,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 15848,
+    "functions": [
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 24,
+   "file": "plant.py",
+   "op": "ROR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 25,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 26,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 2099,
+    "functions": [
+     "step:braking"
+    ]
+   }
+  },
+  {
+   "id": 27,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 2099,
+    "functions": [
+     "step:braking"
+    ]
+   }
+  },
+  {
+   "id": 28,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 6634,
+    "functions": [
+     "step:battery",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 29,
+   "file": "plant.py",
+   "op": "MMS",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7934,
+    "functions": [
+     "step:battery",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 30,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": false,
+    "error": "ZeroDivisionError('float division by zero')"
+   }
+  },
+  {
+   "id": 31,
+   "file": "plant.py",
+   "op": "LOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 2654,
+    "functions": [
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 32,
+   "file": "plant.py",
+   "op": "ROR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 18,
+    "functions": [
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 33,
+   "file": "plant.py",
+   "op": "ROR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 34,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 35,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 36,
+   "file": "plant.py",
+   "op": "MMS",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 772,
+    "functions": [
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 37,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 38,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 119,
+    "functions": [
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 39,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 891,
+    "functions": [
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 40,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 41,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 891,
+    "functions": [
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 42,
+   "file": "plant.py",
+   "op": "ROR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 43,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11,
+    "functions": [
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 44,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 1744,
+    "functions": [
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 45,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 2029,
+    "functions": [
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 46,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 1744,
+    "functions": [
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 47,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 2029,
+    "functions": [
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 48,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 2029,
+    "functions": [
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 49,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 1744,
+    "functions": [
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 50,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 51,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 3857,
+    "functions": [
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 52,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 3857,
+    "functions": [
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 53,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 4142,
+    "functions": [
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 54,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 4142,
+    "functions": [
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 55,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 4142,
+    "functions": [
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 56,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 4142,
+    "functions": [
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 57,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 4142,
+    "functions": [
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 58,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": false,
+    "error": "ZeroDivisionError('float division by zero')"
+   }
+  },
+  {
+   "id": 59,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 4000,
+    "functions": [
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 60,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 4000,
+    "functions": [
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 61,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 3858,
+    "functions": [
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 62,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 3858,
+    "functions": [
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 63,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 2543,
+    "functions": [
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 64,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 2543,
+    "functions": [
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 65,
+   "file": "plant.py",
+   "op": "AOR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 2543,
+    "functions": [
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 66,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 2329,
+    "functions": [
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 67,
+   "file": "plant.py",
+   "op": "MMS",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 3838,
+    "functions": [
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 68,
+   "file": "plant.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 1397,
+    "functions": [
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 69,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 18974,
+    "functions": [
+     "current_for_power",
+     "r0_at",
+     "step:battery",
+     "step:state",
+     "step:torque-shortfall",
+     "terminal_voltage_v"
+    ]
+   }
+  },
+  {
+   "id": 70,
+   "file": "battery.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 19575,
+    "functions": [
+     "current_for_power",
+     "r0_at",
+     "step:battery",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall",
+     "terminal_voltage_v"
+    ]
+   }
+  },
+  {
+   "id": 71,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 18769,
+    "functions": [
+     "current_for_power",
+     "r0_at",
+     "step:battery",
+     "step:state",
+     "step:torque-shortfall",
+     "terminal_voltage_v"
+    ]
+   }
+  },
+  {
+   "id": 72,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 19214,
+    "functions": [
+     "current_for_power",
+     "r0_at",
+     "step:battery",
+     "step:state",
+     "step:torque-shortfall",
+     "terminal_voltage_v"
+    ]
+   }
+  },
+  {
+   "id": 73,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 19812,
+    "functions": [
+     "current_for_power",
+     "r0_at",
+     "step:battery",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall",
+     "terminal_voltage_v"
+    ]
+   }
+  },
+  {
+   "id": 74,
+   "file": "battery.py",
+   "op": "MMS",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 19557,
+    "functions": [
+     "current_for_power",
+     "r0_at",
+     "step:battery",
+     "step:state",
+     "step:torque-shortfall",
+     "terminal_voltage_v"
+    ]
+   }
+  },
+  {
+   "id": 75,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 18968,
+    "functions": [
+     "current_for_power",
+     "r0_at",
+     "step:battery",
+     "step:state",
+     "step:torque-shortfall",
+     "terminal_voltage_v"
+    ]
+   }
+  },
+  {
+   "id": 76,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 10887,
+    "functions": [
+     "step:battery",
+     "step:state",
+     "step:torque-shortfall",
+     "terminal_voltage_v"
+    ]
+   }
+  },
+  {
+   "id": 77,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 10887,
+    "functions": [
+     "step:battery",
+     "step:state",
+     "step:torque-shortfall",
+     "terminal_voltage_v"
+    ]
+   }
+  },
+  {
+   "id": 78,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 12780,
+    "functions": [
+     "step:battery",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall",
+     "terminal_voltage_v"
+    ]
+   }
+  },
+  {
+   "id": 79,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 16803,
+    "functions": [
+     "current_for_power",
+     "emf_v",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 80,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11934,
+    "functions": [
+     "current_for_power",
+     "step:battery",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 81,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11934,
+    "functions": [
+     "current_for_power",
+     "step:battery",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 82,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11934,
+    "functions": [
+     "current_for_power",
+     "step:battery",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 83,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11934,
+    "functions": [
+     "current_for_power",
+     "step:battery",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 84,
+   "file": "battery.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11929,
+    "functions": [
+     "current_for_power",
+     "step:battery",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 85,
+   "file": "battery.py",
+   "op": "ROR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 86,
+   "file": "battery.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 87,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 88,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 89,
+   "file": "battery.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 90,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 14080,
+    "functions": [
+     "current_for_power",
+     "step:battery",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 91,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11934,
+    "functions": [
+     "current_for_power",
+     "step:battery",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 92,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 14080,
+    "functions": [
+     "current_for_power",
+     "step:battery",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 93,
+   "file": "battery.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 14079,
+    "functions": [
+     "current_for_power",
+     "step:battery",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 94,
+   "file": "battery.py",
+   "op": "UOD",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 9865,
+    "functions": [
+     "clamp_current",
+     "step:battery",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 95,
+   "file": "battery.py",
+   "op": "LOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 9662,
+    "functions": [
+     "clamp_current",
+     "step:battery",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 96,
+   "file": "battery.py",
+   "op": "ROR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 97,
+   "file": "battery.py",
+   "op": "ROR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 452,
+    "functions": [
+     "clamp_current",
+     "step:battery",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 98,
+   "file": "battery.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 599,
+    "functions": [
+     "clamp_current",
+     "step:battery",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 99,
+   "file": "battery.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 3,
+    "functions": [
+     "clamp_current",
+     "step:battery",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 100,
+   "file": "battery.py",
+   "op": "LOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 5442,
+    "functions": [
+     "clamp_current",
+     "step:battery",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 101,
+   "file": "battery.py",
+   "op": "ROR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 102,
+   "file": "battery.py",
+   "op": "ROR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 93,
+    "functions": [
+     "clamp_current"
+    ]
+   }
+  },
+  {
+   "id": 103,
+   "file": "battery.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 245,
+    "functions": [
+     "clamp_current"
+    ]
+   }
+  },
+  {
+   "id": 104,
+   "file": "battery.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 13,
+    "functions": [
+     "clamp_current",
+     "step:battery",
+     "step:motion",
+     "step:state",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 105,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 5980,
+    "functions": [
+     "battery_step",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 106,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 5980,
+    "functions": [
+     "battery_step",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 107,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7221,
+    "functions": [
+     "battery_step",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 108,
+   "file": "battery.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 5405,
+    "functions": [
+     "battery_step",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 109,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7264,
+    "functions": [
+     "battery_step",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 110,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 8000,
+    "functions": [
+     "battery_step",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 111,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 8000,
+    "functions": [
+     "battery_step",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 112,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7838,
+    "functions": [
+     "battery_step",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 113,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7838,
+    "functions": [
+     "battery_step",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 114,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 8000,
+    "functions": [
+     "battery_step",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 115,
+   "file": "battery.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 8000,
+    "functions": [
+     "battery_step",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 116,
+   "file": "regen.py",
+   "op": "ROR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 117,
+   "file": "regen.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 118,
+   "file": "regen.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 454,
+    "functions": [
+     "split_braking"
+    ]
+   }
+  },
+  {
+   "id": 119,
+   "file": "regen.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 454,
+    "functions": [
+     "split_braking"
+    ]
+   }
+  },
+  {
+   "id": 120,
+   "file": "regen.py",
+   "op": "ROR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 368,
+    "functions": [
+     "split_braking",
+     "step:battery",
+     "step:braking",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 121,
+   "file": "regen.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 878,
+    "functions": [
+     "split_braking",
+     "step:battery",
+     "step:braking",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 122,
+   "file": "regen.py",
+   "op": "MMS",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 3021,
+    "functions": [
+     "split_braking",
+     "step:battery",
+     "step:braking",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 123,
+   "file": "regen.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": false,
+    "error": "ZeroDivisionError('float division by zero')"
+   }
+  },
+  {
+   "id": 124,
+   "file": "regen.py",
+   "op": "MMS",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7026,
+    "functions": [
+     "split_braking",
+     "step:battery",
+     "step:braking",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 125,
+   "file": "regen.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 66,
+    "functions": [
+     "split_braking"
+    ]
+   }
+  },
+  {
+   "id": 126,
+   "file": "regen.py",
+   "op": "MMS",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 8358,
+    "functions": [
+     "split_braking",
+     "step:battery",
+     "step:braking",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 127,
+   "file": "regen.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 6953,
+    "functions": [
+     "split_braking",
+     "step:battery",
+     "step:braking",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 128,
+   "file": "regen.py",
+   "op": "UOD",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 8253,
+    "functions": [
+     "split_braking",
+     "step:battery",
+     "step:braking",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 129,
+   "file": "regen.py",
+   "op": "AOR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 3984,
+    "functions": [
+     "split_braking",
+     "step:braking"
+    ]
+   }
+  },
+  {
+   "id": 130,
+   "file": "longitudinal.py",
+   "op": "ROR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 8142,
+    "functions": [
+     "road_load",
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 131,
+   "file": "longitudinal.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 648,
+    "functions": [
+     "road_load",
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 132,
+   "file": "longitudinal.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 648,
+    "functions": [
+     "road_load",
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 133,
+   "file": "longitudinal.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7494,
+    "functions": [
+     "road_load",
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 134,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7494,
+    "functions": [
+     "road_load",
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 135,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7494,
+    "functions": [
+     "road_load",
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 136,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7494,
+    "functions": [
+     "road_load",
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 137,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7494,
+    "functions": [
+     "road_load",
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 138,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7492,
+    "functions": [
+     "road_load",
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 139,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7492,
+    "functions": [
+     "road_load",
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 140,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7492,
+    "functions": [
+     "road_load",
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 141,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7492,
+    "functions": [
+     "road_load",
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 142,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7492,
+    "functions": [
+     "road_load",
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 143,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7492,
+    "functions": [
+     "road_load",
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 144,
+   "file": "longitudinal.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7493,
+    "functions": [
+     "road_load",
+     "step:motion"
+    ]
+   }
+  },
+  {
+   "id": 145,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 8142,
+    "functions": [
+     "road_load",
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 146,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 8142,
+    "functions": [
+     "road_load",
+     "step:motion",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 147,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 4000,
+    "functions": [
+     "road_load"
+    ]
+   }
+  },
+  {
+   "id": 148,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 4000,
+    "functions": [
+     "road_load"
+    ]
+   }
+  },
+  {
+   "id": 149,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 4000,
+    "functions": [
+     "road_load"
+    ]
+   }
+  },
+  {
+   "id": 150,
+   "file": "longitudinal.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 4000,
+    "functions": [
+     "road_load"
+    ]
+   }
+  },
+  {
+   "id": 151,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 3636,
+    "functions": [
+     "road_load"
+    ]
+   }
+  },
+  {
+   "id": 152,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 3636,
+    "functions": [
+     "road_load"
+    ]
+   }
+  },
+  {
+   "id": 153,
+   "file": "longitudinal.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 3636,
+    "functions": [
+     "road_load"
+    ]
+   }
+  },
+  {
+   "id": 154,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 3724,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 155,
+   "file": "motor.py",
+   "op": "UOD",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 9393,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 156,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 6859,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 157,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 3353,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 158,
+   "file": "motor.py",
+   "op": "UOD",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 9131,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 159,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 6027,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 160,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 6910,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 161,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 3725,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 162,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 163,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 10117,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 164,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 6870,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 165,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7778,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 166,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 3351,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 167,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 168,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 9241,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 169,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 6034,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 170,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 12823,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 171,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": false,
+    "error": "IndexError('index 4 is out of bounds for axis 0 with size 4')"
+   }
+  },
+  {
+   "id": 172,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 12453,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 173,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": false,
+    "error": "IndexError('index 4 is out of bounds for axis 0 with size 4')"
+   }
+  },
+  {
+   "id": 174,
+   "file": "motor.py",
+   "op": "ROR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 12783,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 175,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 176,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 16618,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 177,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 9620,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 178,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 9363,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 179,
+   "file": "motor.py",
+   "op": "ROR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 12415,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 180,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 181,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 17049,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 182,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 9251,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 183,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 9151,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 184,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11685,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 185,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11685,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 186,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 12061,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 187,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11685,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 188,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 12979,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 189,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 12061,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 190,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11685,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 191,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 10489,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 192,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 12979,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 193,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11685,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 194,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 12133,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 195,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 10489,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 196,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 13972,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 197,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 13972,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 198,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11955,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 199,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 12236,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 200,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 14100,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 201,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 14336,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 202,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 13193,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 203,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11170,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 204,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 12236,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 205,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11440,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 206,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": false,
+    "error": "IndexError('index 4 is out of bounds for axis 0 with size 4')"
+   }
+  },
+  {
+   "id": 207,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": false,
+    "error": "IndexError('index 4 is out of bounds for axis 1 with size 4')"
+   }
+  },
+  {
+   "id": 208,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11283,
+    "functions": [
+     "efficiency",
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 209,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": false,
+    "error": "IndexError('index 4 is out of bounds for axis 1 with size 4')"
+   }
+  },
+  {
+   "id": 210,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": false,
+    "error": "IndexError('index 4 is out of bounds for axis 0 with size 4')"
+   }
+  },
+  {
+   "id": 211,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": false,
+    "error": "ZeroDivisionError('float division by zero')"
+   }
+  },
+  {
+   "id": 212,
+   "file": "motor.py",
+   "op": "ROR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 12525,
+    "functions": [
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 213,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 214,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 1159,
+    "functions": [
+     "electrical_power_w",
+     "step:battery",
+     "step:motion",
+     "step:state",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 215,
+   "file": "motor.py",
+   "op": "ROR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 216,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 4001,
+    "functions": [
+     "electrical_power_w",
+     "step:battery",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 217,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 5647,
+    "functions": [
+     "electrical_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state"
+    ]
+   }
+  },
+  {
+   "id": 218,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 219,
+   "file": "motor.py",
+   "op": "ROR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 89,
+    "functions": [
+     "clamp_torque"
+    ]
+   }
+  },
+  {
+   "id": 220,
+   "file": "motor.py",
+   "op": "ROR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 221,
+   "file": "motor.py",
+   "op": "MMS",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 2642,
+    "functions": [
+     "clamp_torque",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 222,
+   "file": "motor.py",
+   "op": "MMS",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 223,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 224,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 1201,
+    "functions": [
+     "clamp_torque",
+     "step:battery",
+     "step:motion",
+     "step:state",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 225,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 226,
+   "file": "motor.py",
+   "op": "ROR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": false,
+    "error": "ZeroDivisionError('float division by zero')"
+   }
+  },
+  {
+   "id": 227,
+   "file": "motor.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 228,
+   "file": "motor.py",
+   "op": "MMS",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 3605,
+    "functions": [
+     "clamp_torque",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 229,
+   "file": "motor.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 2512,
+    "functions": [
+     "clamp_torque",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 230,
+   "file": "motor.py",
+   "op": "UOD",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 14203,
+    "functions": [
+     "clamp_torque",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque"
+    ]
+   }
+  },
+  {
+   "id": 231,
+   "file": "auxiliary.py",
+   "op": "MMS",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11047,
+    "functions": [
+     "aux_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 232,
+   "file": "auxiliary.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 3643,
+    "functions": [
+     "aux_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 233,
+   "file": "auxiliary.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11268,
+    "functions": [
+     "aux_power_w",
+     "step:battery",
+     "step:braking",
+     "step:motion",
+     "step:state",
+     "step:torque",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 234,
+   "file": "auxiliary.py",
+   "op": "MMS",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 235,
+   "file": "auxiliary.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 236,
+   "file": "auxiliary.py",
+   "op": "AOR",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  },
+  {
+   "id": 237,
+   "file": "auxiliary.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7780,
+    "functions": [
+     "aux_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 238,
+   "file": "auxiliary.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 7780,
+    "functions": [
+     "aux_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 239,
+   "file": "auxiliary.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": false,
+    "error": "ZeroDivisionError('float division by zero')"
+   }
+  },
+  {
+   "id": 240,
+   "file": "auxiliary.py",
+   "op": "AOR",
+   "observable": true,
+   "audit_caught": false,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": false,
+    "error": "ZeroDivisionError('float division by zero')"
+   }
+  },
+  {
+   "id": 241,
+   "file": "auxiliary.py",
+   "op": "MMS",
+   "observable": true,
+   "audit_caught": true,
+   "oracle_caught": true,
+   "oracle": {
+    "ok": true,
+    "n_bad": 11265,
+    "functions": [
+     "aux_power_w",
+     "step:battery",
+     "step:braking",
+     "step:state",
+     "step:torque-shortfall"
+    ]
+   }
+  },
+  {
+   "id": 242,
+   "file": "auxiliary.py",
+   "op": "CRP",
+   "observable": false,
+   "audit_caught": false,
+   "oracle_caught": false,
+   "oracle": {
+    "ok": true,
+    "n_bad": 0,
+    "functions": []
+   }
+  }
+ ]
+}
