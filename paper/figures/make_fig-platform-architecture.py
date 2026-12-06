@@ -3,7 +3,7 @@ import sys; sys.path.insert(0, "paper")
 import figstyle as fs
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
-fig, ax = fs.figure("page", height=3.0)
+fig, ax = fs.figure("page", height=2.8)
 ax.set_xlim(0, 100)
 ax.set_ylim(0, 62)
 ax.axis("off")

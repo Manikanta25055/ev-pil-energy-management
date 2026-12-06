@@ -15,8 +15,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-COL_W = 3.5    # inches, one column
-PAGE_W = 7.16  # inches, both columns
+COL_W = 3.358  # inches, one column (IEEE Access \columnwidth, 85.29 mm)
+PAGE_W = 6.989  # inches, both columns (\textwidth, 177.53 mm)
 
 # Colour-blind-safe, distinct in greyscale by lightness. Use in this order.
 C = ["#1f3b73", "#c8553d", "#6b8e23", "#7a7a7a", "#b8860b", "#5d3a9b"]
@@ -26,7 +26,7 @@ HATCHES = ["", "///", "...", "xx", "\\\\\\", "--"]
 
 plt.rcParams.update({
     "font.family": "serif",
-    "font.serif": ["Times New Roman", "Times", "DejaVu Serif"],
+    "font.serif": ["Times", "Times New Roman", "DejaVu Serif"],
     "mathtext.fontset": "stix",
     "font.size": 8.5,
     "axes.labelsize": 8.5,

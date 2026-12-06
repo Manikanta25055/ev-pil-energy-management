@@ -86,8 +86,8 @@ def main() -> int:
             "" if np.isnan(x) else str(int(x)) for x in mat[i]]))
     (D / "matrix.csv").write_text("\n".join(lines) + "\n")
 
-    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Times", "DejaVu Serif"], "pdf.fonttype": 42, "svg.fonttype": "none"})
-    fig, ax = plt.subplots(figsize=(7.16, 4.75), dpi=300)
+    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times", "Times New Roman", "DejaVu Serif"], "pdf.fonttype": 42, "svg.fonttype": "none"})
+    fig, ax = plt.subplots(figsize=(6.989, 4.2), dpi=300)
     shown = np.where(np.isnan(mat), 0.5, mat)
     ax.imshow(shown, cmap=matplotlib.colors.ListedColormap(
         ["#f2f2f2", "#d0d0d0", "#2b6cb0"]), vmin=0, vmax=1, aspect="auto")

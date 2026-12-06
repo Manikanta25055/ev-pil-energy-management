@@ -10,17 +10,17 @@ Simulation supports the second reading: with the manager fixed, replacing only t
 
 ## Two-State Kalman Speed Estimator
 
-The estimator is a Kalman filter [@kalman1960] over the speed $v$ and an unknown acceleration $d$, which absorbs what the vehicle model gets wrong, such as extra mass or headwind. The prediction advances the speed with the road-load model $a_{m}$ and the commanded torque $\tau$. On the target the state acted on is one request old, so the prediction uses the command before last; only the target exposed this.
+The estimator is a Kalman filter [@kalman1960] over the speed $v$ and an unknown acceleration $w$, which absorbs what the vehicle model gets wrong, such as extra mass or headwind. The prediction advances the speed with the road-load model $a_{m}$ and the commanded torque $\tau$. On the target the state acted on is one request old, so the prediction uses the command before last; only the target exposed this.
 
-$$ \hat{v}^{-}_{k} = \hat{v}_{k-1} + \left[ a_{m}(\hat{v}_{k-1}, \tau_{k-j}) + \hat{d}_{k-1} \right] \Delta t, \qquad \hat{d}^{-}_{k} = \hat{d}_{k-1} $$ {#eq:estimation-predict}
+$$ \hat{v}^{-}_{k} = \hat{v}_{k-1} + \left[ a_{m}(\hat{v}_{k-1}, \tau_{k-j}) + \hat{w}_{k-1} \right] \Delta t, \qquad \hat{w}^{-}_{k} = \hat{w}_{k-1} $$ {#eq:estimation-predict}
 
 Here $j = 1$ in the host loop, $j = 2$ on the target, and $\Delta t$ is 10 ms. The covariance $P$ of the two states is carried forward with the transition matrix of a speed driven by a constant acceleration, and the process noise is diagonal.
 
-$$ P^{-}_{k} = F P_{k-1} F^{\top} + Q, \qquad F = \begin{bmatrix} 1 & \Delta t \\ 0 & 1 \end{bmatrix}, \qquad Q = \begin{bmatrix} q^{2} & 0 \\ 0 & q_{d}^{2} \end{bmatrix} $$ {#eq:estimation-cov}
+$$ P^{-}_{k} = F P_{k-1} F^{\top} + Q, \qquad F = \begin{bmatrix} 1 & \Delta t \\ 0 & 1 \end{bmatrix}, \qquad Q = \begin{bmatrix} q^{2} & 0 \\ 0 & q_{w}^{2} \end{bmatrix} $$ {#eq:estimation-cov}
 
-The process allowances $q = 0.002$ m/s and $q_{d} = 0.02$ m/s² are per step and were set on the first 600 s of the urban training cycle. The measurement $z_{k}$ corrects both states, with a variance $r^{2}$ re-estimated from the jitter of the reading, and the covariance is then updated as $P_{k} = (I - K_{k} H) P^{-}_{k}$ with $H = [1 \; 0]$ and gain $K_{k} = P^{-}_{k} H^{\top} / S_{k}$.
+The process allowances $q = 0.002$ m/s and $q_{w} = 0.02$ m/s² are per step and were set on the first 600 s of the urban training cycle. The measurement $z_{k}$ corrects both states, with a variance $r^{2}$ re-estimated from the jitter of the reading, and the covariance is then updated as $P_{k} = (I - K_{k} H) P^{-}_{k}$ with $H = [1 \; 0]$ and gain $K_{k} = P^{-}_{k} H^{\top} / S_{k}$.
 
-$$ \nu_{k} = z_{k} - \hat{v}^{-}_{k}, \quad S_{k} = P^{-}_{vv} + r^{2}, \quad \hat{v}_{k} = \hat{v}^{-}_{k} + \frac{P^{-}_{vv}}{S_{k}} \nu_{k}, \quad \hat{d}_{k} = \hat{d}^{-}_{k} + \frac{P^{-}_{vd}}{S_{k}} \nu_{k} $$ {#eq:estimation-update}
+$$ \nu_{k} = z_{k} - \hat{v}^{-}_{k}, \quad S_{k} = P^{-}_{vv} + r^{2}, \quad \hat{v}_{k} = \hat{v}^{-}_{k} + \frac{P^{-}_{vv}}{S_{k}} \nu_{k}, \quad \hat{w}_{k} = \hat{w}^{-}_{k} + \frac{P^{-}_{vw}}{S_{k}} \nu_{k} $$ {#eq:estimation-update}
 
 Two firmware images differing only in this input ran on the target, on three cycles at the noise floor, a second US06 noise seed, and US06 at three and ten times the floor. The baseline acts on the raw reading. Table @tab:estimation-noise gives the result. Table @tab:estimation-noise is PIL-evaluated, with one run per cell.
 

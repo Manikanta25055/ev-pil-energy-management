@@ -11,7 +11,7 @@ import sys; sys.path.insert(0, "paper")
 import figstyle as fs
 from matplotlib.patches import FancyBboxPatch, Polygon
 
-fig, ax = fs.figure("page", height=3.15)
+fig, ax = fs.figure("page", height=2.95)
 ax.set_xlim(0, 100); ax.set_ylim(-1.5, 49.5); ax.axis("off"); ax.grid(False)
 
 W = 14.4

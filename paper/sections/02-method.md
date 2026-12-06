@@ -11,9 +11,9 @@ Every result carries one of three labels. Target-measured means a quantity of th
 
 The model was identified on a public archive of 70 trips of a BMW i3 [@i3data], logged every 0.1 s. Eligibility tests were fixed before any fit: state of charge (SOC) present, no charging, and two heater-power channels present and in agreement. The eligible trips were split by trip into sets for identification, validation and a sealed final test, which was opened once, after every model choice in the paper had been made. The Vehicle Energy Dataset (VED) [@ved] serves for a transfer check. The campaigns use three dynamometer schedules [@epacycles]: the Urban Dynamometer Driving Schedule (UDDS, 1369 s, 11.99 km), the Highway Fuel Economy Test (HWFET, 765 s, 16.51 km) and the aggressive US06 schedule (600 s, 12.89 km); class 3b of the Worldwide harmonised Light vehicles Test Cycle (WLTC) is used for training and for the lower bound.
 
-The force balance (@eq:plant-force) sets the acceleration, with mass $m$, rotational mass factor $e$, speed $v$, wheel force $F_{t}$, rolling and drag coefficients $c_{rr}$ and $c_{d}$, frontal area $A$, air density $\rho$ and grade $\theta$.
+The force balance (@eq:plant-force) sets the acceleration, with mass $m$, rotational mass factor $\delta$, speed $v$, wheel force $F_{t}$, rolling and drag coefficients $c_{rr}$ and $c_{d}$, frontal area $A$, air density $\rho$ and grade $\theta$.
 
-$$ m(1+e)\dot{v} = F_{t} - m g c_{rr}\cos\theta - \tfrac{1}{2}\rho c_{d} A v^{2} - m g \sin\theta $$ {#eq:plant-force}
+$$ m(1+\delta)\dot{v} = F_{t} - m g c_{rr}\cos\theta - \tfrac{1}{2}\rho c_{d} A v^{2} - m g \sin\theta $$ {#eq:plant-force}
 
 Torque $T$ becomes wheel force through the gear ratio, wheel radius and drivetrain efficiency. Electrical power uses motor speed $\omega$ and an efficiency $\eta$ from a map identified on training trips only.
 
@@ -23,15 +23,15 @@ The battery is a first-order equivalent circuit with terminal voltage $V_{t}$, o
 
 $$ V_{t} = V_{oc}(s) - i R_{0} - v_{1}, \qquad \dot{s} = -\frac{i}{3600\,C_{b}}, \qquad \dot{v}_{1} = \frac{i}{C_{1}} - \frac{v_{1}}{R_{1}C_{1}} $$ {#eq:plant-battery}
 
-The auxiliary load is 543 W at rest (measured) plus 127.3 W per degree below a 21 °C setpoint (fitted); the cooling slope is unidentified, because every eligible trip is colder than the setpoint. Regenerative braking returns a fraction of the braking power, limited by an assumed 50 kW ceiling and the pack's charge current. Table @tab:plant-params lists the parameters and the origin of each.
+The auxiliary load is 543 W at rest (identified from logged battery power) plus 127.3 W per degree below a 21 °C setpoint (fitted); the cooling slope is unidentified, because every eligible trip is colder than the setpoint. Regenerative braking returns a fraction of the braking power, limited by an assumed 50 kW ceiling and the pack's charge current. Table @tab:plant-params lists the parameters and the origin of each.
 
 The model is validated by gate G2 (Algorithm @alg:g2), written before the fit. It replays each held-out trip along its logged trajectory and passes only if every trip meets all three parts. The same procedure, unchanged, scores the sealed test trips.
 
 Algorithm: alg:g2 | Validation of the vehicle model against logged trips (gate G2).
 > **Input:** identified model; a set of held-out trips (validation, or the sealed test set)
 > **for** each trip **do**
->> Part A: invert torque from the logged speed; error within 50% of the logged-torque standard deviation
->> Part B: drive the model with logged torque; battery-power error within 10% of mean absolute power
+>> Part A: invert torque from the logged speed; torque RMSE within 50% of the logged-torque standard deviation
+>> Part B: drive the model with logged torque; battery-power RMSE within 10% of mean absolute power
 >> Part C: terminal SOC within 2 percentage points (pp) of the logged value
 > **return** pass only if every trip passes all three parts
 
@@ -56,11 +56,11 @@ $$ r_{k} = -\left( E_{b,k} + E_{a,k} + 5\,e_{v,k}^{2} + P_{pen,k} \right) $$ {#e
 where $E_{b,k}$ is the net energy drawn at the pack terminals in the step, negative when energy is recovered, $E_{a,k}$ the shed auxiliary energy at the price it saves, $e_{v,k}$ the tracking error and $P_{pen,k}$ the penalties for excess current and low SOC. The actor is a network of shape 8-64-64-3 with 4,931 parameters, and at test time it acts with its mean action, so no exploration noise enters an evaluation. Table @tab:ems-hyper lists every setting of both managers. A variant with the two look-ahead channels held at zero tests whether they matter. The deployed policy and every later learner are of that variant, and the firmware feeds zeros on those two inputs.
 
 Algorithm: alg:sac | Training, selection and deployment of the learned policy.
-> **Input:** training cycles WLTC class 3b and UDDS; validation cycle HWFET; seeds $k = 1, \dots, 5$
+> **Input:** training cycles WLTC class 3b and UDDS; validation cycle HWFET; seeds 0 to 4
 > **for** each seed $k$ **do**
 >> train SAC on the host model for 200,000 steps in 30 s episodes, with the reward of (@eq:reward)
 >> score the actor's mean action on HWFET on the comparable scale
-> select the seed with the lowest HWFET energy; US06 is never used for selection
+> select the seed with the lowest HWFET energy; US06 is never used for selection (rule fixed 2026-09-02; Table @tab:platform-revisions)
 > export the weights to a C header; check firmware outputs against the host network
 > build one firmware image per controller; a policy-step counter confirms which one runs
 
@@ -68,22 +68,22 @@ Both controllers are ranked on a comparable energy scale, in Wh/km over the dist
 
 $$ E = \frac{E_{b} + E_{shed}}{D} $$ {#eq:comparable}
 
-where $E_{b}$ is the net energy at the pack terminals, the integral of terminal voltage times battery current with recovered energy subtracted, and $E_{shed}$ is the cabin heat that was shed, charged back at exactly the energy it saved. Losses inside the pack, in $R_{0}$ and the RC branch, are not billed; they lower the terminal voltage and so raise the current and the SOC drawn for the same terminal energy. A policy that switches the heater off cannot look efficient.
+where $E_{b}$ is the net energy at the pack terminals, the integral of terminal voltage times battery current with recovered energy subtracted, and $E_{shed}$ is the cabin heat that was shed, charged back at exactly the energy it saved. Losses inside the pack, in $R_{0}$ and the RC branch, are not billed; they lower the terminal voltage and so raise the current and the SOC drawn for the same terminal energy. Energy drawn at the open-circuit voltage includes them and is the physically complete scale; terminal energy is the convention here, and the ranking is repeated on the complete scale in Section @sec:ems. A policy that switches the heater off cannot look efficient.
 
 ## Processor-in-the-Loop Platform {#sec:platform}
 
-An ESP32-S3 runs the control firmware, receives its inputs over a serial link, in frames checked by a 16-bit cyclic redundancy check (CRC-16), and must answer before a wall-clock deadline [@esp32s3]. A host laptop simulates the vehicle, motor, inverter, battery, driver and sensors, and faults are injected in software.
+An ESP32-S3 [@esp32s3] runs the control firmware, receives its inputs over the chip's native USB serial port (USB CDC), in frames checked by a 16-bit cyclic redundancy check (CRC-16), and must answer before a wall-clock deadline. A host laptop (Apple M2, macOS) simulates the vehicle, motor, inverter, battery, driver and sensors, and faults are injected in software.
 
 In each 10 ms period (Fig. @fig:platform-architecture) the target, as clock master, sends a step request. The host adds seeded sensor noise to the plant state and replies with a frame of 11 floating-point values. The target returns four: torque, regeneration blend, power limit and auxiliary derate. The host steps the model and logs the result. The firmware acts on the latest state already held and reads replies for at most 1 ms (pipelined mode), so the controller acts on a measurement 10 ms old.
 
 ![fig:platform-architecture](paper/figures/fig-platform-architecture.png){width=page}
 Caption: Processor-in-the-loop arrangement, with the simulated host on the left and the real target on the right.
 
-The target has two Xtensa LX7 cores at 240 MHz and 8 MB of pseudo-static random-access memory, and its FreeRTOS firmware runs four tasks. The speed loop has core 0 and the highest priority. Core 1 hosts the energy manager and an inference task at 10 Hz and a diagnostic task at 2 Hz, so inference cannot delay control. In some builds the speed loop also runs a speed estimator and a sensor-fault detector (Section @sec:estimation); the forecaster drawn on the target side was benchmarked there but is not part of the shipped image. Which energy manager runs is a compile-time choice, so a campaign needs one image per controller. Anything written twice, in Python and in C, has a parity test, and the host is kept idle during a campaign.
+The target, an ESP32-S3 of chip revision v0.2, has two Xtensa LX7 cores at 240 MHz and 512 KB of internal static RAM, from which the firmware runs; the chip's 8 MB of in-package pseudo-static RAM was disabled in every build. Its FreeRTOS firmware runs four tasks. The speed loop has core 0 and the highest priority. Core 1 hosts the energy manager and an inference task at 10 Hz and a diagnostic task at 2 Hz, so inference cannot delay control. In some builds the speed loop also runs a speed estimator and a sensor-fault detector (Section @sec:estimation); the forecaster drawn on the target side was benchmarked there but is not part of the shipped image. Which energy manager runs is a compile-time choice, so a campaign needs one image per controller. Anything written twice, in Python and in C, has a parity test, and the host is kept idle during a campaign.
 
 ## Experimental Design and Statistics {#sec:design}
 
-A campaign sweeps six factors one at a time from a US06 baseline at 12 °C, at three levels each: driving cycle (UDDS, HWFET, US06), road grade (+0.03, 0 and -0.03 rad), starting SOC (0.85, 0.55, 0.25), sensor noise (1x, 3x and 10x the floor), communication delay (none, 10 ms, 30 ms) and driver aggression (a time scaling of the reference by 1.0, 1.25 and 1.5). Every other factor stays at the baseline, whose starting SOC is 0.80. The SOC levels span the pack, from just below the 0.85 regeneration taper to the region where the rules approach their 0.15 shedding threshold by the end of a cycle. Sensor noise is Gaussian; at the floor its standard deviation is 0.02 m/s on speed and 0.05 m/s² on acceleration.
+A campaign sweeps six factors one at a time from a US06 baseline at 12 °C, at three levels each: driving cycle (UDDS, HWFET, US06), road grade (+0.03, 0 and -0.03 rad), starting SOC (0.85, 0.55, 0.25), sensor noise (1x, 3x and 10x the floor), communication delay (none, 10 ms, 30 ms) and driver aggression (a time scaling of the reference by 1.0, 1.25 and 1.5). Every other factor stays at the baseline, whose starting SOC is 0.80. The SOC levels span the pack, from just below the 0.85 regeneration taper to the region where the rules approach their 0.15 shedding threshold by the end of a cycle. Sensor noise is Gaussian and is added to every measured channel of the state frame, not to the speed reference; at the floor its standard deviation is 0.02 m/s on speed and 0.05 m/s² on acceleration (Section @sec:s-realtime lists every channel).
 
 Table: tab:platform-terms | Terms used for the experiments. | width=col
 | Term | Meaning |
@@ -105,11 +105,11 @@ Each setting runs once per arm, 36 runs per campaign. Five settings reach the sa
 
 $$ \Delta_{c,j} = 100 \left( \frac{E_{learned,c,j}}{E_{rules,c,j}} - 1 \right) \% $$ {#eq:paired}
 
-The three draws are averaged, and an exact two-sided Wilcoxon signed-rank test runs over the condition means, with a bootstrap 95% interval for the median. An exact Wilcoxon version of the two one-sided tests (TOST) procedure [@schuirmann1987] asks the converse question, whether the arms are equivalent within ±0.5% or ±1%. A run with more than 16 dropped frames is taken once more, a rule also set after results were seen; Section @sec:validation repeats the main test without either rule.
+The three draws are averaged, and an exact two-sided Wilcoxon signed-rank test runs over the condition means, with a percentile bootstrap 95% interval for the median from 20,000 resamples. An exact Wilcoxon version of the two one-sided tests (TOST) procedure [@schuirmann1987; @wellek2010] asks the converse question, whether the arms are equivalent within ±0.5% or ±1%; these margins were chosen after the three-draw results were seen (Table @tab:platform-revisions). A run with more than 16 dropped frames is taken once more, a rule also set after results were seen; Section @sec:validation repeats the main test without either rule.
 
-Criteria were written down before the experiments they govern, and a result that misses one is reported as a miss. The five gate criteria were committed on 2026-08-30, before the first gate measurement; for each criterion the repository history also records whether related data had been seen when it was written. The comparison of the two energy managers had no outcome criterion, only the requirement that every run be recorded, so it is descriptive; the later three-draw test was fixed before its runs, with the learned arm called higher if $p < 0.05$.
+Criteria were written down before the experiments they govern, and a result that misses one is reported as a miss. The five gate criteria were committed at 20:39 on 2026-08-30, before any gate was measured; G2 was split into three parts at 22:58 the same day, in the commit that holds its first results (Table @tab:platform-revisions); for each criterion the repository history also records whether related data had been seen when it was written. The comparison of the two energy managers had no outcome criterion, only the requirement that every run be recorded, so it is descriptive; the later three-draw test was fixed before its runs, with the learned arm called higher if $p < 0.05$.
 
-Three further designs test the learner rather than the model. A retraining sweep repeats Algorithm @alg:sac with five seeds of the original settings and three seeds each of six variants: three times the training budget, a learning rate of 1e-4, a discount of 0.9, a fixed entropy coefficient of 0.01, a 256-256 hidden network, and twice the reward weight on shed heat. Six more policies halve and double the tracking weight. The closest policy under the deployed selection rule then runs on the target. A sensitivity design applies six plant variants one at a time (published rolling coefficient, rotational factor of 0, regeneration ceiling at 0.8 and 1.2 times, drivetrain efficiency 3 points either side) with both controllers kept on the nominal model.
+Three further designs test the learner rather than the model. A retraining sweep repeats Algorithm @alg:sac with five seeds of the original settings and three seeds each of six variants: three times the training budget, a learning rate of $10^{-4}$, a discount of 0.9, a fixed entropy coefficient of 0.01, a 256-256 hidden network, and twice the reward weight on shed heat. Six more policies halve and double the tracking weight. The closest policy under the deployed selection rule then runs on the target. A sensitivity design applies six plant variants one at a time (published rolling coefficient, rotational factor of 0, regeneration ceiling at 0.8 and 1.2 times, drivetrain efficiency 3 points either side) with both controllers kept on the nominal model.
 
 ## Lower Bound Under a Fixed Speed Profile {#sec:bound}
 
@@ -136,6 +136,8 @@ Algorithm: alg:audit | Physical-consistency audit of a plant model.
 > **(iii)** rerun with a limit that never binds; assert every output is bit-identical
 > **(iv)** **if** $|E_{learned} / E_{rules} - 1| > 2\%$ **then** open an audit
 > **return** the checks that failed
+
+Section @sec:s-checks condenses the four groups into a checklist for use on another plant model, with the host time each took here.
 
 The audit was written after the fault reported in Section @sec:artefact, so it could be tuned to that fault alone. It is therefore tested the way mutation analysis tests a test suite [@jia2011; @petrovic2021] (Algorithm @alg:faults). Seventeen faults of the same family are planted one at a time in the corrected model, each a one-line error of the kind that produced the original. Then automatic mutants, produced by standard operators at every applicable site of every runtime function of the plant, test the audit on faults that nobody chose. Each fault and mutant is installed alone and every check runs unchanged against it (host-simulated). Finally, groups (i) and (ii) run on a model nobody here wrote, the power-split hybrid model of the open LearningEMS benchmark [@wang2025learningems], from its public code, changed only where it cannot run as published.
 

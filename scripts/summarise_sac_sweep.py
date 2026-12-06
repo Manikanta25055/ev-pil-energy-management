@@ -82,8 +82,8 @@ def main() -> int:
     }
     (D / "summary.json").write_text(json.dumps(out, indent=1, default=float))
 
-    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Times", "DejaVu Serif"], "pdf.fonttype": 42, "svg.fonttype": "none"})
-    fig, ax = plt.subplots(figsize=(3.5, 3.0), dpi=300)
+    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times", "Times New Roman", "DejaVu Serif"], "pdf.fonttype": 42, "svg.fonttype": "none"})
+    fig, ax = plt.subplots(figsize=(3.358, 3.0), dpi=300)
     cfgs = [c for c in ORDER if c in by_cfg]
     for i, cfg in enumerate(cfgs):
         for r in by_cfg[cfg]:
@@ -95,7 +95,10 @@ def main() -> int:
                            else None)
     ax.axhline(0.0, color="black", lw=0.7)
     ax.set_xticks(range(len(cfgs)))
-    ax.set_xticklabels(cfgs, rotation=35, ha="right", fontsize=8)
+    names = {"base": "original", "long": "3x budget", "lr1e-4": "learning rate 1e-4",
+             "gamma0.9": "discount 0.9", "ent0.01": "entropy 0.01",
+             "wide": "256-256 net", "comfort2": "2x shed price"}
+    ax.set_xticklabels([names.get(c, c) for c in cfgs], rotation=35, ha="right", fontsize=8)
     ax.set_ylabel("Learned minus rules (%)", fontsize=8)
     ax.tick_params(labelsize=8)
     ax.legend(fontsize=8, ncol=2, loc="upper right")

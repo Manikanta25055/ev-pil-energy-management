@@ -7,9 +7,9 @@ import json
 import sys; sys.path.insert(0, "paper")
 import figstyle as fs
 
-LAB = {"driving_condition/urban": "Urban (UDDS)", "driving_condition/highway": "Highway (HWFET)",
-       "driving_condition/aggressive_mixed": "Nominal (US06)", "road_grade/uphill": "Uphill 0.03 rad",
-       "road_grade/downhill": "Downhill 0.03 rad", "battery_state/high": "SOC 0.85",
+LAB = {"driving_condition/urban": "UDDS", "driving_condition/highway": "HWFET",
+       "driving_condition/aggressive_mixed": "Nominal (US06)", "road_grade/uphill": "Uphill",
+       "road_grade/downhill": "Downhill", "battery_state/high": "SOC 0.85",
        "battery_state/medium": "SOC 0.55", "battery_state/low": "SOC 0.25",
        "sensor_noise/elevated": "Noise 3x", "sensor_noise/severe": "Noise 10x",
        "driver_aggression/brisk": "Driver 1.25", "driver_aggression/aggressive": "Driver 1.5"}
@@ -27,7 +27,7 @@ ax.axvline(0, color="black", linewidth=0.6)
 ax.set_yticks(list(ys))
 ax.set_yticklabels([LAB.get(r["cell"], r["cell"]) for r in rows])
 ax.set_xlabel("learned minus rule-based energy (%)")
-ax.text(0.98, 0.02, "learned uses more energy  →", transform=ax.transAxes,
+ax.text(0.98, 0.02, "learned uses more energy", transform=ax.transAxes,
         ha="right", va="bottom", fontsize=8)
 ax.legend(loc="center right")
 fs.save(fig, "fig-ems-comparison")

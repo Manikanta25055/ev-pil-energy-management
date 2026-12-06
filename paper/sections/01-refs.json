@@ -191,7 +191,7 @@
     "month": "",
     "year": "",
     "doi": "",
-    "verified_url": "https://www.espressif.com/en/products/modules/esp32-s3-wroom-1"
+    "verified_url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf"
   },
   {
     "key": "epacycles",
@@ -797,5 +797,76 @@
     "year": "2020",
     "doi": "10.1162/artl_a_00319",
     "verified_url": "https://eprints.soton.ac.uk/471140/1/artl_a_00319.pdf"
+  },
+  {
+    "key": "he2022regen",
+    "authors": [
+      "Q. He",
+      "Y. Yang",
+      "C. Luo",
+      "J. Zhai",
+      "R. Luo",
+      "C. Fu"
+    ],
+    "title": "Energy recovery strategy optimization of dual-motor drive electric vehicle based on braking safety and efficient recovery",
+    "venue": "Energy",
+    "volume": "248",
+    "number": "",
+    "pages": "123543",
+    "month": "June",
+    "year": "2022",
+    "doi": "10.1016/j.energy.2022.123543",
+    "verified_url": "https://doi.org/10.1016/j.energy.2022.123543"
+  },
+  {
+    "key": "peng2025regen",
+    "authors": [
+      "Z. Peng",
+      "Z. He"
+    ],
+    "title": "Optimization of regenerative braking control strategy for dual-motor electric vehicles based on deep reinforcement learning",
+    "venue": "IEEE Transactions on Intelligent Transportation Systems",
+    "volume": "26",
+    "number": "7",
+    "pages": "10954-10967",
+    "month": "July",
+    "year": "2025",
+    "doi": "10.1109/TITS.2025.3553875",
+    "verified_url": "https://doi.org/10.1109/TITS.2025.3553875"
+  },
+  {
+    "key": "zhang2024thermal",
+    "authors": [
+      "Y. Zhang",
+      "J. Huang",
+      "L. He",
+      "D. Zhao",
+      "Y. Zhao"
+    ],
+    "title": "Reinforcement learning-based control for the thermal management of the battery and occupant compartments of electric vehicles",
+    "venue": "Sustainable Energy & Fuels",
+    "volume": "8",
+    "number": "3",
+    "pages": "588-603",
+    "month": "",
+    "year": "2024",
+    "doi": "10.1039/D3SE01403G",
+    "verified_url": "https://doi.org/10.1039/D3SE01403G"
+  },
+  {
+    "key": "wellek2010",
+    "authors": [
+      "S. Wellek"
+    ],
+    "title": "Testing Statistical Hypotheses of Equivalence and Noninferiority, 2nd ed.",
+    "venue": "Boca Raton, FL, USA: Chapman and Hall/CRC",
+    "volume": "",
+    "number": "",
+    "pages": "",
+    "month": "",
+    "year": "2010",
+    "doi": "10.1201/EBK1439808184",
+    "verified_url": "https://doi.org/10.1201/EBK1439808184",
+    "type": "book"
   }
 ]

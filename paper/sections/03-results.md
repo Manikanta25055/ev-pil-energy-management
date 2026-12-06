@@ -9,7 +9,7 @@ Caption: Learned minus rule-based energy (%) per setting, in the earlier campaig
 
 The gain rose with demand, from 7.57% to 21.61% across driver aggression and from 4.79% downhill to 10.14% uphill, and it was absent on the two gentlest cycles, UDDS and HWFET. A repeat campaign the next day, on firmware that also logged the discharge ceiling, reproduced it at 14 of 16 settings and 8.29% (PIL-evaluated). The ceiling averaged 72.0 kW for the learned policy and 123.4 kW for the rules. A repeat shows that a result is reproducible on a model, not that the model bills fairly.
 
-The gates did not flag the gain. Three cues in the campaign tables did. The learned policy finished 7% below the DP reference of 190.39 Wh/km at equal tracking, a feasible policy the rules matched within 0.04%; its advantage grew with demand; and it vanished on UDDS and HWFET, where demand stays under the 40 kW floor of the ceiling range. Two explanations recorded on the way, peak-current shaving and power limiting by the learned policy alone, were both wrong; a sweep with no controller in the loop settled it.
+The gates did not flag the gain. Three cues in the campaign tables did. The learned policy finished 7% below the DP reference of 190.39 Wh/km at equal tracking (0.012 m/s against 0.016 m/s for the rules on US06), a feasible policy the rules matched within 0.04%; its advantage grew with demand; and it vanished on UDDS and HWFET, where demand stays under the 40 kW floor of the ceiling range. Two explanations recorded on the way, peak-current shaving and power limiting by the learned policy alone, were both wrong; a sweep with no controller in the loop settled it.
 
 ## The Mechanism and the Correction {#sec:mechanism}
 
@@ -28,40 +28,40 @@ The fix gives the motor the power the pack delivered less the auxiliary load, re
 
 ## Rule-Based Versus Learned Energy Management {#sec:ems}
 
-After the correction both arms were retrained or rebuilt and run again on the target. On HWFET the five retrained seeds without forecast channels reached 154.86 ± 0.51 Wh/km (seed standard deviation) against 153.90 for the rules, and those with the channels 155.12 ± 0.82 (host-simulated). Seed 3 of the arm without the channels, the lowest of that arm at 154.21 Wh/km, was deployed, matching the firmware, which feeds zeros on those inputs; the best seed with the channels reached 154.08.
+After the correction both arms were retrained or rebuilt and run again on the target. On HWFET the five retrained seeds without forecast channels reached 154.86 ± 0.51 Wh/km (seed standard deviation) against 153.90 for the rules, and those with the channels 155.12 ± 0.82 (host-simulated). Seed 3 of the arm without the channels, the lowest of that arm at 154.21 Wh/km, was deployed, matching the firmware, which feeds zeros on those inputs; the best seed with the channels reached 154.08. Both the variant and the selection rule were fixed on 2026-09-02, when the first policy was deployed, because no forecaster runs on the device.
 
 The corrected campaign ran 36 runs and 2,282,832 control steps, none late against the loop's deadline (target-measured). The two nonzero delay settings left the valid set, since the host cannot answer within the delay and neither controller follows the cycle (tracking error 25.7 to 43.4 m/s); the largest valid error is 0.504 m/s. The remaining 16 settings hold 12 distinct conditions. On this first draw the learned policy used less energy in 1 of 16 settings, uphill at -0.02%, and was higher in 11 of 12 conditions (median +0.31%, exact Wilcoxon p = 0.001). Within a factor this draw confounds noise level with seed, which the repeats remove (Section @sec:s-realtime).
 
-With three paired draws per condition (Fig. @fig:ems-comparison, Table @tab:ems-repeats), the learned policy used more energy in 12 of 12 conditions and in 35 of 36 paired runs, by a median of 0.50% (bootstrap 95% interval 0.30% to 0.82%), with exact two-sided Wilcoxon p = 0.0005, meeting the criterion fixed before the runs (PIL-evaluated). In Fig. @fig:ems-comparison a bar is the mean of three draws and a dot one draw; positive means the learned policy used more energy. Downhill (+6.42%) and ten times the noise floor (+4.66%) are the largest differences. Charged instead with the energy drawn at the open-circuit voltage, which adds the pack's internal loss, the learned policy still used more in 12 of 12 conditions (median +0.49%; Section @sec:s-bound-conditions). In Table @tab:ems-repeats the range is (max - min)/min of the learned arm over the three draws, and Nominal is the mixed US06 setting.
+With three paired draws per condition (Fig. @fig:ems-comparison, Table @tab:ems-repeats), the learned policy used more energy in 12 of 12 conditions and in 35 of 36 paired runs, by a median of 0.50% (bootstrap 95% interval 0.30% to 0.82%), with exact two-sided Wilcoxon p = 0.0005, meeting the criterion fixed before the runs (PIL-evaluated). In Fig. @fig:ems-comparison a bar is the mean of three draws and a dot one draw; positive means the learned policy used more energy. Downhill (+6.42%) and ten times the noise floor (+4.66%) are the largest differences. Charged instead with the energy drawn at the open-circuit voltage, which adds the pack's internal loss, the learned policy still used more in 12 of 12 conditions (median +0.49%; Section @sec:s-bound-conditions). In Table @tab:ems-repeats Diff. is the mean of the three per-draw differences of (@eq:paired), the range is (max - min)/min of each arm over its three draws, and Nominal is the US06 setting of the driving-cycle factor; the four other settings that reach the same condition were not repeated.
 
 ![fig:ems-comparison](paper/figures/fig-ems-comparison.png){width=col}
 Caption: Learned minus rule-based energy (%) in the 12 distinct conditions, over three paired noise draws.
 
 Table: tab:ems-repeats | Corrected campaign over three noise draws per condition, on the comparable energy scale. | width=col
-| Condition | Rules, Wh/km | Learned, Wh/km | Diff., % | Range, % |
+| Condition | Rules, Wh/km | Learned, Wh/km | Diff., % | Range, rules / learned, % |
 |---|---|---|---|---|
-| Urban | 168.16 | 169.29 | +0.67 | 0.23 |
-| Highway | 153.96 | 154.43 | +0.30 | 0.05 |
-| Nominal | 191.02 | 191.58 | +0.29 | 0.14 |
-| Uphill 0.03 rad | 305.05 | 305.31 | +0.09 | 0.09 |
-| Downhill 0.03 rad | 79.45 | 84.55 | +6.42 | 1.65 |
-| SOC 0.85 | 190.90 | 192.04 | +0.59 | 0.90 |
-| SOC 0.55 | 191.02 | 191.82 | +0.42 | 0.50 |
-| SOC 0.25 | 190.98 | 191.48 | +0.26 | 0.41 |
-| Noise 3x | 191.68 | 193.55 | +0.97 | 0.80 |
-| Noise 10x | 201.04 | 210.41 | +4.66 | 0.42 |
-| Driver 1.25 | 196.96 | 197.79 | +0.42 | 0.54 |
-| Driver 1.5 | 203.91 | 205.09 | +0.58 | 0.51 |
+| UDDS | 168.16 | 169.29 | +0.67 | 0.07 / 0.23 |
+| HWFET | 153.96 | 154.43 | +0.30 | 0.01 / 0.05 |
+| Nominal (US06) | 191.02 | 191.58 | +0.29 | 0.39 / 0.14 |
+| Uphill | 305.05 | 305.31 | +0.09 | 0.12 / 0.09 |
+| Downhill | 79.45 | 84.55 | +6.42 | 0.57 / 1.65 |
+| SOC 0.85 | 190.90 | 192.04 | +0.59 | 0.19 / 0.90 |
+| SOC 0.55 | 191.02 | 191.82 | +0.42 | 0.23 / 0.50 |
+| SOC 0.25 | 190.98 | 191.48 | +0.26 | 0.31 / 0.41 |
+| Noise 3x | 191.68 | 193.55 | +0.97 | 0.28 / 0.80 |
+| Noise 10x | 201.04 | 210.41 | +4.66 | 0.40 / 0.42 |
+| Driver 1.25 | 196.96 | 197.79 | +0.42 | 0.67 / 0.54 |
+| Driver 1.5 | 203.91 | 205.09 | +0.58 | 0.43 / 0.51 |
 
 The learned policy also tracked the cycle less closely. Its root-mean-square error (RMSE) was 0.17 to 0.24 m/s on most US06-based settings, 0.33 m/s at driver aggression 1.25 and 0.504 m/s at 1.5, against 0.010 to 0.098 m/s for the rules; on UDDS and HWFET it stayed at 0.016 and 0.004 m/s.
 
-The effect is small. It is about the size of the rule arm's own spread across draws (median 0.29%, largest 0.67%), and an exact Wilcoxon TOST does not show the arms equivalent within ±0.5% or ±1%; without the downhill and 10x-noise conditions it shows them within ±1% but not ±0.5% (Section @sec:s-reanalysis). The 12 conditions are one-factor-at-a-time variations around US06, so the inference covers these conditions only, and with n = 12, p = 0.0005 is the smallest value the exact test can return. Table @tab:platform-ledger counts every attempt: of 198 energy-comparison runs on the target, 168 were analysed, 12 left under the delay rule, 17 were retaken for dropped frames and 1 was cut off by a host restart.
+The effect is small. It is about the size of the rule arm's own spread across draws (median 0.29%, largest 0.67%; Table @tab:ems-repeats), and an exact Wilcoxon TOST does not show the arms equivalent within ±0.5% or ±1%; without the downhill and 10x-noise conditions it shows them within ±1% but not ±0.5% (Section @sec:s-reanalysis). The 12 conditions are one-factor-at-a-time variations around US06, so the inference covers these conditions only, and with n = 12, p = 0.0005 is the smallest value the exact test can return. Table @tab:platform-ledger counts every attempt: of 198 energy-comparison runs on the target, 168 were analysed, 12 left under the delay rule, 17 were retaken for dropped frames and 1 was cut off by a host restart.
 
 ## Why the Rules Win: The Headroom {#sec:headroom}
 
 On the corrected model the constant maximum-recovery policy of Section @sec:bound attains the lower bound to within $10^{-12}$% on all four cycles, and the traces of the rule arm and that policy agree bit for bit (host-simulated). The rules sit above the bound by 0.006% on HWFET, 0.03% on WLTC class 3b, 0.04% on US06 and 0.16% on UDDS. These gaps are the exact headroom over the rules for any policy that keeps the same motion. Over the 12 target conditions, three noise draws each, the rules sit 0.006% to 0.16% above the bound, most in urban driving and downhill, where regeneration fades below 2 m/s; the SOC taper never acted and the charge limit was never reached (host-simulated, Section @sec:s-bound-conditions). In three conditions the rules' ceiling or the discharge limit each binds on at most 0.3% of steps, so the bound is not strict there, but the rules stay within 0.05% of the maximum-recovery policy. The DP reference found the same constant policy, and grids of 81 to 321 SOC points and 6 to 77 action combinations left it unchanged to three decimals.
 
-A policy outside the class can go below the bound, but only by lowering its ceiling until it binds, and then it pays in tracking. The controller-free sweep prices this on US06, where an open ceiling tracks to 0.0013 m/s. A constant 80 kW ceiling was 0.08% below the rules at a tracking error of 0.011 m/s. At 40 kW the saving grew to 0.35% and the error to 0.52 m/s (host-simulated). The learned policy's tracking error on US06 was of that size (0.48 m/s), yet it used more energy than the rules.
+A policy outside the class can go below the bound, but only by lowering its ceiling until it binds, and then it pays in tracking. The controller-free sweep prices this on US06, where an open ceiling tracks to 0.0013 m/s. A constant 80 kW ceiling was 0.08% below the rules at a tracking error of 0.011 m/s. At 40 kW the saving grew to 0.35% and the error to 0.52 m/s (host-simulated). The retrained policy lies outside the class. By the first property of the bound, blend and shedding cannot move the car, so its larger tracking error on US06 settings (0.17 to 0.24 m/s against 0.010 to 0.098 m/s for the rules) means its ceiling bound at times. The bound therefore does not price its loss; the sweep does. At that tracking error a constant ceiling saves between 0.08% and 0.35%, and the policy, whose ceiling and blend vary, used more energy than the rules, so it lost through tracking and through errors in its outputs, not by missing a saving the bound allows.
 
 So the rules win because the task leaves almost nothing to win. With the speed fixed, the blend and the shedding cannot alter the trajectory, recovering every joule the pack accepts is optimal, and the rules already do that whenever the ceiling does not bind. Without giving up tracking, a learned policy can at best match them, and any error in its three outputs costs energy. On US06 a constant ceiling that gives up tracking buys at most a few tenths of a percent. In hindsight the proposition could have been written before any learning campaign; it was not.
 
@@ -90,7 +90,7 @@ Table: tab:rule-vs-ai | Rule-based and learned energy managers on the same task 
 | Gap to lower bound, four cycles and 12 conditions | 0.006% to 0.16% | Above the rules in 90 of 92 sweep scores |
 | Tracking RMSE, US06 settings | 0.010 to 0.098 m/s | 0.17 to 0.504 m/s |
 | Parameters | 11 hand-set constants | 4,931 weights |
-| Target cost per decision | Three clipped ramps | 0.123 ms, 19.3 KB |
+| Target cost per decision | Three clipped ramps | 0.84 ms in the loop, 19.3 KB |
 | Design effort | None tuned on a test cycle | 5 seeds of 200,000 steps |
 | Under the original model fault | Unaffected; ceiling never binds | Apparent 8.28% saving |
 | Behaviour | Readable pure function of SOC and speed | Network; needs audit |
@@ -99,7 +99,7 @@ Free speed is where headroom appears. In a host-simulated study with the driver 
 
 ## Platform Timing and Supporting Results {#sec:supporting}
 
-Gate G3 was measured over 59,650 control loops (ten minutes) against the target's clock: every loop landed within 25 µs of its slot and none missed its deadline (target-measured). Its frame criterion fails: five repeats of the shipped image dropped 4 to 16 frames per run, attributed to the host operating system answering late in bursts (Section @sec:s-realtime). A policy network of the deployed shape matches its NumPy original to 2.12e-06, and the worst policy computation in the campaign loop took 0.84 ms (target-measured).
+Gate G3 was measured over 59,650 control loops (ten minutes) against the target's clock: every loop landed within 25 µs of its slot and none missed its deadline (target-measured). Its frame criterion fails: five repeats of the shipped image dropped 4 to 16 frames per run, attributed to the host operating system answering late in bursts (Section @sec:s-realtime). The deployed policy matches its NumPy original to $2.12\times10^{-6}$ and took 0.835 ms per call in the campaign loop, against 0.123 ms called back to back; the speed loop on core 0 never took more than 68 µs (target-measured; Section @sec:s-realtime).
 
 Two parts of the study did not feed the energy manager but ran in the same loop on the same target; the supplementary material gives the full account (Sections S1 and S2).
 
@@ -109,4 +109,4 @@ A forecaster predicted battery power 3 s ahead from the previous 3.2 s of eight 
 
 ### Speed Estimation and Fault Detection {#sec:estimation}
 
-In the speed loop, at ten times the sensor-noise floor the rule-based manager on US06 lost 9.44 Wh/km (4.9%), because the speed controller turned noise into alternating drive and brake commands. A two-state Kalman estimator cut that loss to 0.24 Wh/km on the target (PIL-evaluated). A first-order low-pass filter recovered nearly as much but tripled the clean tracking error, and on the host a speed controller with a third of the proportional gain cut the loss to 1.95 Wh/km without any filter (host-simulated). A bias-aware sensor-fault detector caught 120 of 120 injected faults within 0.5 s on the target and raised no false alarm in 4.0 clean hours, which bounds the rate below 0.75 per hour at 95% confidence (PIL-evaluated). That meets its criterion of under one per hour only with the retake rule. One first attempt, with 42 dropped frames, raised an alarm; kept, it gives 1 in 4.0 h and a bound of 1.19 per hour. The flag also dropped while the fault persisted in 47 of the 120 runs, and on 70 logged trips it was up for 59% of recorded time; the detector is not field-ready.
+In the speed loop, at ten times the sensor-noise floor the rule-based manager on US06 lost 9.44 Wh/km (4.9%), because the speed controller turned noise into alternating drive and brake commands. A two-state Kalman estimator cut that loss to 0.24 Wh/km on the target (PIL-evaluated). A low-pass filter recovered nearly as much at three times the clean tracking error (Section S2). A bias-aware sensor-fault detector caught 120 of 120 injected faults within 0.5 s on the target and raised no false alarm in 4.0 clean hours, which bounds the rate below 0.75 per hour at 95% confidence (PIL-evaluated). That meets its criterion of under one per hour only with the retake rule. One first attempt, with 42 dropped frames, raised an alarm; kept, it gives 1 in 4.0 h and a bound of 1.19 per hour. The flag also dropped while the fault persisted in 47 of the 120 runs, and on 70 logged trips it was up for 59% of recorded time; the detector is not field-ready.
