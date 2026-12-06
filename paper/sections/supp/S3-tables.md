@@ -84,7 +84,7 @@ Table: tab:plant-params | Main parameters of the i3 model and the origin of each
 | Rotational factor $\delta$ | 0.1706 | identified, training trips |
 | Air density $\rho$, gravity $g$ | 1.2 kg/m³, 9.81 m/s² | standard values |
 | Capacity $C_{b}$ | 61.7 Ah | Coulomb counting of logged data |
-| Open-circuit voltage $V_{oc}(s)$ | 307.2, 336.0, 348.5, 357.1, 371.5, 388.8, 398.4 V at SOC 0, 0.1, 0.3, 0.5, 0.7, 0.9, 1, linear between | assumed, 96-cell NCA pack |
+| Open-circuit voltage $V_{oc}(s)$ | 307.2, 336.0, 348.5, 357.1, 371.5, 388.8, 398.4 V at SOC 0, 0.1, 0.3, 0.5, 0.7, 0.9, 1, linear between | assumed: a representative 96-cell NCA curve, 3.20 to 4.15 V per cell; the i3's cells are NMC |
 | Resistance $R_{0}$ | 0.010 ohm at 25 °C, scaled by -0.4% per °C | identified, at lower bound; temperature slope assumed |
 | Branch $R_{1}$, $C_{1}$ | 0.01 ohm, 2000 F | assumed |
 | Current limits | 350 A discharge, 150 A charge | assumed |
@@ -212,7 +212,7 @@ The code was changed only where it cannot run as published: placeholder data pat
 
 Group (i) found three limits that are computed but not enforced. The model flags operation beyond the pack current limit and the engine torque limit, but the flag enters neither the dynamics nor the reward. The SOC update is clamped at 0 and 1, so a pack driven empty keeps delivering power without changing its charge. And the battery current is computed with a fixed 0.8 Ω in place of twice the internal resistance, which understates current, and so the SOC change, by 2.1% to 10.7% over SOC 0.4 to 0.9.
 
-Group (ii) shows what the clamp is worth. Table @tab:plant-learningems compares a constant engine command of zero, with no controller in the loop, with the SAC actor the benchmark publishes for each cycle. The all-electric command emptied the pack and drove the rest of each cycle with SOC pinned at zero, drawing up to 1.40 kWh that was never billed, and on the benchmark's own score it beat the published policy on every cycle. This is the fault family of Section @sec:artefact: a limit that stops the bill but not the motion.
+Group (ii) shows what the clamp is worth. Table @tab:plant-learningems compares a constant engine command of zero, with no controller in the loop, with the SAC actor the benchmark publishes for each cycle. The all-electric command emptied the pack and drove the rest of each cycle with SOC pinned at zero, drawing up to 1.40 kWh that was never billed, and on the benchmark's own score it beat the published policy on every cycle. This is the fault family of Section @sec:mechanism: a limit that stops the bill but not the motion.
 
 Table: tab:plant-learningems | Controller-free all-electric command against the published SAC actor in the LearningEMS hybrid model. | width=col
 | Cycle | Score, constant 0 (L/100 km) | Score, published SAC (L/100 km) | Energy drawn at SOC 0 (kWh) | SAC steps over current / engine limit |

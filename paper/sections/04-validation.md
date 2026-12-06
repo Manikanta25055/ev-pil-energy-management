@@ -10,7 +10,7 @@ Table: tab:platform-gates | Criteria fixed in advance, with the date of each rec
 | Id | Criterion fixed in advance | Fixed, 2026 | Data seen | Outcome |
 |---|---|---|---|---|
 | G1 | 0.1 M multiply-accumulates in 20 ms or less | 08-30 | No | Pass: 3.30 ms (T) |
-| G2 | Power RMSE within 10% of mean; final SOC within 2 points | 08-30 | Part A bound: yes | Validation: fail on 1 of 7 trips, SOC 2.45 (H). Test, opened 12-05: pass on 7 of 7 (H) |
+| G2 | Torque RMSE within 50% of its standard deviation; power RMSE within 10% of mean; final SOC within 2 points | 08-30 | Part A bound: yes | Validation: fail on 1 of 7 trips, SOC 2.45 (H). Test, opened 12-05: pass on 7 of 7 (H) |
 | G3 | Period jitter at the 99th percentile 1 ms or less; zero dropped frames in 10 min | 08-30 | No | Jitter pass, 25 µs; frames fail, 4 to 16 per run (T) |
 | G4 | RMSE at 3 s 10% below persistence | 08-30 | No | Pass: 14.5% for the weakest model (H) |
 | G5 | 40 ms or less; model plus arena 300 KB or less | 08-30 | No | Partial: 36.46 ms (35.03 ms, final build) and 28,894 B pass; converted model not run on target (T) |
@@ -52,7 +52,7 @@ A specification oracle, written after the mutants were known, then restates each
 
 Groups (i) and (ii) ran on the LearningEMS hybrid model from its public code at commit 4bbba23 (host-simulated). The model is backward-facing: the speed trace is given, and the model returns fuel, battery power and SOC for a chosen engine power between 0 and 56 kW. The benchmark's own score is fuel in litres per 100 km plus any SOC deficit converted at the fuel's heating value.
 
-Group (i) found three limits that are computed but not enforced: the pack current and engine torque limits are flagged but enter neither the dynamics nor the score, and the SOC update is clamped at 0 and 1, so an empty pack keeps delivering power. Group (ii), a controller-free all-electric command, emptied the pack and then drew up to 1.40 kWh that was never billed, and on the benchmark's own score it beat the published SAC actor on every cycle (Table @tab:plant-learningems). This is the fault family of Section @sec:mechanism: a limit that stops the bill but not the motion. The published policies do not use the clamp, since their training reward keeps SOC between 0.5 and 0.85, so the audit found the fault family in a second, independently written model but not a published result that depends on it (Section @sec:s-learningems). The benchmark's maintainers had not been told of the clamp at the time of writing.
+Group (i) found three limits that are computed but not enforced: the pack current and engine torque limits are flagged but enter neither the dynamics nor the score, and the SOC update is clamped at 0 and 1, so an empty pack keeps delivering power. Group (ii), a controller-free all-electric command, emptied the pack and then drew up to 1.40 kWh that was never billed, and on the benchmark's own score it beat the published SAC actor on every cycle (Table @tab:plant-learningems). This is the fault family of Section @sec:mechanism: a limit that stops the bill but not the motion. The published policies do not use the clamp, since their training reward keeps SOC between 0.5 and 0.85, so the audit found the fault family in a second, independently written model but not a published result that depends on it (Section @sec:s-learningems). The clamp was reported to the benchmark's maintainers on 2026-12-06 (LearningEMS issue #1).
 
 ## Plant Fidelity and Sensitivity of the Ranking {#sec:fidelity}
 
