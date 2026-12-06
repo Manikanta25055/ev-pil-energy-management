@@ -282,7 +282,7 @@ In the first corrected campaign seed 0, 1 or 2 is paired with the three levels o
 \subsection{Criteria Written With Data in Hand}
 \label{sec:s-criteria}
 
-Table~\ref{tab:supp-gates} lists the criteria fixed in advance for the speed estimator and the fault detectors of Section IV-G2 of the main paper, in the format of Table 4 of the main paper; H, P and T mark host-simulated, PIL-evaluated and target-measured outcomes.
+Table~\ref{tab:supp-gates} lists the criteria fixed in advance for the speed estimator and the fault detectors of Section IV-G2 of the main paper, in the format of Table 5 of the main paper; H, P and T mark host-simulated, PIL-evaluated and target-measured outcomes.
 
 \begin{table}[!htbp]
 \centering
@@ -443,7 +443,7 @@ The bound. Adding Property 3 to Property 2 step by step gives a comparable energ
 \subsection{The Bound in Each Condition and the Ranking on Open-Circuit Energy}
 \label{sec:s-bound-conditions}
 
-The bound was also computed for each of the 12 conditions of the target comparison, each built as the campaign builds it, with three draws of speed noise (host-simulated; the target also perturbed the other measured channels). Condition names follow Table 2 of the main paper. Table~\ref{tab:bound-conditions} gives the rules' gap to the bound, the share of steps outside the bound's class and the energy difference of the learned policy on two scales. Outside the class means the rules' own ceiling was binding or the maximum-recovery policy met the 350 A discharge limit. Both happen only at low SOC, at ten times the noise floor and with the most aggressive driver; the column gives the share for the rules' ceiling in the worst draw, at most 0.30\% of steps, and the discharge limit bound on fewer steps in every run. In those three conditions the maximum-recovery policy came in up to 0.04\% under Eq. 7 of the main paper and the rules stayed within 0.05\% of it. In all 36 runs the maximum-recovery policy never reached the 150 A charge limit or the upper SOC limit, and at the 0.85 starting charge the SOC never rose above 0.85, so the rules' taper never acted.
+The bound was also computed for each of the 12 conditions of the target comparison, each built as the campaign builds it, with three draws of speed noise (host-simulated; the target also perturbed the other measured channels). Condition names follow Table 3 of the main paper. Table~\ref{tab:bound-conditions} gives the rules' gap to the bound, the share of steps outside the bound's class and the energy difference of the learned policy on two scales. Outside the class means the rules' own ceiling was binding or the maximum-recovery policy met the 350 A discharge limit. Both happen only at low SOC, at ten times the noise floor and with the most aggressive driver; the column gives the share for the rules' ceiling in the worst draw, at most 0.30\% of steps, and the discharge limit bound on fewer steps in every run. In those three conditions the maximum-recovery policy came in up to 0.04\% under Eq. 7 of the main paper and the rules stayed within 0.05\% of it. In all 36 runs the maximum-recovery policy never reached the 150 A charge limit or the upper SOC limit, and at the 0.85 starting charge the SOC never rose above 0.85, so the rules' taper never acted.
 
 Terminal billing leaves out the loss inside the pack. The second scale charges each run with the energy drawn at the open-circuit voltage, $C_{b} \int V_{oc}(s)\, ds$ from the end SOC to the start SOC, plus shed heat, per kilometre. On host runs it matched the step-by-step integral of $V_{oc} i$ to a relative error of $10^{-6}$. The internal loss was 0.29 to 1.75 Wh/km and about the same in both arms, so the ranking held: the learned policy used more in all 12 conditions (median +0.49\%, exact two-sided Wilcoxon p = 0.0005) and in 34 of 36 paired runs, against 35 of 36 at the terminals. The run that changed sign was a draw with the 1.25 driver, from +0.02\% to -0.001\%.
 
@@ -499,27 +499,6 @@ Table~\ref{tab:plant-checks} gives, for each check of the physical-consistency a
 \hline
 \end{tabularx}
 \end{table*}
-
-Table~\ref{tab:audit-checklist} condenses the audit for use on another plant: what each group needs, what it must show to pass, and how long it took for this model on the host laptop (host-simulated).
-
-\begin{table}[!htbp]
-\centering
-\caption{The four audit groups as a checklist for another plant model.}
-\label{tab:audit-checklist}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\columnwidth}{@{}XXXX@{}}
-\hline
-\textbf{Group} & \textbf{Needs} & \textbf{Pass condition} & \textbf{Time} \\
-\hline
-(i) Limits and conservation & Plant; standard cycles and the launch-and-stop probe & Traction within supplied power less auxiliary load; a binding limit removes torque; regeneration within its limits & 42 s \\
-(ii) Controller-free sweeps & Plant only; each command held constant & A lower bill comes with less motion or another physical cost & 31 s \\
-(iii) Non-binding invariance & Plant only; a limit above any demand & Every output bit-identical & 5 s \\
-(iv) Reference trigger & One trained policy; rules or a feasible reference & Learned within 2\% of the rules & One training run, 8 to 47 min \\
-\hline
-\end{tabularx}
-\end{table}
 
 \subsection{The Reference Trigger at Full Budget}
 \label{sec:s-groupiv}
@@ -645,7 +624,7 @@ Rule thresholds & see text & judgement; two equal plant limits \\
 
 Three qualifications bound what the test shows. The 12 conditions are one-factor-at-a-time variations around US06, chosen by design, not sampled from a population of driving conditions, so the inference covers these 12 conditions and does not generalise to others. With n = 12, p = 0.0005 is the smallest value the exact test can return: it says that every condition mean was positive, not that the effect is large. And the effect is about the size of the platform's run-to-run spread: the median paired difference of 0.50\% compares with a median of 0.29\% and a largest value of 0.67\% for the rule arm's own spread across the three draws of a condition, and the mean difference exceeds that spread in 8 of the 12 conditions. An exact Wilcoxon version of the two one-sided tests (TOST) procedure~\cite{schuirmann1987,wellek2010} asks the converse question, whether the arms are equivalent. The margins were chosen on 2026-12-05 with the three-draw results in hand (Table~\ref{tab:platform-revisions}). At margins of $\pm$0.5\% and $\pm$1\% equivalence is not shown (upper one-sided p = 0.66 and 0.12), because of the downhill and 10x-noise conditions. Without those two the median falls to 0.42\%, the learned arm is still higher in 10 of 10 (p = 0.002), and equivalence within $\pm$1\% is shown (p = 0.001) but not within $\pm$0.5\% (PIL-evaluated). On the ten ordinary conditions, then, the learned policy is within 1\% of the rules and measurably worse; on the two stressed conditions it is several percent worse.
 
-The retake rule and the delay exclusion were both set after results were seen, and the learned arm needed more retakes among the 24 new runs. The test was therefore repeated with neither. Using the first attempt of every cell, whatever its dropped frames, the learned policy is higher in 12 of 12 conditions (median +0.57\%, p = 0.0005) and in 31 of 36 paired runs. Adding the two delay conditions of the single-draw campaign, where neither arm followed the cycle (tracking errors of 25.7 to 43.4 m/s) and the differences were +8.2\% and -5.7\%, gives 13 of 14 (p = 0.009). Over all three draws, first attempts above 16 dropped frames were equally frequent in the two arms, 8 of 36 each, and the median count was lower for the learned arm (4 against 10); four of the rule arm's eight were runs made beside other host jobs. The 8 against 4 among the new runs is therefore not an arm effect that the records support, and frames are unrelated to the energy difference (r = -0.03). The policy acts deterministically at evaluation (the mean action of the trained actor), so no evaluation-time action noise enters the comparison. Table 2 of the main paper gives means of three draws per arm; Diff. is the mean of the three per-draw differences, which differs from the ratio of the two means only in the third decimal, and the range is (max - min)/min of each arm. Nominal is the US06 setting of the driving-cycle factor, with seeds 2, 102 and 202. Its rule mean equals that of SOC 0.55 to two decimals by coincidence: the per-draw values are 191.41, 190.98 and 190.67 Wh/km against 191.00, 190.81 and 191.24. The 95\% interval for the median is a percentile bootstrap over the 12 condition means with 20,000 resamples.
+The retake rule and the delay exclusion were both set after results were seen, and the learned arm needed more retakes among the 24 new runs. The test was therefore repeated with neither. Using the first attempt of every cell, whatever its dropped frames, the learned policy is higher in 12 of 12 conditions (median +0.57\%, p = 0.0005) and in 31 of 36 paired runs. Adding the two delay conditions of the single-draw campaign, where neither arm followed the cycle (tracking errors of 25.7 to 43.4 m/s) and the differences were +8.2\% and -5.7\%, gives 13 of 14 (p = 0.009). Over all three draws, first attempts above 16 dropped frames were equally frequent in the two arms, 8 of 36 each, and the median count was lower for the learned arm (4 against 10); four of the rule arm's eight were runs made beside other host jobs. The 8 against 4 among the new runs is therefore not an arm effect that the records support, and frames are unrelated to the energy difference (r = -0.03). The policy acts deterministically at evaluation (the mean action of the trained actor), so no evaluation-time action noise enters the comparison. Table 3 of the main paper gives means of three draws per arm; Diff. is the mean of the three per-draw differences, which differs from the ratio of the two means only in the third decimal, and the range is (max - min)/min of each arm. Nominal is the US06 setting of the driving-cycle factor, with seeds 2, 102 and 202. Its rule mean equals that of SOC 0.55 to two decimals by coincidence: the per-draw values are 191.41, 190.98 and 190.67 Wh/km against 191.00, 190.81 and 191.24. The 95\% interval for the median is a percentile bootstrap over the 12 condition means with 20,000 resamples.
 
 \subsection{Retraining Sweep on the Target, and Link Loss}
 \label{sec:s-sweep}

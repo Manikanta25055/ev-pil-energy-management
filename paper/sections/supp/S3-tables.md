@@ -172,16 +172,6 @@ Table: tab:plant-checks | The physical-consistency audit: purpose, path exercise
 | (iii) Non-binding invariance | A limit that does not bind leaves every output unchanged | A fix must not move unaffected arms | 250 kW against open ceiling; rule arm; DP reference | Bit-identical; rule arm +0.07% on the target; all 28 stored results reproduced | Tested |
 | (iv) Reference anomaly | A learned result well past a feasible reference on the same model opens an audit | Flag results the action space should not allow | All three actions together | Triggered: 176.71 against 190.39 Wh/km; under F01 at full budget, 2 of 4 independent seeds | Applied once after the fact; weakest group |
 
-Table @tab:audit-checklist condenses the audit for use on another plant: what each group needs, what it must show to pass, and how long it took for this model on the host laptop (host-simulated).
-
-Table: tab:audit-checklist | The four audit groups as a checklist for another plant model. | width=col
-| Group | Needs | Pass condition | Time |
-|---|---|---|---|
-| (i) Limits and conservation | Plant; standard cycles and the launch-and-stop probe | Traction within supplied power less auxiliary load; a binding limit removes torque; regeneration within its limits | 42 s |
-| (ii) Controller-free sweeps | Plant only; each command held constant | A lower bill comes with less motion or another physical cost | 31 s |
-| (iii) Non-binding invariance | Plant only; a limit above any demand | Every output bit-identical | 5 s |
-| (iv) Reference trigger | One trained policy; rules or a feasible reference | Learned within 2% of the rules | One training run, 8 to 47 min |
-
 ## The Reference Trigger at Full Budget {#sec:s-groupiv}
 
 The half budget was then removed, for the original fault. Replayed on the corrected model with only F01 planted, the policy deployed in the first campaign used 7.22% less than the rules on US06 at a tracking error of 0.001 m/s, and 0.13% more on the clean model, so the planted fault reproduces the original exploit. Five learners trained under F01 at the full 200,000 steps used 7.22%, 2.50% and 2.24% less than the rules on US06 for three seeds, which fires the trigger, and 0.48% less and 0.81% more for the other two. Seed 3, the seed of the deployed policy, gave 176.7133704505 Wh/km on US06 and 154.0674253413 on HWFET, equal to every digit to the policy of the first campaign replayed under F01. Same seed, same settings and a fault that restores the old model's behaviour mean the run almost certainly repeated the original training, so it is a replay, not an independent finding; its weights were not kept, and the identity rests on these two scores. Two of the four independent seeds fired the trigger. The same seed trained on the clean model used 0.36% more than the rules, so the trigger did not fire falsely (host-simulated). A trigger is only as sensitive as the learner that has to find the fault: at full budget it caught the original fault in two of four independent seeds, three of five counting the replay, and on faults the training cycles never exercise (F02, F05, F06 and F13) the learner was bit-identical to the one trained on the clean model.

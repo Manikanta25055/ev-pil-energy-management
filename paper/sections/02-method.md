@@ -83,7 +83,7 @@ The target is an ESP32-S3 N16R8 board (chip revision v0.2, 16 MB of flash, 8 MB 
 
 ## Experimental Design and Statistics {#sec:design}
 
-A campaign sweeps six factors one at a time from a US06 baseline at 12 °C, at three levels each: driving cycle (UDDS, HWFET, US06), road grade (+0.03, 0 and -0.03 rad), starting SOC (0.85, 0.55, 0.25), sensor noise (1x, 3x and 10x the floor), communication delay (none, 10 ms, 30 ms) and driver aggression (a time scaling of the reference by 1.0, 1.25 and 1.5). Every other factor stays at the baseline, whose starting SOC is 0.80. The SOC levels span the pack, from just below the 0.85 regeneration taper to the region where the rules approach their 0.15 shedding threshold by the end of a cycle. Sensor noise is Gaussian and is added to every measured channel of the state frame, not to the speed reference; at the floor its standard deviation is 0.02 m/s on speed and 0.05 m/s² on acceleration (Section @sec:s-realtime lists every channel).
+A campaign sweeps six factors one at a time from a US06 baseline at 12 °C, at three levels each: driving cycle (UDDS, HWFET, US06), road grade (+0.03, 0 and -0.03 rad), starting SOC (0.85, 0.55, 0.25), sensor noise (1x, 3x and 10x the floor), communication delay (none, 10 ms, 30 ms) and driver aggression (a time scaling of the reference by 1.0, 1.25 and 1.5). Every other factor stays at the baseline, whose starting SOC is 0.80. The SOC levels span the pack, from just below the 0.85 regeneration taper to the region where the rules approach their 0.15 shedding threshold by the end of a cycle. Sensor noise is Gaussian and is added to every measured channel of the state frame, not to the speed reference; at the floor its standard deviation is 0.02 m/s on speed, 0.05 m/s² on acceleration, 0.001 on SOC, 0.5 A on current, 0.5 V on voltage, 0.2 °C on ambient and battery temperature, 0.0005 rad on grade and 5 W on auxiliary power.
 
 Table: tab:platform-terms | Terms used for the experiments. | width=col
 | Term | Meaning |
@@ -137,7 +137,15 @@ Algorithm: alg:audit | Physical-consistency audit of a plant model.
 > **(iv)** **if** $|E_{learned} / E_{rules} - 1| > 2\%$ **then** open an audit
 > **return** the checks that failed
 
-Section @sec:s-checks condenses the four groups into a checklist for use on another plant model, with the host time each took here.
+Table @tab:audit-checklist condenses the audit for use on another plant: what each group needs, what it must show to pass, and how long it took for this model on the host laptop.
+
+Table: tab:audit-checklist | The four audit groups as a checklist for another plant model. | width=col
+| Group | Needs | Pass condition | Time |
+|---|---|---|---|
+| (i) Limits and conservation | Plant; standard cycles and the launch-and-stop probe | Traction within supplied power less auxiliary load; a binding limit removes torque; regeneration within its limits | 42 s |
+| (ii) Controller-free sweeps | Plant only; each command held constant | A lower bill comes with less motion or another physical cost | 31 s |
+| (iii) Non-binding invariance | Plant only; a limit above any demand | Every output bit-identical | 5 s |
+| (iv) Reference trigger | One trained policy; rules or a feasible reference | Learned within 2% of the rules | One training run, 8 to 47 min |
 
 The audit was written after the fault reported in Section @sec:artefact, so it could be tuned to that fault alone. It is therefore tested the way mutation analysis tests a test suite [@jia2011; @petrovic2021] (Algorithm @alg:faults). Seventeen faults of the same family are planted one at a time in the corrected model, each a one-line error of the kind that produced the original. Then automatic mutants, produced by standard operators at every applicable site of every runtime function of the plant, test the audit on faults that nobody chose. Each fault and mutant is installed alone and every check runs unchanged against it (host-simulated). Finally, groups (i) and (ii) run on a model nobody here wrote, the power-split hybrid model of the open LearningEMS benchmark [@wang2025learningems], from its public code, changed only where it cannot run as published.
 
