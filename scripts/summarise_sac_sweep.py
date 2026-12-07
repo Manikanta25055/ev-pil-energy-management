@@ -4,8 +4,8 @@
 
 Selection follows the week-11 rule: the run with the lowest validation
 (HWFET) gap to the rules is the one taken to the board, chosen without
-looking at US06. Writes docs/2026-12-04-sac-sweep/summary.json and
-paper/figures/fig-sac-sweep.png.
+looking at US06. Writes docs/2026-12-04-sac-sweep/summary.json; the figure is drawn by
+paper/figures/make_fig-sac-sweep.py.
 """
 
 from __future__ import annotations
@@ -14,10 +14,7 @@ import glob
 import json
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
+import numpy as np
 
 D = Path("docs/2026-12-04-sac-sweep")
 CYCLES = ("wltc3b", "udds", "hwfet", "us06")
@@ -82,30 +79,7 @@ def main() -> int:
     }
     (D / "summary.json").write_text(json.dumps(out, indent=1, default=float))
 
-    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times", "Times New Roman", "DejaVu Serif"], "pdf.fonttype": 42, "svg.fonttype": "none"})
-    fig, ax = plt.subplots(figsize=(3.358, 3.0), dpi=300)
-    cfgs = [c for c in ORDER if c in by_cfg]
-    for i, cfg in enumerate(cfgs):
-        for r in by_cfg[cfg]:
-            for k, c in enumerate(CYCLES):
-                ax.scatter(i + (k - 1.5) * 0.12, r["evals"][c]["gap_pct"],
-                           s=6, color=["#1f77b4", "#ff7f0e", "#2ca02c",
-                                       "#d62728"][k],
-                           label=c.upper() if (i == 0 and r is by_cfg[cfg][0])
-                           else None)
-    ax.axhline(0.0, color="black", lw=0.7)
-    ax.set_xticks(range(len(cfgs)))
-    names = {"base": "original", "long": "3x budget", "lr1e-4": "learning rate 1e-4",
-             "gamma0.9": "discount 0.9", "ent0.01": "entropy 0.01",
-             "wide": "256-256 net", "comfort2": "2x shed price"}
-    ax.set_xticklabels([names.get(c, c) for c in cfgs], rotation=35, ha="right", fontsize=8)
-    ax.set_ylabel("Learned minus rules (%)", fontsize=8)
-    ax.tick_params(labelsize=8)
-    ax.legend(fontsize=8, ncol=2, loc="upper right")
-    fig.tight_layout()
-    fig.savefig("paper/figures/fig-sac-sweep.png", dpi=600)
-    fig.savefig("paper/figures/fig-sac-sweep.svg")
-    fig.savefig("paper/figures/fig-sac-sweep.pdf")
+    # The figure is drawn by paper/figures/make_fig-sac-sweep.py.
     print(json.dumps({k: out[k] for k in (
         "n_runs", "n_cycle_scores", "n_cycle_scores_below_rules",
         "median_gap_pct", "runs_better_than_rules_on_any_cycle")}, indent=1))
