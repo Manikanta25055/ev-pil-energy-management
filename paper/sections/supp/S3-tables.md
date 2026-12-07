@@ -250,10 +250,7 @@ The retake rule and the delay exclusion were both set after results were seen, a
 
 ## Retraining Sweep on the Target, and Link Loss {#sec:s-sweep}
 
-The retraining sweep of Section @sec:sweep is shown in Fig. @fig:sac-sweep; each point is one seed, and a positive value means the learned policy used more energy (host-simulated, corrected model).
-
-![fig:sac-sweep](paper/figures/fig-sac-sweep.png){width=col}
-Caption: Learned minus rule-based energy for 23 retrained policies on four cycles.
+The retraining sweep of Section @sec:sweep is shown in Fig. @fig:sac-sweep (host-simulated, corrected model).
 
 Under the selection rule of the deployed policy, lowest HWFET gap with US06 unseen, the pick is the discount-0.9 policy of seed 11 (+0.02% on HWFET). Sweep seeds are numbered from 10 so that none repeats seeds 0 to 4 of the retraining in Algorithm 3 of the main paper. That policy was flashed and run on the target over the 12 distinct conditions with the first set of new noise draws (seed offset 100), paired with the rule arm of the same draws (PIL-evaluated). It used more energy than the rules in 11 of 12 conditions (median +1.15%, exact Wilcoxon p = 0.002), against a median of +0.65% for the deployed policy on the same draws; the one condition below the rules, uphill at -0.40%, came with a tracking error of 0.67 m/s against 0.015 m/s. Its host advantage did not survive sensor noise and the downhill grade, where it used 9.79% and 16.08% more. Every control step met its deadline, and no run exceeded 13 dropped frames. Better tuning narrowed the gap to the rules without reversing it, as the lower bound predicts for a policy that tracks as the rules do.
 

@@ -26,7 +26,7 @@ HATCHES = ["", "///", "...", "xx", "\\\\\\", "--"]
 
 plt.rcParams.update({
     "font.family": "serif",
-    "font.serif": ["Times", "Times New Roman", "DejaVu Serif"],
+    "font.serif": ["Times", "Times New Roman", "Liberation Serif", "DejaVu Serif"],
     "mathtext.fontset": "stix",
     "font.size": 8.5,
     "axes.labelsize": 8.5,

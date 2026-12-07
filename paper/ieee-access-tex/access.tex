@@ -19,6 +19,7 @@
 % both columns end level on every full page of the body (flushbottom), and
 % from the references on the text flows continuously (raggedbottom there).
 \usepackage{flafter}
+\usepackage{placeins}
 \usepackage{etoolbox}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue}
@@ -60,14 +61,14 @@
 \history{}
 \doi{}
 
-\title{Why Rules Beat a Learned Electric-Vehicle Energy Manager at Fixed Speed: A Processor-in-the-Loop Audit of a Spurious Gain}
+\title{Rule-Based Versus Learned Energy Management for Electric Vehicles at Fixed Speed: A Processor-in-the-Loop Audit of a Spurious Gain}
 \author{\uppercase{Gonugondla Veera Manikanta}\authorrefmark{1} AND \uppercase{Swathi Tangi}\authorrefmark{1}}
 \address[1]{Manipal Institute of Technology, Manipal Academy of Higher Education, Manipal, India}
 
 
 \markboth
-{G.V. Manikanta \headeretal: Why Rules Beat a Learned Energy Manager at Fixed Speed}
-{G.V. Manikanta \headeretal: Why Rules Beat a Learned Energy Manager at Fixed Speed}
+{G.V. Manikanta \headeretal: Rule-Based Versus Learned Energy Management at Fixed Speed}
+{G.V. Manikanta \headeretal: Rule-Based Versus Learned Energy Management at Fixed Speed}
 
 \corresp{Corresponding author: Swathi Tangi (e-mail: swathi.tangi@manipal.edu).}
 
@@ -460,7 +461,14 @@ The effect is small. It is about the size of the rule arm's own spread across dr
 
 On the corrected model the constant maximum-recovery policy of Section~\ref{sec:bound} attains the lower bound to within $10^{-12}$\% on all four cycles, and the traces of the rule arm and that policy agree bit for bit (host-simulated). The rules sit above the bound by 0.006\% on HWFET, 0.03\% on WLTC class 3b, 0.04\% on US06 and 0.16\% on UDDS. These gaps are the exact headroom over the rules for any policy that keeps the same motion. Over the 12 target conditions, three noise draws each, the rules sit 0.006\% to 0.16\% above the bound, most in urban driving and downhill, where regeneration fades below 2 m/s (host-simulated, Section S3-I of the supplementary material). In the same runs the SOC taper never acted and the charge limit was never reached. In three conditions the rules' ceiling or the discharge limit each binds on at most 0.3\% of steps, so the bound is not strict there, but the rules stay within 0.05\% of the maximum-recovery policy. The DP reference found the same constant policy, and grids of 81 to 321 SOC points and 6 to 77 action combinations left it unchanged to three decimals.
 
-A policy outside the class can go below the bound, but only by lowering its ceiling until it binds, and then it pays in tracking. The controller-free sweep prices this on US06, where an open ceiling tracks to 0.0013 m/s. A constant 80 kW ceiling was 0.08\% below the rules at a tracking error of 0.011 m/s. At 40 kW the saving grew to 0.35\% and the error to 0.52 m/s (host-simulated). The retrained policy lies outside the class. By the first property of the bound, blend and shedding cannot move the car, so its larger tracking error on US06 settings (0.17 to 0.24 m/s against 0.010 to 0.098 m/s for the rules) means its ceiling bound at times. The bound therefore does not price its loss; the sweep does. At that tracking error a constant ceiling saves between 0.08\% and 0.35\%. The policy, whose ceiling and blend vary, used more energy than the rules, so it lost through tracking and through errors in its outputs, not by missing a saving the bound allows.
+A policy outside the class can go below the bound, but only by lowering its ceiling until it binds, and then it pays in tracking. Fig.~\ref{fig:headroom} prices this on US06 (host-simulated). The line is the controller-free sweep, a constant ceiling held with no controller in the loop: open, it sits on the bound at a tracking error of 0.0013 m/s; at 80 kW it was 0.08\% below the rules at 0.011 m/s, and at 40 kW 0.35\% below at 0.52 m/s. The squares are the 23 retrained policies of Section~\ref{sec:sweep} on the same cycle, and the vertical axis is linear within $\pm$1\% and logarithmic beyond. Every policy lies above both the bound and the line. The deployed policy shows the same pattern on the target. By the first property of the bound, blend and shedding cannot move the car, so its larger tracking error on US06 settings (0.17 to 0.24 m/s against 0.010 to 0.098 m/s for the rules) means its ceiling bound at times. At that tracking error a constant ceiling saves between 0.08\% and 0.35\%, yet the policy used more energy than the rules, so it lost through tracking and through errors in its outputs, not by missing a saving the bound allows.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig-headroom.pdf}
+\caption{Energy against speed tracking error on US06 for a constant power ceiling, the retrained learned policies and the rules (host-simulated).}
+\label{fig:headroom}
+\end{figure}
 
 So the rules win because the task leaves almost nothing to win. With the speed fixed, the blend and the shedding cannot alter the trajectory, recovering every joule the pack accepts is optimal, and the rules already do that whenever the ceiling does not bind. Without giving up tracking, a learned policy can at best match them, and any error in its three outputs costs energy. On US06 a constant ceiling that gives up tracking buys at most a few tenths of a percent. In hindsight the proposition could have been written before any learning campaign; it was not.
 
@@ -469,7 +477,14 @@ So the rules win because the task leaves almost nothing to win. With the speed f
 
 A loss by one learned policy invites the reply that it was badly tuned. Four tests address this.
 
-First, the retraining sweep of Section~\ref{sec:design} gave 23 policies and 92 cycle scores on the host, of which 90 were above the rules, with a median of +1.71\% (Fig. S1 of the supplementary material). The two below were a seed with discount 0.9 on UDDS, by 0.02\%, and another on US06, by 0.07\% at a tracking error of 0.504 m/s. Both are within the rule arm's own spread across noise draws on the target (Section~\ref{sec:ems}). The discount of 0.9 came closest on every cycle (mean +0.15\% to +0.27\%). More training, a lower learning rate, a fixed entropy and a heavier price on comfort each moved the gap by less than the spread between seeds, and the wider network, about 69,000 parameters, was worse on every cycle. The policy closest to the rules on HWFET then ran on the target over the 12 conditions. It used more energy in 11 of 12 (median +1.15\%, exact Wilcoxon p = 0.002), against +0.65\% for the deployed policy on the same draws (PIL-evaluated; Section S3-Q of the supplementary material).
+First, the retraining sweep of Section~\ref{sec:design} gave 23 policies and 92 cycle scores on the host, of which 90 were above the rules, with a median of +1.71\%. In Fig.~\ref{fig:sac-sweep} each point is one policy on one cycle, grouped by the setting that was changed, and a positive value means the learned policy used more energy. The two below were a seed with discount 0.9 on UDDS, by 0.02\%, and another on US06, by 0.07\% at a tracking error of 0.504 m/s. Both are within the rule arm's own spread across noise draws on the target (Section~\ref{sec:ems}). The discount of 0.9 came closest on every cycle (mean +0.15\% to +0.27\%). More training, a lower learning rate, a fixed entropy and a heavier price on comfort each moved the gap by less than the spread between seeds, and the wider network, about 69,000 parameters, was worse on every cycle. The policy closest to the rules on HWFET then ran on the target over the 12 conditions. It used more energy in 11 of 12 (median +1.15\%, exact Wilcoxon p = 0.002), against +0.65\% for the deployed policy on the same draws (PIL-evaluated; Section S3-Q of the supplementary material).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig-sac-sweep.pdf}
+\caption{Learned minus rule-based energy (\%) for the 23 retrained policies on four cycles, grouped by the setting changed (host-simulated).}
+\label{fig:sac-sweep}
+\end{figure}
 
 Second, the tracking weight was halved and doubled, three seeds each. All 24 cycle scores were above the rules, with median gaps of +1.32\% and +1.14\% against +2.62\% for the original settings on the same seeds, and the largest tracking error was 0.079 m/s (host-simulated). Neither weight bought energy with tracking.
 
@@ -606,10 +621,18 @@ Group (i) found three limits that are computed but not enforced: the pack curren
 
 The three identified chassis coefficients do not measure what they are named after. The fitted rolling coefficient of 0.01947 is 2.2 times the 0.00878 of a published coastdown test of a 2013 Nissan Leaf~\cite{inl2013leaf}; the value probably absorbs drivetrain and brake drag, efficiency-map error and unmodelled load, and the same holds for $c_{d}$ and the rotational factor of 0.1706. The 50 kW regeneration ceiling and the 0.95 drivetrain efficiency are assumptions, and $R_{0}$ sits at its lower bound. Table S10 of the supplementary material collects what the validation supports and what it leaves open. Absolute Wh/km figures are properties of this model and should not be compared with measured i3 consumption: with the published rolling coefficient the rule arm's US06 energy falls from 190.47 to 150.09 Wh/km.
 
-The ranking survives these uncertainties. In the nominal model and its six one-at-a-time variants, each on US06 and HWFET, the learned policy used more energy than the rules in 14 of 14 runs (host-simulated), meeting the sensitivity criterion. With the drag coefficient fixed at the published 0.29 instead of the fitted 0.2202, a model that fits slightly worse and fails G2 on two trips, it still used more energy in all 21 sensitivity runs (Section S3-F of the supplementary material). At 0, 5 and 25 \textdegree{}C, each with the seven plant variants on US06, HWFET and UDDS, it used more energy in all 63 runs, by 0.11\% to 2.46\% (host-simulated). The 25 \textdegree{}C runs carry no cooling load.
+The ranking survives these uncertainties. In the nominal model and its six one-at-a-time variants, each on US06 and HWFET, the learned policy used more energy than the rules in 14 of 14 runs (host-simulated), meeting the sensitivity criterion. With the drag coefficient fixed at the published 0.29 instead of the fitted 0.2202, a model that fits slightly worse and fails G2 on two trips, it still used more energy in all 21 sensitivity runs (Section S3-F of the supplementary material). At 0, 5 and 25 \textdegree{}C, each with the seven plant variants on US06, HWFET and UDDS, it used more energy in all 63 runs, by 0.11\% to 2.46\% (host-simulated). The 25 \textdegree{}C runs carry no cooling load. Fig.~\ref{fig:sensitivity} shows all 98 runs, one point each, with the plant variant in the rows; no point falls at or below zero.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig-sensitivity.pdf}
+\caption{Learned minus rule-based energy (\%) in each plant variant, for the five sets of sensitivity runs (host-simulated).}
+\label{fig:sensitivity}
+\end{figure}
 
 The audit and the trip validation answer different questions, verification of the code and validation against data~\cite{oberkampf2010,sargent2013}, and the mutants show that neither covers the other. Here the trip pass was read as if it covered the code paths that only a controller exercises, and a learned controller searches for exactly those paths.
 
+\FloatBarrier
 \section{LIMITATIONS}
 \label{sec:discussion}
 

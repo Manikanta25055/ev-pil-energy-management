@@ -69,13 +69,14 @@ def load_blocks(files=None):
                 blocks.append({"t": "eq", "tex": m.group(1).strip(), "id": m.group(3)})
             elif s.startswith("!["):
                 flush()
-                m = re.match(r"^!\[(fig:[\w-]+)\]\(([^)]+)\)\s*(\{width=(\w+)\})?", s)
+                m = re.match(r"^!\[(fig:[\w-]+)\]\(([^)]+)\)\s*(\{width=(\w+)(?:\s+place=(\w+))?\})?", s)
                 cap = ""
                 if i + 1 < len(lines) and lines[i + 1].strip().startswith("Caption:"):
                     cap = lines[i + 1].strip()[len("Caption:"):].strip()
                     i += 1
                 blocks.append({"t": "fig", "id": m.group(1), "path": m.group(2),
-                               "width": m.group(4) or "col", "cap": cap})
+                               "width": m.group(4) or "col", "cap": cap,
+                               "place": m.group(5) or "t"})
             elif s.startswith("Algorithm:"):
                 flush()
                 parts = [x.strip() for x in s[len("Algorithm:"):].split("|")]
@@ -269,7 +270,8 @@ def figure(b, used):
     used.append(src)
     star = "*" if b["width"] == "page" else ""
     width = r"\textwidth" if star else r"\columnwidth"
-    return "\n".join([rf"\begin{{figure{star}}}[!t]",
+    # place=h keeps a figure where it is written, in the text flow.
+    return "\n".join([rf"\begin{{figure{star}}}[!{b.get('place', 't')}]",
                       r"\centering",
                       rf"\includegraphics[width={width}]{{figures/{name}}}",
                       rf"\caption{{{inline(b['cap'])}}}",
@@ -286,6 +288,9 @@ def body(blocks, used):
         t = b["t"]
         if t == "h":
             cmd = {1: "section", 2: "subsection", 3: "subsubsection"}[b["level"]]
+            if b["level"] == 1 and b["text"].strip().lower() == "limitations":
+                # Every result figure sits before Limitations (author's request).
+                out.append(r"\FloatBarrier")
             out.append(rf"\{cmd}{{{heading(b['text'], b['level'])}}}")
             if b["id"]:
                 out.append(rf"\label{{{b['id']}}}")
@@ -524,6 +529,7 @@ def main():
 % both columns end level on every full page of the body (flushbottom), and
 % from the references on the text flows continuously (raggedbottom there).
 \usepackage{flafter}
+\usepackage{placeins}
 \usepackage{etoolbox}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue}
