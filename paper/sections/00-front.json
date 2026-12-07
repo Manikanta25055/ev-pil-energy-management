@@ -24,7 +24,7 @@
   "back": [
     [
       "DATA AND CODE AVAILABILITY",
-      "The vehicle-model code, firmware sources, trained policies, run records and analysis scripts are archived on Zenodo at https://doi.org/10.5281/zenodo.24918773 and are also in the public repository https://github.com/Manikanta25055/ev-pil-energy-management. The file docs/paper-to-files.md in the archive maps each table, figure and number to its record and script, and docs/reproducibility-manifest.md names the commit, the firmware image checksums, the deployed policy, the data splits and one command for each headline table. The BMW i3 trips and the Vehicle Energy Dataset are published datasets, cited in Section @sec:plant."
+      "The vehicle-model code, firmware sources, trained policies, run records and analysis scripts are archived on Zenodo at https://doi.org/10.5281/zenodo.24918773. The file docs/paper-to-files.md in the archive maps each table, figure and number to its record and script, and docs/reproducibility-manifest.md names the commit, the firmware image checksums, the deployed policy, the data splits and one command for each headline table. The BMW i3 trips and the Vehicle Energy Dataset are published datasets, cited in Section @sec:plant."
     ]
   ],
   "bios": [
