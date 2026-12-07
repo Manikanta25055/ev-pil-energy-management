@@ -60,7 +60,7 @@ The three identified chassis coefficients do not measure what they are named aft
 
 The ranking survives these uncertainties. In the nominal model and its six one-at-a-time variants, each on US06 and HWFET, the learned policy used more energy than the rules in 14 of 14 runs (host-simulated), meeting the sensitivity criterion. With the drag coefficient fixed at the published 0.29 instead of the fitted 0.2202, a model that fits slightly worse and fails G2 on two trips, it still used more energy in all 21 sensitivity runs (Section @sec:s-refit). At 0, 5 and 25 °C, each with the seven plant variants on US06, HWFET and UDDS, it used more energy in all 63 runs, by 0.11% to 2.46% (host-simulated). The 25 °C runs carry no cooling load. Fig. @fig:sensitivity shows all 98 runs, one point each, with the plant variant in the rows; no point falls at or below zero.
 
-![fig:sensitivity](paper/figures/fig-sensitivity.png){width=col}
+![fig:sensitivity](paper/figures/fig-sensitivity.png){width=col place=h}
 Caption: Learned minus rule-based energy (%) in each plant variant, for the five sets of sensitivity runs (host-simulated).
 
 The audit and the trip validation answer different questions, verification of the code and validation against data [@oberkampf2010; @sargent2013], and the mutants show that neither covers the other. Here the trip pass was read as if it covered the code paths that only a controller exercises, and a learned controller searches for exactly those paths.
